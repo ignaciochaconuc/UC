@@ -1,0 +1,345 @@
+{
+  "geometry": {
+    "triangles": 8316,
+    "projected_area_m2": 0.03140331152996182,
+    "signed_volume_m3": 0.002092293281555292
+  },
+  "foundation_dictionary_reader": true,
+  "cases": [
+    {
+      "case": "validacion/pared_media",
+      "geometry_sha256": "495847996f08aae10e415a09a17f17dbd1552aa721ac75c0e5da1c3924e81487",
+      "dictionaries_read": 19,
+      "background_cells": 212800,
+      "blocks": 1,
+      "vertices": 8,
+      "cell_widths_m": [
+        {
+          "0": 0.07960526315789473,
+          "1": 0.08,
+          "2": 0.08
+        }
+      ],
+      "status": "ESTATICA_OK_EJECUCION_PENDIENTE"
+    },
+    {
+      "case": "base/original",
+      "geometry_sha256": "495847996f08aae10e415a09a17f17dbd1552aa721ac75c0e5da1c3924e81487",
+      "dictionaries_read": 19,
+      "background_cells": 212800,
+      "blocks": 1,
+      "vertices": 8,
+      "cell_widths_m": [
+        {
+          "0": 0.07960526315789473,
+          "1": 0.08,
+          "2": 0.08
+        }
+      ],
+      "status": "ESTATICA_OK_EJECUCION_PENDIENTE"
+    },
+    {
+      "case": "dominio/D010",
+      "geometry_sha256": "495847996f08aae10e415a09a17f17dbd1552aa721ac75c0e5da1c3924e81487",
+      "dictionaries_read": 19,
+      "background_cells": 212800,
+      "blocks": 1,
+      "vertices": 8,
+      "cell_widths_m": [
+        {
+          "0": 0.07960526315789473,
+          "1": 0.08,
+          "2": 0.08
+        }
+      ],
+      "status": "ESTATICA_OK_EJECUCION_PENDIENTE"
+    },
+    {
+      "case": "dominio/D050",
+      "geometry_sha256": "495847996f08aae10e415a09a17f17dbd1552aa721ac75c0e5da1c3924e81487",
+      "dictionaries_read": 19,
+      "background_cells": 243200,
+      "blocks": 2,
+      "vertices": 12,
+      "cell_widths_m": [
+        {
+          "0": 0.07960526315789473,
+          "1": 0.07999999999999999,
+          "2": 0.08
+        },
+        {
+          "0": 0.07960526315789473,
+          "1": 0.08,
+          "2": 0.08
+        }
+      ],
+      "status": "ESTATICA_OK_EJECUCION_PENDIENTE"
+    },
+    {
+      "case": "dominio/D100",
+      "geometry_sha256": "495847996f08aae10e415a09a17f17dbd1552aa721ac75c0e5da1c3924e81487",
+      "dictionaries_read": 19,
+      "background_cells": 285760,
+      "blocks": 2,
+      "vertices": 12,
+      "cell_widths_m": [
+        {
+          "0": 0.07960526315789473,
+          "1": 0.07500000000000001,
+          "2": 0.08
+        },
+        {
+          "0": 0.07960526315789473,
+          "1": 0.08,
+          "2": 0.08
+        }
+      ],
+      "status": "ESTATICA_OK_EJECUCION_PENDIENTE"
+    },
+    {
+      "case": "dominio/entrada_larga",
+      "geometry_sha256": "495847996f08aae10e415a09a17f17dbd1552aa721ac75c0e5da1c3924e81487",
+      "dictionaries_read": 19,
+      "background_cells": 283200,
+      "blocks": 4,
+      "vertices": 18,
+      "cell_widths_m": [
+        {
+          "0": 0.07999999999999999,
+          "1": 0.07999999999999999,
+          "2": 0.08
+        },
+        {
+          "0": 0.07999999999999999,
+          "1": 0.08,
+          "2": 0.08
+        },
+        {
+          "0": 0.07960526315789473,
+          "1": 0.07999999999999999,
+          "2": 0.08
+        },
+        {
+          "0": 0.07960526315789473,
+          "1": 0.08,
+          "2": 0.08
+        }
+      ],
+      "status": "ESTATICA_OK_EJECUCION_PENDIENTE"
+    },
+    {
+      "case": "dominio/salida_larga",
+      "geometry_sha256": "495847996f08aae10e415a09a17f17dbd1552aa721ac75c0e5da1c3924e81487",
+      "dictionaries_read": 19,
+      "background_cells": 344000,
+      "blocks": 4,
+      "vertices": 18,
+      "cell_widths_m": [
+        {
+          "0": 0.07960526315789473,
+          "1": 0.07999999999999999,
+          "2": 0.08
+        },
+        {
+          "0": 0.07960526315789473,
+          "1": 0.08,
+          "2": 0.08
+        },
+        {
+          "0": 0.07936507936507936,
+          "1": 0.07999999999999999,
+          "2": 0.08
+        },
+        {
+          "0": 0.07936507936507936,
+          "1": 0.08,
+          "2": 0.08
+        }
+      ],
+      "status": "ESTATICA_OK_EJECUCION_PENDIENTE"
+    },
+    {
+      "case": "dominio/fronteras_lejanas",
+      "geometry_sha256": "495847996f08aae10e415a09a17f17dbd1552aa721ac75c0e5da1c3924e81487",
+      "dictionaries_read": 19,
+      "background_cells": 853632,
+      "blocks": 9,
+      "vertices": 32,
+      "cell_widths_m": [
+        {
+          "0": 0.07960526315789473,
+          "1": 0.07999999999999999,
+          "2": 0.07692307692307693
+        },
+        {
+          "0": 0.07960526315789473,
+          "1": 0.07999999999999999,
+          "2": 0.08
+        },
+        {
+          "0": 0.07960526315789473,
+          "1": 0.07999999999999999,
+          "2": 0.07999999999999999
+        },
+        {
+          "0": 0.07960526315789473,
+          "1": 0.08,
+          "2": 0.07692307692307693
+        },
+        {
+          "0": 0.07960526315789473,
+          "1": 0.08,
+          "2": 0.08
+        },
+        {
+          "0": 0.07960526315789473,
+          "1": 0.08,
+          "2": 0.07999999999999999
+        },
+        {
+          "0": 0.07960526315789473,
+          "1": 0.07812499999999999,
+          "2": 0.07692307692307693
+        },
+        {
+          "0": 0.07960526315789473,
+          "1": 0.07812499999999999,
+          "2": 0.08
+        },
+        {
+          "0": 0.07960526315789473,
+          "1": 0.07812499999999999,
+          "2": 0.07999999999999999
+        }
+      ],
+      "status": "ESTATICA_OK_EJECUCION_PENDIENTE"
+    },
+    {
+      "case": "malla/gruesa",
+      "geometry_sha256": "495847996f08aae10e415a09a17f17dbd1552aa721ac75c0e5da1c3924e81487",
+      "dictionaries_read": 19,
+      "background_cells": 89987,
+      "blocks": 2,
+      "vertices": 12,
+      "cell_widths_m": [
+        {
+          "0": 0.1130841121495327,
+          "1": 0.09999999999999999,
+          "2": 0.11034482758620691
+        },
+        {
+          "0": 0.1130841121495327,
+          "1": 0.11200000000000002,
+          "2": 0.11034482758620691
+        }
+      ],
+      "status": "ESTATICA_OK_EJECUCION_PENDIENTE"
+    },
+    {
+      "case": "malla/media",
+      "geometry_sha256": "495847996f08aae10e415a09a17f17dbd1552aa721ac75c0e5da1c3924e81487",
+      "dictionaries_read": 19,
+      "background_cells": 243200,
+      "blocks": 2,
+      "vertices": 12,
+      "cell_widths_m": [
+        {
+          "0": 0.07960526315789473,
+          "1": 0.07999999999999999,
+          "2": 0.08
+        },
+        {
+          "0": 0.07960526315789473,
+          "1": 0.08,
+          "2": 0.08
+        }
+      ],
+      "status": "ESTATICA_OK_EJECUCION_PENDIENTE"
+    },
+    {
+      "case": "malla/fina",
+      "geometry_sha256": "495847996f08aae10e415a09a17f17dbd1552aa721ac75c0e5da1c3924e81487",
+      "dictionaries_read": 19,
+      "background_cells": 707484,
+      "blocks": 2,
+      "vertices": 12,
+      "cell_widths_m": [
+        {
+          "0": 0.05654205607476635,
+          "1": 0.049999999999999996,
+          "2": 0.056140350877192984
+        },
+        {
+          "0": 0.05654205607476635,
+          "1": 0.05600000000000001,
+          "2": 0.056140350877192984
+        }
+      ],
+      "status": "ESTATICA_OK_EJECUCION_PENDIENTE"
+    },
+    {
+      "case": "temporal/dt",
+      "geometry_sha256": "495847996f08aae10e415a09a17f17dbd1552aa721ac75c0e5da1c3924e81487",
+      "dictionaries_read": 19,
+      "background_cells": 243200,
+      "blocks": 2,
+      "vertices": 12,
+      "cell_widths_m": [
+        {
+          "0": 0.07960526315789473,
+          "1": 0.07999999999999999,
+          "2": 0.08
+        },
+        {
+          "0": 0.07960526315789473,
+          "1": 0.08,
+          "2": 0.08
+        }
+      ],
+      "status": "ESTATICA_OK_EJECUCION_PENDIENTE"
+    },
+    {
+      "case": "temporal/dt_mitad",
+      "geometry_sha256": "495847996f08aae10e415a09a17f17dbd1552aa721ac75c0e5da1c3924e81487",
+      "dictionaries_read": 19,
+      "background_cells": 243200,
+      "blocks": 2,
+      "vertices": 12,
+      "cell_widths_m": [
+        {
+          "0": 0.07960526315789473,
+          "1": 0.07999999999999999,
+          "2": 0.08
+        },
+        {
+          "0": 0.07960526315789473,
+          "1": 0.08,
+          "2": 0.08
+        }
+      ],
+      "status": "ESTATICA_OK_EJECUCION_PENDIENTE"
+    },
+    {
+      "case": "temporal/dt_cuarto",
+      "geometry_sha256": "495847996f08aae10e415a09a17f17dbd1552aa721ac75c0e5da1c3924e81487",
+      "dictionaries_read": 19,
+      "background_cells": 243200,
+      "blocks": 2,
+      "vertices": 12,
+      "cell_widths_m": [
+        {
+          "0": 0.07960526315789473,
+          "1": 0.07999999999999999,
+          "2": 0.08
+        },
+        {
+          "0": 0.07960526315789473,
+          "1": 0.08,
+          "2": 0.08
+        }
+      ],
+      "status": "ESTATICA_OK_EJECUCION_PENDIENTE"
+    }
+  ],
+  "statement": "No se gener\u00f3 ni valid\u00f3 ninguna malla ni soluci\u00f3n CFD"
+}

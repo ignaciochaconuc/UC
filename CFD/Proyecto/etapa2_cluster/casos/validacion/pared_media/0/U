@@ -1,0 +1,34 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    location    "0";
+    object      U;
+}
+
+dimensions      [0 1 -1 0 0 0 0];
+internalField   uniform (41.67 0 0);
+
+boundaryField
+{
+    entrada
+    {
+        type fixedValue;
+        value $internalField;
+    }
+    salida
+    {
+        type inletOutlet;
+        inletValue uniform (0 0 0);
+        value $internalField;
+    }
+    "(lateralProximo|lateralLejano|superior|inferior)"
+    {
+        type slip;
+    }
+    "espejo.*"
+    {
+        type noSlip;
+    }
+}

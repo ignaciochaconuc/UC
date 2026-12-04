@@ -1,0 +1,6 @@
+#!/usr/bin/env python3
+from pathlib import Path
+import os,sys
+p=Path(__file__).resolve().parent
+root=next(x for x in p.parents if (x/'tools/run_case.py').is_file())
+os.execv(sys.executable,[sys.executable,str(root/'tools/run_case.py'),'resume','--case',str(p),*sys.argv[1:]])

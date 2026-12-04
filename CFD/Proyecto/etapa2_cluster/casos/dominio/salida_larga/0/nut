@@ -1,0 +1,35 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      nut;
+}
+
+dimensions      [0 2 -1 0 0 0 0];
+internalField   uniform 0.003913432;
+
+boundaryField
+{
+    entrada
+    {
+        type calculated;
+        value $internalField;
+    }
+    salida
+    {
+        type calculated;
+        value $internalField;
+    }
+    "(lateralProximo|lateralLejano|superior|inferior)"
+    {
+        type calculated;
+        value $internalField;
+    }
+    "espejo.*"
+    {
+        type nutLowReWallFunction;
+        value uniform 0;
+    }
+}

@@ -1,0 +1,21 @@
+FoamFile
+{
+    format ascii;
+    class dictionary;
+    object meshQualityDict;
+}
+// Criterios explícitos; no hay relajación automática al final del mallado.
+maxNonOrtho 65;
+maxBoundarySkewness 20;
+maxInternalSkewness 4;
+maxConcave 80;
+minVol 1e-18;
+minTetQuality 1e-15;
+minTwist 0.02;
+// Anisotropía de capas: NO equivale a aceptar cualquier celda mal condicionada.
+minDeterminant 1e-5;
+minFaceWeight 0.05;
+minVolRatio 0.01;
+nSmoothScale 4;
+errorReduction 0.75;
+relaxed { maxNonOrtho 65; }

@@ -1,0 +1,45 @@
+INFORMACIÓN QUE DEBE ENTREGAR EL CLÚSTER ANTES DE ADAPTAR EL ENVÍO
+
+- Nombre,documentación,acceso y normas del clúster universitario.
+- Gestor de colas y sintaxis;colas/particiones,cuenta/proyecto y límites.
+- Disponibilidad exacta de OpenFOAM FOUNDATION14,build y ruta.
+  No sustituir por OpenFOAM.com u otra versión por similitud de nombres.
+- Módulos,compilador,WM_OPTIONS,precisión DP/SP,tamaño de etiquetas32/64,
+  arquitectura y endianess para interpretar binarios.
+- MPI con que se compiló OpenFOAM,ABI,lanzador y opciones multinodo;
+  verificar si usa mpirun,srun u otro sin suponer uno.
+- Tareas por nodo,CPU por tarea,hiperhilos,afinidad y memoria por nodo/tarea.
+- Walltime,avisos de terminación,preempción y mecanismo de continuación.
+- Scratch compartido o local,visibilidad entre nodos,quotas de bytes/inodos,
+  política de limpieza y restricciones de I/O. Uncollated puede crear muchos
+  archivos;el flujo entregado no convierte silenciosamente a collated.
+- Python3,NumPy,VTK,Matplotlib. El análisis puede hacerse fuera del clúster.
+- Herramientas de estadísticas del trabajo para medir CPU,RAM,I/O y costo real.
+
+No se creó ni envió ningún archivo de cola. job_body.sh no es un job Slurm/PBS.
+Copiar cluster.example.json y completarlo una vez verificados estos datos.
+
+COSTO DE UN FUTURO MALLADO:REFERENCIAS Y LÍMITES
+No se solicita regeneración en esta entrega:requiere autorización posterior.
+El mallado es serial;su límite principal puede ser RAM,además de tiempo.
+Referencia histórica medida:intento02,333018celdas,82.63s de mallado y
+660220KiB de RSS máximo. Ese costo NO corresponde a la propuesta nueva.
+Intento06 estuvo incompleto:507849celdas antes de capas;no usarlo para afirmar
+cuántas celdas/capas ni cuánto tiempo tendrá una malla final corregida.
+
+Recuento de celdas de FONDO(no final) de los candidatos:
+original/D010:212800;D050:243200;D100:285760;
+entrada_larga:283200;salida_larga:344000;fronteras_lejanas:853632;
+gruesa:89987;media:243200;fina:707484.
+Superficie nominal gruesa/media/fina≈3.536/2.500/1.768mm;
+arista≈1.768/1.250/0.884mm. Las capas añaden celdas posteriormente.
+maxGlobalCells4500000 controla refinamiento,no es un límite estricto de RAM
+ni de celdas finales tras añadir capas. No usarlo como presupuesto suficiente.
+
+No hay una estimación validada de RAM/tiempo/disco de los candidatos. Antes
+de autorizar mallado,acordar con el clúster la memoria y walltime de una sola
+prueba por etapas;medir pico de RAM,tiempo,celdas,cobertura y tamaño en disco
+antes de pedir la fina o toda la matriz. No escalar desde una malla fallida.
+Los backups pre_layers y exportaciones VTK requieren espacio adicional a
+polyMesh y campos;MPI uncollated y reconstrucción multiplican archivos/datos.
+Primero validar pared_media;no reservar ni lanzar todas las variantes a ciegas.

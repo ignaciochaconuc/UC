@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Genera y verifica la malla del espejo. Ejecutar desde Linux o WSL.
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
+for cmd in surfaceCheck blockMesh surfaceFeatures snappyHexMesh checkMesh; do
+    command -v "$cmd" >/dev/null || { echo "Falta $cmd. Activa OpenFOAM Foundation 14."; exit 1; }
+done
+mkdir -p logs
+exec 9>logs/caso.lock
+flock -n 9 || { echo "Hay otra operacion activa en este caso."; exit 1; }
+shopt -s nullglob
+for dir in [0-9]*/ processor*/; do
+    if [[ "$dir" != 0/ ]]; then
+        echo "El caso contiene tiempos o particiones ($dir). Crea una variante para remallarlo."
+        exit 1
+    fi
+done
+rm -f logs/malla_lista
+
+surfaceCheck constant/geometry/espejo.stl 2>&1 | tee logs/surfaceCheck.log
+blockMesh 2>&1 | tee logs/blockMesh.log
+surfaceFeatures 2>&1 | tee logs/surfaceFeatures.log
+# En Foundation 14 snappyHexMesh escribe por defecto en constant/polyMesh.
+snappyHexMesh 2>&1 | tee logs/snappyHexMesh.log
+checkMesh 2>&1 | tee logs/checkMesh.log
+
+if ! grep -Fq 'Mesh OK.' logs/checkMesh.log; then
+    echo "Revisa el final de logs/checkMesh.log antes de lanzar el solver."
+    exit 1
+fi
+python3 - <<'PY'
+from pathlib import Path
+import re
+text = Path("constant/polyMesh/boundary").read_text(errors="replace")
+sections = re.findall(r'(?m)^\s*(espejo\w*)\s*\{([^}]*)\}', text)
+faces = 0
+for name, block in sections:
+    kind = re.search(r'\btype\s+(\w+)\s*;', block)
+    size = re.search(r'\bnFaces\s+(\d+)\s*;', block)
+    if kind and kind[1] == "wall" and size:
+        faces += int(size[1])
+if not faces:
+    raise SystemExit("Falta la pared con caras del espejo. Revisa snappyHexMesh.log y constant/polyMesh/boundary.")
+print(f"Superficie del espejo en la malla: {faces} caras de pared.")
+PY
+touch logs/malla_lista
+echo "Malla lista. Abre espejo.foam en ParaView o continua con bash Allrun."

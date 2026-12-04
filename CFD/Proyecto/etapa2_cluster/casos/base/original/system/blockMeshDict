@@ -1,0 +1,84 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    location "system";
+    object blockMeshDict;
+}
+
+// Malla candidata. Distancia nominal al lateral proximo: 0.1 m.
+scale 1;
+
+vertices
+(
+    (-2.1 -0.2 -1.1)
+    (10 -0.2 -1.1)
+    (10 -0.2 2.1)
+    (-2.1 -0.2 2.1)
+    (-2.1 2.6 -1.1)
+    (10 2.6 -1.1)
+    (10 2.6 2.1)
+    (-2.1 2.6 2.1)
+);
+
+blocks
+(
+    hex (0 1 5 4 3 2 6 7) (152 35 40) simpleGrading (1 1 1)
+);
+
+edges ();
+
+boundary
+(
+    entrada
+    {
+        type patch;
+        faces
+        (
+            (0 3 7 4)
+        );
+    }
+    salida
+    {
+        type patch;
+        faces
+        (
+            (1 5 6 2)
+        );
+    }
+    lateralProximo
+    {
+        type patch;
+        faces
+        (
+            (0 1 2 3)
+        );
+    }
+    lateralLejano
+    {
+        type patch;
+        faces
+        (
+            (4 7 6 5)
+        );
+    }
+    inferior
+    {
+        type patch;
+        faces
+        (
+            (0 4 5 1)
+        );
+    }
+    superior
+    {
+        type patch;
+        faces
+        (
+            (3 2 6 7)
+        );
+    }
+);
+
+mergePatchPairs ();

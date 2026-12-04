@@ -1,0 +1,366 @@
+--- original/system/blockMeshDict
++++ propuesta/system/blockMeshDict
+@@ -7,7 +7,7 @@
+     object blockMeshDict;
+ }
+ 
+-// Malla media. Distancia nominal al lateral proximo: 0.1 m.
++// Malla candidata. Distancia nominal al lateral proximo: 0.1 m.
+ scale 1;
+ 
+ vertices
+--- original/system/controlDict
++++ propuesta/system/controlDict
+@@ -24,8 +24,8 @@
+ writeInterval       0.002;
+ purgeWrite          0;
+ writeFormat         binary;
+-writePrecision      10;
++writePrecision      16;
+ writeCompression    off;
+ timeFormat          general;
+-timePrecision       10;
++timePrecision       14;
+ runTimeModifiable   yes;
+--- original/system/decomposeParDict
++++ propuesta/system/decomposeParDict
+@@ -1,11 +1,3 @@
+-FoamFile
+-{
+-    version     2.0;
+-    format      ascii;
+-    class       dictionary;
+-    location    "system";
+-    object      decomposeParDict;
+-}
+-
+-numberOfSubdomains  4;
+-method              scotch;
++FoamFile { format ascii; class dictionary; object decomposeParDict; }
++numberOfSubdomains 4;
++method scotch;
+--- original/system/functions
++++ propuesta/system/functions
+@@ -77,3 +77,18 @@
+ 
+ // Para promediar desde una reanudacion, ver LEEME.md.
+ #includeIfPresent "promedioActivo"
++
++// Control del balance completo, incluidos bordes slip.
++caudalLaterales
++{
++    type surfaceFieldValue;
++    libs ("libfieldFunctionObjects.so");
++    patches (lateralProximo lateralLejano inferior superior);
++    operation sum;
++    fields (phi);
++    writeFields false;
++    writeControl timeStep;
++    writeInterval 10;
++    executeAtStart false;
++    log false;
++}
+--- original/system/fvSolution
++++ propuesta/system/fvSolution
+@@ -12,7 +12,7 @@
+     p
+     {
+         solver          GAMG;
+-        smoother        GaussSeidel;
++        smoother        DICGaussSeidel;
+         tolerance       1e-7;
+         relTol          0.05;
+     }
+--- original/system/meshQualityDict
++++ propuesta/system/meshQualityDict
+@@ -1,10 +1,21 @@
+ FoamFile
+ {
+-    version     2.0;
+-    format      ascii;
+-    class       dictionary;
+-    location    "system";
+-    object      meshQualityDict;
++    format ascii;
++    class dictionary;
++    object meshQualityDict;
+ }
+-
+-#includeEtc "caseDicts/mesh/generation/meshQualityDict.cfg"
++// Criterios explícitos; no hay relajación automática al final del mallado.
++maxNonOrtho 65;
++maxBoundarySkewness 20;
++maxInternalSkewness 4;
++maxConcave 80;
++minVol 1e-18;
++minTetQuality 1e-15;
++minTwist 0.02;
++// Anisotropía de capas: NO equivale a aceptar cualquier celda mal condicionada.
++minDeterminant 1e-5;
++minFaceWeight 0.05;
++minVolRatio 0.01;
++nSmoothScale 4;
++errorReduction 0.75;
++relaxed { maxNonOrtho 65; }
+--- original/system/snappyHexMeshDict
++++ propuesta/system/snappyHexMeshDict
+@@ -39,17 +39,17 @@
+     maxLocalCells         3500000;
+     maxGlobalCells        4500000;
+     minRefinementCells    0;
+-    nCellsBetweenLevels   3;
++    nCellsBetweenLevels   4;
+     resolveFeatureAngle   30;
+     features
+     (
+-        { file "espejo.eMesh"; level 5; }
++        { file "espejo.eMesh"; level 6; }
+     );
+     refinementSurfaces
+     {
+         espejo
+         {
+-            level (4 5);
++            level (5 5);
+             patchInfo { type wall; }
+         }
+     }
+@@ -58,7 +58,7 @@
+         espejo
+         {
+             mode distance;
+-            levels ((0.018 4) (0.055 3));
++            levels ((0.018 5) (0.055 4));
+         }
+         estelaCercana { mode inside; level 3; }
+         estelaLejana  { mode inside; level 2; }
+@@ -70,9 +70,9 @@
+ {
+     nSmoothPatch        3;
+     tolerance           2.0;
+-    nSolveIter          60;
+-    nRelaxIter          5;
+-    nFeatureSnapIter    12;
++    nSolveIter          100;
++    nRelaxIter          8;
++    nFeatureSnapIter    20;
+     implicitFeatureSnap false;
+     explicitFeatureSnap true;
+     multiRegionFeatureSnap false;
+@@ -89,7 +89,11 @@
+         "espejo.*" { nSurfaceLayers 16; }
+     }
+     featureAngle            75;
+-    nLayerIter              60;
++    nLayerIter              100;
++    nRelaxedIter            100;
++    nBufferCellsNoExtrude    0;
++    nGrow                   0;
+     maxThicknessToMedialRatio 0.3;
+ }
++writeFlags (layerSets layerFields);
+ mergeTolerance 1e-7;
+--- /dev/null
++++ propuesta/system/snappyHexMeshDict.layers
+@@ -0,0 +1,99 @@
++FoamFile
++{
++    version     2.0;
++    format      ascii;
++    class       dictionary;
++    location    "system";
++    object      snappyHexMeshDict;
++}
++
++#includeEtc "caseDicts/mesh/generation/snappyHexMeshDict.cfg"
++
++castellatedMesh off;
++snap            off;
++addLayers       on;
++
++geometry
++{
++    espejo
++    {
++        type triSurface;
++        file "espejo.stl";
++    }
++    estelaCercana
++    {
++        type box;
++        min (-0.13 -0.145 -0.145);
++        max ( 0.55  0.145  0.145);
++    }
++    estelaLejana
++    {
++        type box;
++        min (-0.16 -0.20 -0.20);
++        max ( 1.30  0.20  0.20);
++    }
++}
++
++castellatedMeshControls
++{
++    maxLocalCells         3500000;
++    maxGlobalCells        4500000;
++    minRefinementCells    0;
++    nCellsBetweenLevels   4;
++    resolveFeatureAngle   30;
++    features
++    (
++        { file "espejo.eMesh"; level 6; }
++    );
++    refinementSurfaces
++    {
++        espejo
++        {
++            level (5 5);
++            patchInfo { type wall; }
++        }
++    }
++    refinementRegions
++    {
++        espejo
++        {
++            mode distance;
++            levels ((0.018 5) (0.055 4));
++        }
++        estelaCercana { mode inside; level 3; }
++        estelaLejana  { mode inside; level 2; }
++    }
++    insidePoint (-1.731 0.413 0.273);
++}
++
++snapControls
++{
++    nSmoothPatch        3;
++    tolerance           2.0;
++    nSolveIter          100;
++    nRelaxIter          8;
++    nFeatureSnapIter    20;
++    implicitFeatureSnap false;
++    explicitFeatureSnap true;
++    multiRegionFeatureSnap false;
++}
++
++addLayersControls
++{
++    relativeSizes       false;
++    firstLayerThickness 1.6e-5;
++    expansionRatio      1.30;
++    minThickness        8e-6;
++    layers
++    {
++        "espejo.*" { nSurfaceLayers 16; }
++    }
++    featureAngle            75;
++    nLayerIter              100;
++    nRelaxedIter            100;
++    nBufferCellsNoExtrude    0;
++    nGrow                   0;
++    maxThicknessToMedialRatio 0.3;
++}
++writeFlags (layerSets layerFields);
++mergeTolerance 1e-7;
+--- /dev/null
++++ propuesta/system/snappyHexMeshDict.snap
+@@ -0,0 +1,99 @@
++FoamFile
++{
++    version     2.0;
++    format      ascii;
++    class       dictionary;
++    location    "system";
++    object      snappyHexMeshDict;
++}
++
++#includeEtc "caseDicts/mesh/generation/snappyHexMeshDict.cfg"
++
++castellatedMesh on;
++snap            on;
++addLayers       off;
++
++geometry
++{
++    espejo
++    {
++        type triSurface;
++        file "espejo.stl";
++    }
++    estelaCercana
++    {
++        type box;
++        min (-0.13 -0.145 -0.145);
++        max ( 0.55  0.145  0.145);
++    }
++    estelaLejana
++    {
++        type box;
++        min (-0.16 -0.20 -0.20);
++        max ( 1.30  0.20  0.20);
++    }
++}
++
++castellatedMeshControls
++{
++    maxLocalCells         3500000;
++    maxGlobalCells        4500000;
++    minRefinementCells    0;
++    nCellsBetweenLevels   4;
++    resolveFeatureAngle   30;
++    features
++    (
++        { file "espejo.eMesh"; level 6; }
++    );
++    refinementSurfaces
++    {
++        espejo
++        {
++            level (5 5);
++            patchInfo { type wall; }
++        }
++    }
++    refinementRegions
++    {
++        espejo
++        {
++            mode distance;
++            levels ((0.018 5) (0.055 4));
++        }
++        estelaCercana { mode inside; level 3; }
++        estelaLejana  { mode inside; level 2; }
++    }
++    insidePoint (-1.731 0.413 0.273);
++}
++
++snapControls
++{
++    nSmoothPatch        3;
++    tolerance           2.0;
++    nSolveIter          100;
++    nRelaxIter          8;
++    nFeatureSnapIter    20;
++    implicitFeatureSnap false;
++    explicitFeatureSnap true;
++    multiRegionFeatureSnap false;
++}
++
++addLayersControls
++{
++    relativeSizes       false;
++    firstLayerThickness 1.6e-5;
++    expansionRatio      1.30;
++    minThickness        8e-6;
++    layers
++    {
++        "espejo.*" { nSurfaceLayers 16; }
++    }
++    featureAngle            75;
++    nLayerIter              100;
++    nRelaxedIter            100;
++    nBufferCellsNoExtrude    0;
++    nGrow                   0;
++    maxThicknessToMedialRatio 0.3;
++}
++writeFlags (layerSets layerFields);
++mergeTolerance 1e-7;

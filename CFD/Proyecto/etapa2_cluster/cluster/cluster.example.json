@@ -1,0 +1,19 @@
+{
+  "environment_verified": false,
+  "cluster_name": null,
+  "scheduler": null,
+  "openfoam_distribution": "REQUERIDO: OpenFOAM Foundation",
+  "openfoam_version": "REQUERIDO: 14",
+  "module_commands_to_document": null,
+  "mpi_command": null,
+  "allocated_tasks": null,
+  "memory_GiB": null,
+  "walltime": null,
+  "partition_or_queue": null,
+  "account_or_project": null,
+  "scratch_directory": null,
+  "storage_quota_GiB": null,
+  "file_quota": null,
+  "mpi_abi_verified": false,
+  "notes": "No es un archivo de envío. No supone Slurm ni una instalación de OpenFOAM. Configurar y verificar antes de cualquier ejecución autorizada. mpi_command es una lista, por ejemplo [mpirun,-np,{np}], solo si ese lanzador corresponde al clúster."
+}

@@ -1,0 +1,135 @@
+ICM3920 — DIAGNÓSTICO DE MALLA Y RESOLUCIÓN DE PARED
+24 de noviembre de 2026. Trabajo detenido por indicación del usuario.
+
+1. CONCLUSIÓN
+El caso arranca y resuelve con OpenFOAM Foundation14, pero la malla ensayada
+NO está lista para una simulación definitiva con el objetivo low-Re y+≈1.
+Pasar checkMesh estándar no demuestra cobertura de capas ni resolución de pared.
+No quedan procesos CFD activos. No se iniciarán nuevas simulaciones sin
+autorización. La preparación de casos para el clúster queda para la siguiente etapa.
+
+2. QUÉ SE COMPLETÓ Y QUÉ NO
+Entorno:Ubuntu24.04.4/WSL2, OpenFOAM14 build14-7b05503f98a8.
+Mallados en serie; ensayo de flujo con4 procesos MPI, modelo URANS SST/PIMPLE.
+Se conservaron fluido, velocidad, geometría STL, dominio y condiciones físicas.
+El ensayo se detuvo ordenadamente en t=0.002169557486s,594 pasos,
+y reconstruyó sus campos. NO se completó el piloto previsto de0.02s.
+Duración del lanzador≈14min32s; Courant máximo registrado0.6998178491.
+Últimos residuos finales:p5.62e-8,k1.87e-10,omega4.10e-12;
+Ux1.86e-9,Uy4.12e-12,Uz1.32e-11. Sin divergencia observada en ese intervalo.
+La suma global de caudales es indistinguible de cero a la precisión exportada;
+no interpretar las cifras inferiores al redondeo como exactitud física.
+Cd instantáneo final0.8318873:transitorio, no convergido ni apto para conclusiones.
+
+3. MALLA DEL ENSAYO (base_piloto01)
+333018 celdas; espejo:5493 caras de pared; superficie cerrada.
+No ortogonalidad:máxima58.5341°,media5.55782°; skewness máximo0.846743.
+Aspect ratio máximo239.284; volumen mínimo5.04324e-10m³, sin negativos.
+checkMesh estándar y checkMesh -meshQuality:Mesh OK con criterios archivados.
+checkMesh -allGeometry -allTopology:NO aprobación completa:
+1033 celdas con determinante<0.001 y8691 celdas cóncavas.
+Face tets OK en la malla seleccionada; las30 caras deficientes del primer
+intento se eliminaron al exigir calidad positiva de descomposición.
+Reducir minDeterminant de0.001 a1e-5 permitió anisotropía:es una modificación
+del criterio de aceptación, no una reparación de las capas ni prueba de precisión.
+
+Capas medidas en la pared, extraídas de nSurfaceLayers:
+  Solicitadas16; obtenidas0–15; media por caras2.862; ponderada por área2.821.
+  Sin capas:1293 caras,41.51% del área total del espejo.
+  Cara curva:61.80% de su área sin capas.
+  Tapa plana:sin áreas totalmente desprovistas de capas, pero espesor insuficiente
+  para el objetivo de resolución, como muestra su y+.
+El59% del resumen snappy corresponde al espesor relativo medio por caras;
+NO es el porcentaje de cobertura de capas.
+
+4. y+ MEDIDO EN t=0.002s (NO ES UN RESULTADO ESTACIONARIO)
+Todo el espejo:
+  mínimo0.1562; máximo111.563; media por caras31.0003;
+  media ponderada por área34.1346.
+  Área con y+≤1:2.79%; con y+≤2:5.50%; con y+≤5:10.05%.
+Cara curva:
+  media ponderada por área45.698; máximo111.563; ninguna cara con y+≤2.
+Tapa plana:
+  media ponderada por área10.476; máximo23.745.
+Zonas sin capas:media ponderada53.643; zonas con capas:20.287.
+Por tanto, no basta con aumentar la cobertura:hay que comprobar también
+la altura real de la primera celda en las zonas que sí tienen capas.
+La estabilidad algebraica observada no valida nutLowReWallFunction con esta
+resolución de pared. Tampoco corresponde cambiar a funciones de pared de alto
+y+ solamente para acomodar una malla que no alcanzó el objetivo planteado.
+
+5. CAUSAS CONFIRMADAS E HIPÓTESIS PENDIENTES
+Confirmado en logs y código Foundation14:
+- Se descartan extrusiones por controles de calidad. El intento original
+  detectó14787 caras sobre celdas que incumplían minDeterminant0.001 al añadir capas.
+- Al impedir tets deficientes, el intento02 detectó2519 caras problemáticas
+  en la primera inserción y eliminó extrusiones. Esto redujo cobertura.
+- El truncamiento progresivo cerca de zonas sin extrusión reduce el número
+  de capas. En snappyLayerDriver el espesor desplazado y el reparto entre
+  capas dependen del número local:solicitar primera capa16µm NO certifica
+  que ese sea el espesor final después del truncamiento.
+- featureAngle75 impide extruir a través de bordes con cambios de normales
+  mayores. El borde de90° requiere un tratamiento de terminación controlado.
+- El STL está cerrado y no tiene triángulos ilegales, pero presenta triángulos
+  alargados:surfaceCheck da calidad mínima4.55e-5. Esto merece revisión;
+  no demuestra por sí solo que sea la causa única del fallo de capas.
+Hipótesis:no planaridad de caras ajustadas, curvatura, transiciones y
+terminación de capas contribuyen a los rechazos. Hace falta localizar las
+caras rechazadas y sus celdas para separar esas contribuciones.
+
+6. AJUSTES PROBADOS:RESULTADOS Y LÍMITES
+Intento01,original:330912 celdas,media2.48 capas;30 caras con tets deficientes.
+Intento02,usado en ensayo:333018 celdas,media2.86 capas;sin tets deficientes.
+  minTetQuality1e-15,minVol1e-18,minDeterminant1e-5;
+  layerFields para medir capas y caudalLaterales para balance completo.
+Intento03,nBufferCellsNoExtrude=-1:terminó sin capas;descartado y conservado.
+Intento04,featureAngle130 y normales más suavizadas:media2.11 capas;descartado.
+Intento05,expansión1.20:media≈2.65 capas;sin mejora suficiente;descartado.
+Intento06,superficie nivel5,arista6 y bandas5/4:INTERRUMPIDO por solicitud
+  del usuario. No hubo checkMesh final ni ensayo de flujo.
+  Antes de interrumpir, la primera inserción detectó3584 caras con tets
+  deficientes y eliminó1372 extrusiones. No hay evidencia de solución final.
+No asumir que aumentar niveles, ángulos o recursos resuelve el problema.
+El suavizador GAMG se cambió de GaussSeidel a DICGaussSeidel porque requería
+≈250 iteraciones en pFinal; bajaron inmediatamente a≈7–10 con igual tolerancia.
+Esto mejoró el costo algebraico, sin corregir la malla ni el y+.
+
+7. QUÉ DEBEMOS CORREGIR ANTES DE LOS ESTUDIOS
+A. Localizar en ParaView las regiones sin capas, sus terminaciones y los
+   rechazos por tets/determinante, particularmente en la cara curva y borde.
+   Conservar controles contra volúmenes/tets negativos. Cualquier aceptación
+   de determinantes pequeños debe justificar anisotropía y revisar ubicación.
+B. Corregir la combinación de resolución tangencial, ajuste al STL y transición
+   de capas. Refinar localmente donde se demuestre necesario y revisar la
+   triangulación alargada; no modificar la forma física sin medir desviaciones.
+   El intento06 solo es una propuesta no validada, no una malla de referencia.
+C. Diseñar terminaciones de capa en el borde que eviten la pérdida extensa
+   sobre la curva. No repetir -1 ni angle130 como soluciones supuestas:
+   ya se probaron y no mejoraron la situación.
+D. Comprobar altura real de primera celda/centro, número y espesor de capas
+   por región. Verificar después y+ del orden de1 sobre la pared resuelta,
+   cuantificando por área las excepciones cerca de singularidades geométricas.
+   Usar min/mediana/percentiles/máximo y mapas; no solo una media global.
+E. Validar esa corrección mediante mallado y un ensayo breve en el clúster,
+   únicamente cuando se autorice ejecutar. Después fijar una referencia
+   coherente para independencias de dominio,malla y paso temporal.
+Más núcleos no corrigen esta deficiencia. Primero hay que resolver la malla
+de pared; comparar Cd entre mallas con tratamientos de pared distintos
+confundiría el estudio de independencia.
+
+8. ARCHIVOS CONSERVADOS
+Espejo_OpenFOAM14.zip:intacto, fuera de etapa1;SHA256 en auditoria/zip.sha256.
+auditoria/original/:copia completa del paquete sin cambios.
+Espejo_OF14/base_piloto01/:malla ensayada,campos reconstruidos,particiones,
+  logs,postProcessing,Cd_t.csv,Cd_t.png y diagnostico/ con PNG,CSV,NPZ y JSON.
+Espejo_OF14/base_intento01,03,04,05/:variantes y logs conservados.
+Espejo_OF14/base/:intento06 incompleto;ESTADO_NO_VALIDADO.txt advierte su estado;
+  Allrun no tiene el marcador de malla validada necesario para arrancar.
+auditoria/allmesh_01..06.log:salidas y recursos de los intentos.
+auditoria/piloto_01.log y piloto_01_recursos.csv:ejecución y recursos del ensayo.
+auditoria/comandos.md:comandos,decisiones y detenciones registradas.
+auditoria/cambios_hasta_detencion.patch:diff del ensayo y variante incompleta.
+auditoria/diagnostico_pared_regiones.json:estadísticas por región.
+VISUALIZAR.txt:instrucciones para abrir los campos existentes, sin ejecutar CFD.
+No se eliminaron los originales ni los resultados de los intentos anteriores.
+No se generó una batería de casos de independencia en esta etapa.

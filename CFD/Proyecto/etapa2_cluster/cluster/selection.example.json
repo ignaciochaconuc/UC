@@ -1,0 +1,62 @@
+{
+  "confirmed": false,
+  "selected_lateral_m": 0.5,
+  "selected_domain_extensions": {},
+  "statistics_start_s": null,
+  "statistics_end_s": null,
+  "note": "Valores provisionales. Elegir con evidencia de validaci\u00f3n e independencia; completar ventanas y regenerar casos nuevos si cambian dominio/dt/duraci\u00f3n.",
+  "study_parameters": {
+    "base/original": {
+      "dt_s": 1e-06,
+      "end_s": 0.1
+    },
+    "dominio/D010": {
+      "dt_s": 1e-06,
+      "end_s": 0.1
+    },
+    "dominio/D050": {
+      "dt_s": 1e-06,
+      "end_s": 0.1
+    },
+    "dominio/D100": {
+      "dt_s": 1e-06,
+      "end_s": 0.1
+    },
+    "dominio/entrada_larga": {
+      "dt_s": 1e-06,
+      "end_s": 0.1
+    },
+    "dominio/salida_larga": {
+      "dt_s": 1e-06,
+      "end_s": 0.1
+    },
+    "dominio/fronteras_lejanas": {
+      "dt_s": 1e-06,
+      "end_s": 0.1
+    },
+    "malla/gruesa": {
+      "dt_s": 1e-06,
+      "end_s": 0.1
+    },
+    "malla/media": {
+      "dt_s": 1e-06,
+      "end_s": 0.1
+    },
+    "malla/fina": {
+      "dt_s": 1e-06,
+      "end_s": 0.1
+    },
+    "temporal/dt": {
+      "dt_s": 1e-06,
+      "end_s": 0.1
+    },
+    "temporal/dt_mitad": {
+      "dt_s": 5e-07,
+      "end_s": 0.1
+    },
+    "temporal/dt_cuarto": {
+      "dt_s": 2.5e-07,
+      "end_s": 0.1
+    }
+  }
+}

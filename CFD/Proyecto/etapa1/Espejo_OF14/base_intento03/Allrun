@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Calcula o reanuda el flujo. Sin argumento usa un nucleo, con 4 usa cuatro.
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
+if [[ $# -gt 1 || ! "${1:-1}" =~ ^[1-9][0-9]*$ ]]; then
+    echo "Uso: bash Allrun [numero_de_procesos]"
+    exit 2
+fi
+n=${1:-1}
+command -v foamRun >/dev/null || { echo "Activa OpenFOAM Foundation 14 en esta terminal."; exit 1; }
+if [[ ! -f logs/malla_lista || ! -s constant/polyMesh/boundary ]]; then
+    echo "Primero ejecuta bash Allmesh para construir y comprobar la malla."
+    exit 1
+fi
+exec 9>logs/caso.lock
+flock -n 9 || { echo "Hay otra operacion activa en este caso."; exit 1; }
+shopt -s nullglob
+particiones=(processor[0-9]*)
+for dir in processors[0-9]*; do
+    echo "Se detecto una descomposicion collated. Este lanzador usa uncollated. Usa su descomposicion original o una copia nueva."
+    exit 1
+done
+if (( n == 1 )); then
+    if (( ${#particiones[@]} > 0 )); then
+        echo "El caso esta descompuesto en ${#particiones[@]} procesos. Reanuda con bash Allrun ${#particiones[@]}."
+        exit 1
+    fi
+    foamRun -solver incompressibleFluid 2>&1 | tee -a logs/solver.log
+else
+    for cmd in decomposePar mpirun reconstructPar foamDictionary; do
+        command -v "$cmd" >/dev/null || { echo "Falta $cmd para la ejecucion paralela."; exit 1; }
+    done
+    if (( ${#particiones[@]} == 0 )); then
+        foamDictionary system/decomposeParDict -entry numberOfSubdomains -set "$n" >/dev/null
+        sel=()
+        for dir in [0-9]*/; do
+            if [[ "$dir" != 0/ ]]; then sel=(-latestTime); break; fi
+        done
+        decomposePar -fileHandler uncollated "${sel[@]}" 2>&1 | tee logs/decomposePar.log
+    elif (( ${#particiones[@]} != n )); then
+        echo "Existen ${#particiones[@]} particiones. Reanuda con ese numero de procesos."
+        exit 1
+    fi
+    for ((i=0; i<n; i++)); do
+        [[ -d "processor$i/constant/polyMesh" ]] || { echo "Descomposicion incompleta en processor$i."; exit 1; }
+    done
+    mpirun -np "$n" foamRun -fileHandler uncollated -solver incompressibleFluid -parallel 2>&1 | tee -a logs/solver.log
+    reconstructPar -fileHandler uncollated -newTimes 2>&1 | tee -a logs/reconstructPar.log
+fi

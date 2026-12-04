@@ -1,0 +1,24 @@
+{
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "WM_PROJECT": "OpenFOAM",
+  "WM_PROJECT_VERSION": "14",
+  "WM_PROJECT_DIR": "/opt/openfoam14",
+  "tools": {
+    "foamRun": "/opt/openfoam14/platforms/linux64GccDPInt32Opt/bin/foamRun",
+    "foamDictionary": "/opt/openfoam14/platforms/linux64GccDPInt32Opt/bin/foamDictionary",
+    "surfaceCheck": "/opt/openfoam14/platforms/linux64GccDPInt32Opt/bin/surfaceCheck",
+    "blockMesh": "/opt/openfoam14/platforms/linux64GccDPInt32Opt/bin/blockMesh",
+    "surfaceFeatures": "/opt/openfoam14/platforms/linux64GccDPInt32Opt/bin/surfaceFeatures",
+    "snappyHexMesh": "/opt/openfoam14/platforms/linux64GccDPInt32Opt/bin/snappyHexMesh",
+    "checkMesh": "/opt/openfoam14/platforms/linux64GccDPInt32Opt/bin/checkMesh",
+    "decomposePar": "/opt/openfoam14/platforms/linux64GccDPInt32Opt/bin/decomposePar",
+    "reconstructPar": "/opt/openfoam14/platforms/linux64GccDPInt32Opt/bin/reconstructPar",
+    "foamToVTK": "/opt/openfoam14/platforms/linux64GccDPInt32Opt/bin/foamToVTK"
+  },
+  "python_packages": {
+    "numpy": true,
+    "matplotlib": true,
+    "vtk": true
+  },
+  "note": "Informaci\u00f3n local. Foundation14, MPI ABI, m\u00f3dulos, recursos y colas deben verificarse en el cl\u00faster."
+}

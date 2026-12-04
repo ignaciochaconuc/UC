@@ -1,0 +1,15 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      meshQualityDict;
+}
+
+#includeEtc "caseDicts/mesh/generation/meshQualityDict.cfg"
+
+// Etapa 1: aceptar anisotropia de capas finas, impedir tets negativos.
+minDeterminant 1e-5;
+minTetQuality 1e-15;
+minVol 1e-18;

@@ -1,0 +1,13 @@
+{
+  "alternative_matrix_cases": 14,
+  "dictionary_reads": 266,
+  "selected_lateral_m": 1.0,
+  "selected_extensions": {
+    "xmax": 15.0
+  },
+  "dt_s": 2e-07,
+  "end_s": 0.5,
+  "fieldAverage_dictionary_read": true,
+  "CFD_executed": false,
+  "note": "Verificaci\u00f3n de configuraci\u00f3n alternativa en carpeta temporal, no resultados CFD"
+}

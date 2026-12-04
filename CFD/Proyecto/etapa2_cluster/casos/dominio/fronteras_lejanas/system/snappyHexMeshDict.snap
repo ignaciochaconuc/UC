@@ -1,0 +1,99 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      snappyHexMeshDict;
+}
+
+#includeEtc "caseDicts/mesh/generation/snappyHexMeshDict.cfg"
+
+castellatedMesh on;
+snap            on;
+addLayers       off;
+
+geometry
+{
+    espejo
+    {
+        type triSurface;
+        file "espejo.stl";
+    }
+    estelaCercana
+    {
+        type box;
+        min (-0.13 -0.145 -0.145);
+        max ( 0.55  0.145  0.145);
+    }
+    estelaLejana
+    {
+        type box;
+        min (-0.16 -0.20 -0.20);
+        max ( 1.30  0.20  0.20);
+    }
+}
+
+castellatedMeshControls
+{
+    maxLocalCells         3500000;
+    maxGlobalCells        4500000;
+    minRefinementCells    0;
+    nCellsBetweenLevels   4;
+    resolveFeatureAngle   30;
+    features
+    (
+        { file "espejo.eMesh"; level 6; }
+    );
+    refinementSurfaces
+    {
+        espejo
+        {
+            level (5 5);
+            patchInfo { type wall; }
+        }
+    }
+    refinementRegions
+    {
+        espejo
+        {
+            mode distance;
+            levels ((0.018 5) (0.055 4));
+        }
+        estelaCercana { mode inside; level 3; }
+        estelaLejana  { mode inside; level 2; }
+    }
+    insidePoint (-1.731 0.413 0.273);
+}
+
+snapControls
+{
+    nSmoothPatch        3;
+    tolerance           2.0;
+    nSolveIter          100;
+    nRelaxIter          8;
+    nFeatureSnapIter    20;
+    implicitFeatureSnap false;
+    explicitFeatureSnap true;
+    multiRegionFeatureSnap false;
+}
+
+addLayersControls
+{
+    relativeSizes       false;
+    firstLayerThickness 1.6e-5;
+    expansionRatio      1.30;
+    minThickness        8e-6;
+    layers
+    {
+        "espejo.*" { nSurfaceLayers 16; }
+    }
+    featureAngle            75;
+    nLayerIter              100;
+    nRelaxedIter            100;
+    nBufferCellsNoExtrude    0;
+    nGrow                   0;
+    maxThicknessToMedialRatio 0.3;
+}
+writeFlags (layerSets layerFields);
+mergeTolerance 1e-7;

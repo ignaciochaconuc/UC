@@ -1,0 +1,79 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      functions;
+}
+
+arrastre
+{
+    type            forceCoeffs;
+    libs            ("libforces.so");
+    patches         ("espejo.*");
+    rho             rhoInf;
+    rhoInf          1.184;
+    CofR            (0 0 0);
+    dragDir         (1 0 0);
+    liftDir         (0 0 1);
+    pitchAxis       (0 1 0);
+    magUInf         41.67;
+    lRef            0.20;
+    Aref            0.03140331153;
+    writeControl    timeStep;
+    writeInterval   1;
+    executeAtStart  false;
+    log             false;
+}
+fuerzas
+{
+    type            forces;
+    libs            ("libforces.so");
+    patches         ("espejo.*");
+    rho             rhoInf;
+    rhoInf          1.184;
+    CofR            (0 0 0);
+    writeControl    timeStep;
+    writeInterval   1;
+    executeAtStart  false;
+    log             false;
+}
+yPlus
+{
+    type            yPlus;
+    libs            ("libfieldFunctionObjects.so");
+    executeControl  writeTime;
+    writeControl    writeTime;
+    executeAtStart  false;
+    log             true;
+}
+caudalEntrada
+{
+    type            surfaceFieldValue;
+    libs            ("libfieldFunctionObjects.so");
+    patch           entrada;
+    operation       sum;
+    fields          (phi);
+    writeFields     false;
+    writeControl    timeStep;
+    writeInterval   10;
+    executeAtStart  false;
+    log             false;
+}
+caudalSalida
+{
+    type            surfaceFieldValue;
+    libs            ("libfieldFunctionObjects.so");
+    patch           salida;
+    operation       sum;
+    fields          (phi);
+    writeFields     false;
+    writeControl    timeStep;
+    writeInterval   10;
+    executeAtStart  false;
+    log             false;
+}
+
+// Para promediar desde una reanudacion, ver LEEME.md.
+#includeIfPresent "promedioActivo"

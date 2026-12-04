@@ -1,0 +1,10 @@
+TRABAJO LOCAL DETENIDO POR SOLICITUD DEL USUARIO
+
+Diagnóstico:DIAGNOSTICO_MALLA.txt.
+Ensayo y resultados:Espejo_OF14/base_piloto01.
+Tiempo alcanzado:0.002169557486s;no se completó0.02s.
+Espejo_OF14/base es un mallado incompleto:NO validado.
+Todos los STL de las variantes son idénticos al original del ZIP.
+Sin procesos CFD activos al cerrar el diagnóstico.
+No ejecutar nuevas simulaciones sin autorización.
+La preparación de los casos del clúster será la siguiente etapa.

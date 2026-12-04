@@ -1,0 +1,75 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  14
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      binary;
+    class       volScalarField;
+    location    "0";
+    object      nut;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 2 -1 0 0 0 0];
+
+internalField   uniform 0.003913432;
+
+boundaryField
+{
+    entrada
+    {
+        type            calculated;
+        value           uniform 0.003913432;
+    }
+    salida
+    {
+        type            calculated;
+        value           nonuniform List<scalar> 
+0
+;
+    }
+    lateralProximo
+    {
+        type            calculated;
+        value           uniform 0.003913432;
+    }
+    lateralLejano
+    {
+        type            calculated;
+        value           uniform 0.003913432;
+    }
+    inferior
+    {
+        type            calculated;
+        value           uniform 0.003913432;
+    }
+    superior
+    {
+        type            calculated;
+        value           uniform 0.003913432;
+    }
+    espejo
+    {
+        type            nutLowReWallFunction;
+        value           nonuniform List<scalar> 
+0
+;
+    }
+    procBoundary0to1
+    {
+        type            processor;
+        value           uniform 0.003913432;
+    }
+    procBoundary0to3
+    {
+        type            processor;
+        value           uniform 0.003913432;
+    }
+}
+
+
+// ************************************************************************* //
