@@ -1,0 +1,14 @@
+{
+  "status": "CAPAS_RECUPERADAS_CALIDAD_GLOBAL_PENDIENTE_NO_APROBADA_PARA_CFD",
+  "mesh_generated": true,
+  "CFD_executed": false,
+  "further_execution_stopped": true,
+  "cells": 228659,
+  "wall_seconds": 51.07305543300026,
+  "peak_RSS_MiB": 453.6328125,
+  "coverage_all": 1.0,
+  "coverage_rear": 1.0,
+  "all_requested_layers_obtained": true,
+  "extended_check_pass": false,
+  "new_yPlus_available": false
+}

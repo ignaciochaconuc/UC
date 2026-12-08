@@ -1,0 +1,655 @@
+{
+  "old_quality": {
+    "cells": 56762,
+    "points": 65522,
+    "wall_faces": {
+      "espejo": 1528
+    },
+    "non_orth_max_deg": 45.9075590791,
+    "non_orth_mean_deg": 7.31179226482,
+    "skewness_max": 0.6893984707,
+    "aspect_ratio_max": 12.3180109152,
+    "min_volume_m3": 1.48134875393e-08,
+    "min_face_area_m2": 1.18539436224e-06,
+    "min_cell_determinant": 0.0166714473622,
+    "min_face_weight": 0.050897358338,
+    "min_volume_ratio": 0.0355074177854,
+    "min_face_flatness": 0.890136374761,
+    "concave_cells": 2433,
+    "concave_faces": 16,
+    "standard_pass": true,
+    "configured_pass": true,
+    "extended_pass": false,
+    "face_tets_pass": true,
+    "volumes_pass": true,
+    "pyramids_pass": true,
+    "extended_flags": [
+      "***Concave cells (using face planes) found, number of cells: 2433"
+    ]
+  },
+  "new_quality": {
+    "cells": 228659,
+    "points": 269014,
+    "wall_faces": {
+      "espejo_frente": 9461,
+      "espejo_posterior": 2540
+    },
+    "non_orth_max_deg": 63.3282058306,
+    "non_orth_mean_deg": 8.82633583219,
+    "skewness_max": 0.75284049736,
+    "aspect_ratio_max": 8.35188088879,
+    "min_volume_m3": 4.99543301403e-10,
+    "min_face_area_m2": 4.37328813729e-07,
+    "min_cell_determinant": 0.226795377228,
+    "min_face_weight": 0.116890046229,
+    "min_volume_ratio": 0.0365523342013,
+    "min_face_flatness": 0.839527568886,
+    "concave_cells": 9760,
+    "concave_faces": 21,
+    "standard_pass": true,
+    "configured_pass": true,
+    "extended_pass": false,
+    "face_tets_pass": true,
+    "volumes_pass": true,
+    "pyramids_pass": true,
+    "extended_flags": [
+      "***Concave cells (using face planes) found, number of cells: 9760"
+    ]
+  },
+  "old_layers": {
+    "regions": {
+      "total": {
+        "area_m2": 0.09313440251871924,
+        "coverage": 0.5825683216643484,
+        "three_layers": 0.4780077423668391,
+        "mean_layers_area": 1.5907213922464694,
+        "histogram_area": {
+          "0": 0.41743167833565176,
+          "1": 0.0524229934490663,
+          "2": 0.052137585848442934,
+          "3": 0.4780077423668391
+        }
+      },
+      "superficie_frontal_curva": {
+        "area_m2": 0.07043528217833891,
+        "coverage": 0.7703121345800177,
+        "three_layers": 0.6320549035629253,
+        "mean_layers_area": 2.1033618643779817,
+        "histogram_area": {
+          "0": 0.22968786541998235,
+          "1": 0.069317308344979,
+          "2": 0.06893992267211328,
+          "3": 0.6320549035629253
+        }
+      },
+      "frente_x_menor_menos20mm": {
+        "area_m2": 0.05276735726965213,
+        "coverage": 1.0,
+        "three_layers": 0.8436838187130785,
+        "mean_layers_area": 2.7793904931842923,
+        "histogram_area": {
+          "0": 0.0,
+          "1": 0.06429332552878667,
+          "2": 0.0920228557581348,
+          "3": 0.8436838187130785
+        }
+      },
+      "banda_posterior": {
+        "area_m2": 0.01766792490868678,
+        "coverage": 0.08432203003973057,
+        "three_layers": 0.0,
+        "mean_layers_area": 0.08432203003973057,
+        "histogram_area": {
+          "0": 0.9156779699602695,
+          "1": 0.08432203003973057,
+          "2": 0.0,
+          "3": 0.0
+        }
+      },
+      "cara_posterior": {
+        "area_m2": 0.022699120340380338,
+        "coverage": 0.0,
+        "three_layers": 0.0,
+        "mean_layers_area": 0.0,
+        "histogram_area": {
+          "0": 1.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0
+        }
+      }
+    },
+    "raw_wall_stats": {
+      "source": "/home/chaco/proyectos/UC/CFD/Proyecto/exploracion_geometrias/casos/B/VTK/espejo/espejo_0.vtk",
+      "source_sha256": "69426af003aed3d190132b11c5f34c9b58ff1040293891b6e0db3e848ffdca27",
+      "n_faces": 1528,
+      "area_m2": 0.09313440251871924,
+      "regions": {
+        "all": {
+          "area_m2": 0.09313440251871924,
+          "n_faces": 1528,
+          "nSurfaceLayers": {
+            "min": 0.0,
+            "max": 3.0,
+            "mean_faces": 1.4947644472122192,
+            "mean_area": 1.5907213922464694,
+            "p05_area": 0.0,
+            "p50_area": 2.0,
+            "p95_area": 3.0,
+            "p99_area": 3.0
+          },
+          "layer_coverage_area": 0.5825683216643484,
+          "layers_12_or_more_area": 0.0,
+          "layer_histogram_area": {
+            "0": 0.41743167833565176,
+            "1": 0.0524229934490663,
+            "2": 0.052137585848442934,
+            "3": 0.4780077423668391
+          },
+          "thickness": {
+            "min": 0.0,
+            "max": 0.0016380000161007047,
+            "mean_faces": 0.000797984772361815,
+            "mean_area": 0.0008494445718896201,
+            "p05_area": 0.0,
+            "p50_area": 0.0011134962551295757,
+            "p95_area": 0.0016380000161007047,
+            "p99_area": 0.0016380000161007047
+          },
+          "thicknessFraction": {
+            "min": 0.0,
+            "max": 1.0,
+            "mean_faces": 0.48717018961906433,
+            "mean_area": 0.5185864277411484,
+            "p05_area": 0.0,
+            "p50_area": 0.6797901391983032,
+            "p95_area": 1.0,
+            "p99_area": 1.0
+          }
+        },
+        "curved": {
+          "area_m2": 0.07043528217833891,
+          "n_faces": 1120,
+          "nSurfaceLayers": {
+            "min": 0.0,
+            "max": 3.0,
+            "mean_faces": 2.039285659790039,
+            "mean_area": 2.1033618643779817,
+            "p05_area": 0.0,
+            "p50_area": 3.0,
+            "p95_area": 3.0,
+            "p99_area": 3.0
+          },
+          "layer_coverage_area": 0.7703121345800177,
+          "layers_12_or_more_area": 0.0,
+          "layer_histogram_area": {
+            "0": 0.22968786541998235,
+            "1": 0.069317308344979,
+            "2": 0.06893992267211328,
+            "3": 0.6320549035629253
+          },
+          "thickness": {
+            "min": 0.0,
+            "max": 0.0016380000161007047,
+            "mean_faces": 0.001088679302483797,
+            "mean_area": 0.0011231943740269224,
+            "p05_area": 0.0,
+            "p50_area": 0.0016221337718889117,
+            "p95_area": 0.0016380000161007047,
+            "p99_area": 0.0016380000161007047
+          },
+          "thicknessFraction": {
+            "min": 0.0,
+            "max": 1.0,
+            "mean_faces": 0.664639413356781,
+            "mean_area": 0.6857108484310446,
+            "p05_area": 0.0,
+            "p50_area": 0.9903136491775513,
+            "p95_area": 1.0,
+            "p99_area": 1.0
+          }
+        },
+        "flat": {
+          "area_m2": 0.022699120340380338,
+          "n_faces": 408,
+          "nSurfaceLayers": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean_faces": 0.0,
+            "mean_area": 0.0,
+            "p05_area": 0.0,
+            "p50_area": 0.0,
+            "p95_area": 0.0,
+            "p99_area": 0.0
+          },
+          "layer_coverage_area": 0.0,
+          "layers_12_or_more_area": 0.0,
+          "layer_histogram_area": {
+            "0": 1.0
+          },
+          "thickness": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean_faces": 0.0,
+            "mean_area": 0.0,
+            "p05_area": 0.0,
+            "p50_area": 0.0,
+            "p95_area": 0.0,
+            "p99_area": 0.0
+          },
+          "thicknessFraction": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean_faces": 0.0,
+            "mean_area": 0.0,
+            "p05_area": 0.0,
+            "p50_area": 0.0,
+            "p95_area": 0.0,
+            "p99_area": 0.0
+          }
+        }
+      }
+    },
+    "region_definition": "Nueva: patches expl\u00edcitos; anterior: tapa por x\u22480, \u00fanico patch"
+  },
+  "new_layers": {
+    "regions": {
+      "total": {
+        "area_m2": 0.09348198041129509,
+        "coverage": 1.0,
+        "three_layers": 1.0,
+        "mean_layers_area": 3.0,
+        "histogram_area": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 1.0
+        }
+      },
+      "superficie_frontal_curva": {
+        "area_m2": 0.06806444345097509,
+        "coverage": 1.0,
+        "three_layers": 1.0,
+        "mean_layers_area": 3.0,
+        "histogram_area": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 1.0
+        }
+      },
+      "frente_x_menor_menos20mm": {
+        "area_m2": 0.05271565176913436,
+        "coverage": 1.0,
+        "three_layers": 1.0,
+        "mean_layers_area": 3.0,
+        "histogram_area": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 1.0
+        }
+      },
+      "banda_posterior": {
+        "area_m2": 0.015348791681840734,
+        "coverage": 1.0,
+        "three_layers": 1.0,
+        "mean_layers_area": 2.9999999999999996,
+        "histogram_area": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 1.0
+        }
+      },
+      "cara_posterior": {
+        "area_m2": 0.02541753696032,
+        "coverage": 1.0,
+        "three_layers": 1.0,
+        "mean_layers_area": 2.9999999999999996,
+        "histogram_area": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 1.0
+        }
+      }
+    },
+    "raw_wall_stats": {
+      "source": "/home/chaco/proyectos/UC/CFD/Proyecto/validacion_malla_B/ensayo_01/resultados/pared_nueva.vtk",
+      "source_sha256": "04fac983b5227d0087ab7c63aba0f6ca3de9b62fb1e266e4d9d0f5bea4517089",
+      "n_faces": 12001,
+      "area_m2": 0.09348198041129509,
+      "regions": {
+        "all": {
+          "area_m2": 0.09348198041129509,
+          "n_faces": 12001,
+          "nSurfaceLayers": {
+            "min": 3.0,
+            "max": 3.0,
+            "mean_faces": 3.0,
+            "mean_area": 3.0,
+            "p05_area": 3.0,
+            "p50_area": 3.0,
+            "p95_area": 3.0,
+            "p99_area": 3.0
+          },
+          "layer_coverage_area": 1.0,
+          "layers_12_or_more_area": 0.0,
+          "layer_histogram_area": {
+            "3": 1.0
+          },
+          "thickness": {
+            "min": 0.0016380000161007047,
+            "max": 0.0016380000161007047,
+            "mean_faces": 0.0016380003653466702,
+            "mean_area": 0.0016380000161007047,
+            "p05_area": 0.0016380000161007047,
+            "p50_area": 0.0016380000161007047,
+            "p95_area": 0.0016380000161007047,
+            "p99_area": 0.0016380000161007047
+          },
+          "thicknessFraction": {
+            "min": 1.0,
+            "max": 1.0,
+            "mean_faces": 1.0,
+            "mean_area": 1.0,
+            "p05_area": 1.0,
+            "p50_area": 1.0,
+            "p95_area": 1.0,
+            "p99_area": 1.0
+          }
+        },
+        "curved": {
+          "area_m2": 0.06879077237690356,
+          "n_faces": 9665,
+          "nSurfaceLayers": {
+            "min": 3.0,
+            "max": 3.0,
+            "mean_faces": 3.0,
+            "mean_area": 3.0,
+            "p05_area": 3.0,
+            "p50_area": 3.0,
+            "p95_area": 3.0,
+            "p99_area": 3.0
+          },
+          "layer_coverage_area": 1.0,
+          "layers_12_or_more_area": 0.0,
+          "layer_histogram_area": {
+            "3": 1.0
+          },
+          "thickness": {
+            "min": 0.0016380000161007047,
+            "max": 0.0016380000161007047,
+            "mean_faces": 0.0016380003653466702,
+            "mean_area": 0.0016380000161007047,
+            "p05_area": 0.0016380000161007047,
+            "p50_area": 0.0016380000161007047,
+            "p95_area": 0.0016380000161007047,
+            "p99_area": 0.0016380000161007047
+          },
+          "thicknessFraction": {
+            "min": 1.0,
+            "max": 1.0,
+            "mean_faces": 1.0,
+            "mean_area": 1.0,
+            "p05_area": 1.0,
+            "p50_area": 1.0,
+            "p95_area": 1.0,
+            "p99_area": 1.0
+          }
+        },
+        "flat": {
+          "area_m2": 0.02469120803439153,
+          "n_faces": 2336,
+          "nSurfaceLayers": {
+            "min": 3.0,
+            "max": 3.0,
+            "mean_faces": 3.0,
+            "mean_area": 2.9999999999999996,
+            "p05_area": 3.0,
+            "p50_area": 3.0,
+            "p95_area": 3.0,
+            "p99_area": 3.0
+          },
+          "layer_coverage_area": 1.0,
+          "layers_12_or_more_area": 0.0,
+          "layer_histogram_area": {
+            "3": 1.0
+          },
+          "thickness": {
+            "min": 0.0016380000161007047,
+            "max": 0.0016380000161007047,
+            "mean_faces": 0.0016380000161007047,
+            "mean_area": 0.0016380000161007047,
+            "p05_area": 0.0016380000161007047,
+            "p50_area": 0.0016380000161007047,
+            "p95_area": 0.0016380000161007047,
+            "p99_area": 0.0016380000161007047
+          },
+          "thicknessFraction": {
+            "min": 1.0,
+            "max": 1.0,
+            "mean_faces": 1.0,
+            "mean_area": 1.0,
+            "p05_area": 1.0,
+            "p50_area": 1.0,
+            "p95_area": 1.0,
+            "p99_area": 1.0
+          }
+        }
+      }
+    },
+    "region_definition": "Nueva: patches expl\u00edcitos; anterior: tapa por x\u22480, \u00fanico patch"
+  },
+  "new_distance_regions": {
+    "total": {
+      "center_distance_m": {
+        "min": 0.00022434730682304225,
+        "max": 0.0002262636262148847,
+        "mean_faces": 0.00022530021073645834,
+        "mean_area": 0.00022521729495869763,
+        "p05_area": 0.000225,
+        "p50_area": 0.0002252278974796662,
+        "p95_area": 0.0002255837666567142,
+        "p99_area": 0.0002259063329114441
+      },
+      "normal_span_m": {
+        "min": 0.00044628852845415054,
+        "max": 0.0006415930294590526,
+        "mean_faces": 0.0004635669375989932,
+        "mean_area": 0.0004625082249216226,
+        "p05_area": 0.00044998929135129376,
+        "p50_area": 0.0004531511642165805,
+        "p95_area": 0.0004923175378505886,
+        "p99_area": 0.000596605783052937
+      }
+    },
+    "superficie_frontal_curva": {
+      "center_distance_m": {
+        "min": 0.00022434730682304225,
+        "max": 0.0002262636262148847,
+        "mean_faces": 0.00022536701720564365,
+        "mean_area": 0.00022529140947270156,
+        "p05_area": 0.00022513109476238378,
+        "p50_area": 0.00022525718263662672,
+        "p95_area": 0.00022568407272215661,
+        "p99_area": 0.00022593959315551354
+      },
+      "normal_span_m": {
+        "min": 0.00044628852845415054,
+        "max": 0.0006415930294590526,
+        "mean_faces": 0.00046658423110499146,
+        "mean_area": 0.0004668704128196874,
+        "p05_area": 0.00044998111332621296,
+        "p50_area": 0.00045914077068956265,
+        "p95_area": 0.0005022327284778162,
+        "p99_area": 0.000601984462920106
+      }
+    },
+    "frente_x_menor_menos20mm": {
+      "center_distance_m": {
+        "min": 0.0002249700773533517,
+        "max": 0.00022555250248002456,
+        "mean_faces": 0.00022528918159744993,
+        "mean_area": 0.00022525084747899006,
+        "p05_area": 0.0002251562785486446,
+        "p50_area": 0.00022524292767735774,
+        "p95_area": 0.00022534975263185564,
+        "p99_area": 0.00022537834754669578
+      },
+      "normal_span_m": {
+        "min": 0.00044975788237252055,
+        "max": 0.0005022327285341621,
+        "mean_faces": 0.00045905726679715747,
+        "mean_area": 0.0004625396220100332,
+        "p05_area": 0.00045004100912008737,
+        "p50_area": 0.0004597272668694448,
+        "p95_area": 0.00048381724881330426,
+        "p99_area": 0.0004925219948178133
+      }
+    },
+    "banda_posterior": {
+      "center_distance_m": {
+        "min": 0.00022434730682304225,
+        "max": 0.0002262636262148847,
+        "mean_faces": 0.00022547291480331844,
+        "mean_area": 0.00022543078965112255,
+        "p05_area": 0.00022482489348668342,
+        "p50_area": 0.00022539854570498985,
+        "p95_area": 0.00022592233800025982,
+        "p99_area": 0.0002260922281066201
+      },
+      "normal_span_m": {
+        "min": 0.00044628852845415054,
+        "max": 0.0006415930294590526,
+        "mean_faces": 0.000476824883892072,
+        "mean_area": 0.00048175198890903326,
+        "p05_area": 0.0004499577755572544,
+        "p50_area": 0.0004533909471354832,
+        "p95_area": 0.0006007808669522291,
+        "p99_area": 0.0006290068775158545
+      }
+    },
+    "cara_posterior": {
+      "center_distance_m": {
+        "min": 0.00022499999999999989,
+        "max": 0.00022549179097317547,
+        "mean_faces": 0.00022505136978962284,
+        "mean_area": 0.0002250188546656483,
+        "p05_area": 0.00022499999999999997,
+        "p50_area": 0.00022500000000000002,
+        "p95_area": 0.0002251685321797051,
+        "p99_area": 0.0002253195035677343
+      },
+      "normal_span_m": {
+        "min": 0.00044987757084505856,
+        "max": 0.0005331204750533751,
+        "mean_faces": 0.00045232811324456406,
+        "mean_area": 0.00045082854441017104,
+        "p05_area": 0.00044999948453168796,
+        "p50_area": 0.00045000000000000004,
+        "p95_area": 0.00045000000000000015,
+        "p99_area": 0.000488526423934542
+      }
+    }
+  },
+  "old_distance": {
+    "mesh_digest": "4c73116cf793a6ed8d624574bad6b3b0e0173f40f9012ef245833432415f1789",
+    "label_bits": 32,
+    "scalar_bits": 64,
+    "endian": "little",
+    "note": "Distancia centro-pared proyectada sobre normal; span es extensi\u00f3n geom\u00e9trica, no espesor de una columna ideal. No se ejecut\u00f3 CFD.",
+    "regions": {
+      "all": {
+        "center_distance_m": {
+          "min": 0.00016208329917229538,
+          "max": 0.005363760616928938,
+          "mean_faces": 0.0016381320066413043,
+          "mean_area": 0.0014818900926453684,
+          "p05_area": 0.00019333398904963564,
+          "p50_area": 0.00022509125568042468,
+          "p95_area": 0.004048854539169812,
+          "p99_area": 0.004649186520013431
+        },
+        "normal_span_m": {
+          "min": 0.0003438739093135144,
+          "max": 0.010755869331956805,
+          "mean_faces": 0.0036763169982688333,
+          "mean_area": 0.0034024761321029256,
+          "p05_area": 0.00045004156047113525,
+          "p50_area": 0.0005565329306224294,
+          "p95_area": 0.00889163207067422,
+          "p99_area": 0.01007842677222501
+        }
+      },
+      "curved": {
+        "center_distance_m": {
+          "min": 0.00016208329917229538,
+          "max": 0.005363760616928938,
+          "mean_faces": 0.0010101448162585683,
+          "mean_area": 0.0008772193191174032,
+          "p05_area": 0.00019081244479647868,
+          "p50_area": 0.0002249306749622573,
+          "p95_area": 0.004062743486422364,
+          "p99_area": 0.004669863446814362
+        },
+        "normal_span_m": {
+          "min": 0.0003438739093135144,
+          "max": 0.010755869331956805,
+          "mean_faces": 0.0025321289764465853,
+          "mean_area": 0.0023055891370399196,
+          "p05_area": 0.00043709414982928777,
+          "p50_area": 0.0005117187155130994,
+          "p95_area": 0.009031127595771104,
+          "p99_area": 0.010097911547110363
+        }
+      },
+      "flat": {
+        "center_distance_m": {
+          "min": 0.0032510317280081977,
+          "max": 0.00408381004804599,
+          "mean_faces": 0.003362018411613521,
+          "mean_area": 0.0033561021683212425,
+          "p05_area": 0.003251825876331493,
+          "p50_area": 0.0032750976012541925,
+          "p95_area": 0.003666835285927539,
+          "p99_area": 0.0040836342555288
+        },
+        "normal_span_m": {
+          "min": 0.0065022089837690035,
+          "max": 0.008525620195757658,
+          "mean_faces": 0.006817225293467159,
+          "mean_area": 0.006802340887934109,
+          "p05_area": 0.006504337619480752,
+          "p50_area": 0.006573065795753152,
+          "p95_area": 0.007659992573917144,
+          "p99_area": 0.008524954023781417
+        }
+      }
+    }
+  },
+  "new_concavity": {
+    "count": 9760,
+    "positive_count": 9188,
+    "near_coplanar_count": 572,
+    "max_cos": 0.09400079442232318,
+    "max_distance_m": 0.00020469100432086082,
+    "also_in_addedCells": 24,
+    "wall_adjacent": 8,
+    "note": "Clasificaci\u00f3n auxiliar; no sustituye el criterio checkMesh."
+  },
+  "rear_patch_fidelity": {
+    "point_x_min_m": -0.0001689724555152396,
+    "point_x_max_m": 1.0842021724855044e-19,
+    "max_deviation_from_plane_x0_m": 0.0001689724555152396,
+    "point_count": 2825,
+    "note": "La superficie STL sigue plana; estos son errores discretos de snap en el patch de malla."
+  },
+  "requested_layers": 3,
+  "nominal_first_cell_thickness_m": 0.00045,
+  "nominal_first_center_distance_m": 0.000225,
+  "new_yPlus": null,
+  "CFD_executed": false,
+  "geometry_modified": false
+}
