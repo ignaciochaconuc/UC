@@ -1,0 +1,19 @@
+{
+  "command": [
+    "foamPostProcess",
+    "-func",
+    "CourantNo",
+    "-latestTime"
+  ],
+  "wall_seconds": 0.5079302640001515,
+  "peak_RSS_MiB": 8.09765625,
+  "reason": null,
+  "returncode": 0,
+  "samples": [
+    [
+      0.003646853000191186,
+      8491008,
+      14679601152
+    ]
+  ]
+}

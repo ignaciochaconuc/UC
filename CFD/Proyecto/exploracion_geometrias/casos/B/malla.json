@@ -1,0 +1,10 @@
+{
+  "cells": 56762,
+  "non_orth_max": 45.9075590791,
+  "skew_max": 0.6893984707,
+  "extended_flags": [
+    "***Concave cells (using face planes) found, number of cells: 2433"
+  ],
+  "wall_seconds": 15.496073130999775,
+  "status": "APTA_PARA_PRUEBA_EXPLORATORIA_NO_VALIDADA_AERODINAMICAMENTE"
+}

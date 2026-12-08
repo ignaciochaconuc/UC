@@ -1,0 +1,10 @@
+{
+  "H_m": 0.09996987915,
+  "R_m": 0.1,
+  "alpha_A": 1.4,
+  "rim_radius_B_m": 0.01,
+  "rear_disk_radius_B_m": 0.09000000000000001,
+  "cone_rounding_C": 0.1,
+  "nose_radius_C_m": 0.008335844160449139,
+  "note": "B conserva proyecci\u00f3n m\u00e1xima; el disco posterior plano mide180mm de di\u00e1metro. A retessela la familia alfa1.4 con polos regulares; no es copia binaria del STL previo."
+}

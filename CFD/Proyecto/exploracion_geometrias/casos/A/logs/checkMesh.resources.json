@@ -1,0 +1,16 @@
+{
+  "command": [
+    "checkMesh"
+  ],
+  "wall_seconds": 0.5046058729999459,
+  "peak_RSS_MiB": 3.69921875,
+  "reason": null,
+  "returncode": 0,
+  "samples": [
+    [
+      0.0024167970000235073,
+      3878912,
+      14922432512
+    ]
+  ]
+}

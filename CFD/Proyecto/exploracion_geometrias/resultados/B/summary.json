@@ -1,0 +1,15 @@
+{
+  "case": "/home/chaco/proyectos/UC/CFD/Proyecto/exploracion_geometrias/casos/B",
+  "samples": 101,
+  "time_range_s": [
+    2.39980801536e-07,
+    0.002
+  ],
+  "force_Cd_relative_discrepancy_max": 3.8849393411162254e-13,
+  "forces_available": true,
+  "Co_max": 0.498804120182,
+  "warnings": [],
+  "window_statistics": null,
+  "convergence_claim": false,
+  "note": "La media requiere ventana expl\u00edcita; ni residuos bajos ni retorno0 prueban convergencia aerodin\u00e1mica. Balance limitado por precisi\u00f3n exportada."
+}

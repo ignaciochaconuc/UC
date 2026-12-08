@@ -1,0 +1,86 @@
+{
+  "O": {
+    "command": [
+      "mpirun",
+      "-np",
+      "4",
+      "foamRun",
+      "-fileHandler",
+      "uncollated",
+      "-solver",
+      "incompressibleFluid",
+      "-parallel"
+    ],
+    "wall_seconds": 54.32364619400005,
+    "peak_RSS_MiB": 679.4609375,
+    "reason": null,
+    "returncode": 0,
+    "physical_end_s": 0.002,
+    "steps": 225,
+    "Co_max": 0.499161623366,
+    "projected_prelim_seconds": 2521.496344508005
+  },
+  "A": {
+    "command": [
+      "mpirun",
+      "-np",
+      "4",
+      "foamRun",
+      "-fileHandler",
+      "uncollated",
+      "-solver",
+      "incompressibleFluid",
+      "-parallel"
+    ],
+    "wall_seconds": 67.44947481400004,
+    "peak_RSS_MiB": 676.671875,
+    "reason": null,
+    "returncode": 0,
+    "physical_end_s": 0.002,
+    "steps": 242,
+    "Co_max": 0.499335872587,
+    "projected_prelim_seconds": 3918.2324524010037
+  },
+  "B": {
+    "command": [
+      "mpirun",
+      "-np",
+      "4",
+      "foamRun",
+      "-fileHandler",
+      "uncollated",
+      "-solver",
+      "incompressibleFluid",
+      "-parallel"
+    ],
+    "wall_seconds": 25.675866833000327,
+    "peak_RSS_MiB": 659.12890625,
+    "reason": null,
+    "returncode": 0,
+    "physical_end_s": 0.002,
+    "steps": 101,
+    "Co_max": 0.498804120182,
+    "projected_prelim_seconds": 1088.9830252016186
+  },
+  "C": {
+    "command": [
+      "mpirun",
+      "-np",
+      "4",
+      "foamRun",
+      "-fileHandler",
+      "uncollated",
+      "-solver",
+      "incompressibleFluid",
+      "-parallel"
+    ],
+    "wall_seconds": 59.907763015,
+    "peak_RSS_MiB": 674.18359375,
+    "reason": null,
+    "returncode": 0,
+    "physical_end_s": 0.002,
+    "steps": 204,
+    "Co_max": 0.499158834109,
+    "projected_prelim_seconds": 2765.1034993001563
+  }
+}

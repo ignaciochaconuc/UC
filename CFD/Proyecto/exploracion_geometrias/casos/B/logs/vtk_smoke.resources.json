@@ -1,0 +1,22 @@
+{
+  "command": [
+    "foamToVTK",
+    "-time",
+    "0,0.002",
+    "-fields",
+    "(U p yPlus Co nSurfaceLayers thickness thicknessFraction)",
+    "-useTimeName",
+    "-noFunctionObjects"
+  ],
+  "wall_seconds": 0.5049145150001095,
+  "peak_RSS_MiB": 4.32421875,
+  "reason": null,
+  "returncode": 0,
+  "samples": [
+    [
+      0.002131737000127032,
+      4534272,
+      14670217216
+    ]
+  ]
+}

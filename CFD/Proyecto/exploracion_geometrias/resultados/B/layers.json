@@ -1,0 +1,131 @@
+{
+  "source": "/home/chaco/proyectos/UC/CFD/Proyecto/exploracion_geometrias/casos/B/VTK/espejo/espejo_0.vtk",
+  "source_sha256": "69426af003aed3d190132b11c5f34c9b58ff1040293891b6e0db3e848ffdca27",
+  "n_faces": 1528,
+  "area_m2": 0.09313440251871924,
+  "regions": {
+    "all": {
+      "area_m2": 0.09313440251871924,
+      "n_faces": 1528,
+      "nSurfaceLayers": {
+        "min": 0.0,
+        "max": 3.0,
+        "mean_faces": 1.4947644472122192,
+        "mean_area": 1.5907213922464694,
+        "p05_area": 0.0,
+        "p50_area": 2.0,
+        "p95_area": 3.0,
+        "p99_area": 3.0
+      },
+      "layer_coverage_area": 0.5825683216643484,
+      "layers_12_or_more_area": 0.0,
+      "layer_histogram_area": {
+        "0": 0.41743167833565176,
+        "1": 0.0524229934490663,
+        "2": 0.052137585848442934,
+        "3": 0.4780077423668391
+      },
+      "thickness": {
+        "min": 0.0,
+        "max": 0.0016380000161007047,
+        "mean_faces": 0.000797984772361815,
+        "mean_area": 0.0008494445718896201,
+        "p05_area": 0.0,
+        "p50_area": 0.0011134962551295757,
+        "p95_area": 0.0016380000161007047,
+        "p99_area": 0.0016380000161007047
+      },
+      "thicknessFraction": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean_faces": 0.48717018961906433,
+        "mean_area": 0.5185864277411484,
+        "p05_area": 0.0,
+        "p50_area": 0.6797901391983032,
+        "p95_area": 1.0,
+        "p99_area": 1.0
+      }
+    },
+    "curved": {
+      "area_m2": 0.07043528217833891,
+      "n_faces": 1120,
+      "nSurfaceLayers": {
+        "min": 0.0,
+        "max": 3.0,
+        "mean_faces": 2.039285659790039,
+        "mean_area": 2.1033618643779817,
+        "p05_area": 0.0,
+        "p50_area": 3.0,
+        "p95_area": 3.0,
+        "p99_area": 3.0
+      },
+      "layer_coverage_area": 0.7703121345800177,
+      "layers_12_or_more_area": 0.0,
+      "layer_histogram_area": {
+        "0": 0.22968786541998235,
+        "1": 0.069317308344979,
+        "2": 0.06893992267211328,
+        "3": 0.6320549035629253
+      },
+      "thickness": {
+        "min": 0.0,
+        "max": 0.0016380000161007047,
+        "mean_faces": 0.001088679302483797,
+        "mean_area": 0.0011231943740269224,
+        "p05_area": 0.0,
+        "p50_area": 0.0016221337718889117,
+        "p95_area": 0.0016380000161007047,
+        "p99_area": 0.0016380000161007047
+      },
+      "thicknessFraction": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean_faces": 0.664639413356781,
+        "mean_area": 0.6857108484310446,
+        "p05_area": 0.0,
+        "p50_area": 0.9903136491775513,
+        "p95_area": 1.0,
+        "p99_area": 1.0
+      }
+    },
+    "flat": {
+      "area_m2": 0.022699120340380338,
+      "n_faces": 408,
+      "nSurfaceLayers": {
+        "min": 0.0,
+        "max": 0.0,
+        "mean_faces": 0.0,
+        "mean_area": 0.0,
+        "p05_area": 0.0,
+        "p50_area": 0.0,
+        "p95_area": 0.0,
+        "p99_area": 0.0
+      },
+      "layer_coverage_area": 0.0,
+      "layers_12_or_more_area": 0.0,
+      "layer_histogram_area": {
+        "0": 1.0
+      },
+      "thickness": {
+        "min": 0.0,
+        "max": 0.0,
+        "mean_faces": 0.0,
+        "mean_area": 0.0,
+        "p05_area": 0.0,
+        "p50_area": 0.0,
+        "p95_area": 0.0,
+        "p99_area": 0.0
+      },
+      "thicknessFraction": {
+        "min": 0.0,
+        "max": 0.0,
+        "mean_faces": 0.0,
+        "mean_area": 0.0,
+        "p05_area": 0.0,
+        "p50_area": 0.0,
+        "p95_area": 0.0,
+        "p99_area": 0.0
+      }
+    }
+  }
+}

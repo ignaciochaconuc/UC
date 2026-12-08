@@ -1,0 +1,25 @@
+{
+  "command": [
+    "checkMesh",
+    "-allGeometry",
+    "-allTopology",
+    "-writeSets",
+    "-writeSurfaces"
+  ],
+  "wall_seconds": 1.0205631850003556,
+  "peak_RSS_MiB": 99.9609375,
+  "reason": null,
+  "returncode": 0,
+  "samples": [
+    [
+      0.0022732950001227437,
+      3866624,
+      14867955712
+    ],
+    [
+      0.506570512000053,
+      104816640,
+      14853931008
+    ]
+  ]
+}

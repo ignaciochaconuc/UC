@@ -1,0 +1,18 @@
+{
+  "command": [
+    "surfaceCheck",
+    "-checkSelfIntersection",
+    "constant/geometry/espejo.stl"
+  ],
+  "wall_seconds": 0.5046423980002146,
+  "peak_RSS_MiB": 3.5078125,
+  "reason": null,
+  "returncode": 0,
+  "samples": [
+    [
+      0.0018824950002453988,
+      3678208,
+      14835535872
+    ]
+  ]
+}

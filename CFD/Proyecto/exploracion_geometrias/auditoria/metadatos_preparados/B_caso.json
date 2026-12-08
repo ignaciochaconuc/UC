@@ -1,0 +1,14 @@
+{
+  "design": "B",
+  "status": "PREPARADO",
+  "openfoam": "Foundation14",
+  "U_m_s": 41.67,
+  "rho_kg_m3": 1.184,
+  "mu_Pa_s": 1.85e-05,
+  "nu_m2_s": 1.5625e-05,
+  "Aref_m2": 0.03140331153,
+  "wall_model": "nutUSpaldingWallFunction+kqRWallFunction+omegaWallFunction",
+  "desired_end_s": 0.12,
+  "exploratory": true,
+  "cluster": false
+}

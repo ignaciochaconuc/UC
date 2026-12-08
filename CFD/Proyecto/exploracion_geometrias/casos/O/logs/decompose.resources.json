@@ -1,0 +1,20 @@
+{
+  "command": [
+    "decomposePar",
+    "-fileHandler",
+    "uncollated",
+    "-time",
+    "0"
+  ],
+  "wall_seconds": 0.5063776779998079,
+  "peak_RSS_MiB": 0.734375,
+  "reason": null,
+  "returncode": 0,
+  "samples": [
+    [
+      0.0037594919999719423,
+      770048,
+      14910717952
+    ]
+  ]
+}
