@@ -1,0 +1,13 @@
+{
+  "status": "PREPARADA_PENDIENTE_AUTORIZACION_CFD",
+  "source_case": "/home/chaco/proyectos/UC/CFD/Proyecto/exploracion_geometrias/casos/O",
+  "restart_from_s": 0.002,
+  "endTime_s": 0.05,
+  "mesh_unchanged": true,
+  "physics_unchanged": true,
+  "numerical_schemes_unchanged": true,
+  "history_U_k_omega_phi_preserved": true,
+  "MPI_partitions_preserved": 4,
+  "original_data_preserved": true,
+  "CFD_executed": false
+}
