@@ -1,0 +1,7 @@
+{
+  "current_level5_total": 101616,
+  "current_level5_within_tube12mm": 27918,
+  "current_level5_outside_tube12mm": 73698,
+  "all_centers_within_tube12mm": 27958,
+  "note": "Conteo sobre malla existente, no pron\u00f3stico de ahorro: una malla nueva cambiar\u00e1 buffers, posiciones y capas. Tubo alrededor del c\u00edrculo x=-.005,r=.095, radio .012 m."
+}
