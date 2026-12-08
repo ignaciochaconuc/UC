@@ -1,0 +1,29 @@
+{
+  "HEAD": "a0b887f9871d5e59a175a29fbf681768c92e25e2",
+  "physical_STL_identical": true,
+  "layer_controls_identical": true,
+  "snap_controls_identical": true,
+  "rear_surface_level4_unchanged": true,
+  "quality_dict_identical": true,
+  "nSmoothDisplacement_unchanged": true,
+  "auxiliary_circle": {
+    "x_m": -0.005,
+    "radius_m": 0.095,
+    "segments": 256,
+    "tube_surface_radius_m": 0.006,
+    "distance_levels": [
+      [
+        0.006,
+        5
+      ],
+      [
+        0.014,
+        4
+      ]
+    ],
+    "intended_level5_tube_radius_m": 0.012
+  },
+  "mesh_wall_limit_s": 300,
+  "RSS_limit_GiB": 4,
+  "CFD_authorized": false
+}

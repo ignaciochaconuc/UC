@@ -1,0 +1,20 @@
+{
+  "command": [
+    "foamDictionary",
+    "system/snappyHexMeshDict",
+    "-expand"
+  ],
+  "cwd": "/home/chaco/proyectos/UC/CFD/Proyecto/validacion_malla_B/ensayo_02/caso_B",
+  "wall_seconds": 0.10440034799830755,
+  "total_elapsed_s": 0.1044031930014171,
+  "peak_aggregate_RSS_MiB": 12.74609375,
+  "reason": null,
+  "returncode": 0,
+  "samples": [
+    [
+      0.002070476000881172,
+      13365248,
+      14781202432
+    ]
+  ]
+}
