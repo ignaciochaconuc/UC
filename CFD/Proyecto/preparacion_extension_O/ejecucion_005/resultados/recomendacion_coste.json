@@ -1,0 +1,19 @@
+{
+  "O_future_proposal_only": {
+    "start_s": 0.05,
+    "end_s": 0.1,
+    "additional_s": 0.05,
+    "observed_late_seconds_per_physical_second": 12957.496725679579,
+    "average_seconds_per_physical_second": 13394.916623833373,
+    "estimated_minutes_late": 10.797913938066317,
+    "estimated_minutes_average": 11.162430519861145,
+    "planning_upper_minutes": 16.743645779791716,
+    "executed": false,
+    "note": "Siguiente horizonte provisional sujeto a autorizaci\u00f3n; no garantiza ventana estad\u00edstica estable."
+  },
+  "minimum_Cd_since_restart": {
+    "time_s": 0.0275471698113,
+    "Cd": 0.2216797872522
+  },
+  "last_window_half_drift_percent": 7.258614161157702
+}

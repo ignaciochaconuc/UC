@@ -1,0 +1,13 @@
+{
+  "status": "O_COMPLETADO_0.05_S_EXPLORATORIO_SIN_PROMEDIO_REPRESENTATIVO",
+  "physical_end_s": 0.05,
+  "solver_wall_s": 642.9559979440019,
+  "peak_RSS_MiB": 697.03515625,
+  "CFD_executed": true,
+  "CFD_completed": true,
+  "mesh_modified": false,
+  "other_designs_executed": false,
+  "representative_Cd_mean": null,
+  "temporal_convergence": false,
+  "solver_stopped": true
+}
