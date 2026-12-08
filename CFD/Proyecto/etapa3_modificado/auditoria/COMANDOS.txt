@@ -1,0 +1,30 @@
+REGISTRO DE REVISIÓN,8 DE DICIEMBRE DE2026
+
+- Lectura de solicitud adjunta y de los scripts/diagnósticos de etapas previas.
+- git status,branch,log y fetch origin. Primera revisión en ae3e797;después
+  apareció1925ec6 con los scripts. Consulta adicional al conector GitHub.
+- git show origin/main:CFD/Proyecto/<script> para guardar los5scripts exactos
+  dentro de auditoria. No se hizo merge ni checkout sobre archivos originales.
+- ZIP inspeccionado y extraído en carpeta nueva después de verificar rutas.
+  Hashes de todos los archivos adjuntos antes/después.
+- surfaceCheck -help (solo consulta) y surfaceCheck -checkSelfIntersection
+  sobre cada STL,en carpetas de auditoría. No generan mallas volumétricas.
+- geometria.py:lectura de STL,topología,áreas,volumen,fórmula y conectividad.
+  La versión previa del JSON/log se conserva junto con la versión final que
+  distingue diámetro circular de extensión cartesiana.
+- figuras.py:PDF/PNG desde superficies reales;fragmento LaTeX. Sin flujo.
+- Se consultó documentación oficial Slurm/OpenFOAM y fuente pública v2412
+  para estudiar la adaptación antes de limitar el alcance. El tar oficial
+  descargado es material de referencia,no es el modelo universitario.
+- Tras la instrucción de no reconstruir entradas faltantes,se limitó el
+  trabajo a búsqueda y geometría. No se generaron diccionarios CFD nuevos.
+- Búsqueda en archivos locales(incluidos ignorados),historial completo
+  accesible(180commits),objetos Git y7comprimidos/versiones anidadas.
+  Sin extraerlos sobre originales. Resultados en busqueda_archivos.json.
+- Redacción de diagnóstico y guía exacta de recuperación del clúster.
+- Verificación de1051archivos de manifiestos previos,adjunto,estadoGit y
+  ausencia de procesos CFD. Manifiesto de esta carpeta nueva.
+
+No se ejecutó blockMesh,snappyHexMesh,checkMesh,pimpleFoam,foamRun,mpirun,
+reconstructPar,crear.py ni el generador trimesh adjunto. No se envió ningún
+trabajo ni se accedió a una cuenta del clúster. No se instalaron dependencias.

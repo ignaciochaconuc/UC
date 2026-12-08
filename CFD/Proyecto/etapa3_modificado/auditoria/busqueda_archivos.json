@@ -1,0 +1,56 @@
+{
+  "scope_current": "/home/chaco/proyectos/UC",
+  "history_commits": 180,
+  "history_shallow": "false",
+  "remote_main": "1925ec62105f1aff976f9ebfdb23899c4747ddf3",
+  "current_matching_inputs": [],
+  "historical_matching_inputs": [],
+  "current_CFD_summaries": [
+    "CFD/Proyecto/etapa1/Espejo_OF14/base_piloto01/diagnostico/resumen.json",
+    "CFD/Proyecto/etapa1/auditoria/diagnostico_arranque/resumen.json",
+    "CFD/Tarea2_OpenFOAM/resultados/resumen.csv"
+  ],
+  "historical_Project_summary_names": [
+    "CFD/Proyecto/etapa1/Espejo_OF14/base_piloto01/diagnostico/resumen.json",
+    "CFD/Proyecto/etapa1/auditoria/diagnostico_arranque/resumen.json"
+  ],
+  "archives": [
+    {
+      "archive": "4d0b79bf3fa33177f6a1edcb8de65a877cb6e94b:CFD/Proyecto/Diseno_espejo_modificado.zip",
+      "matching_inputs": [],
+      "summary_names": []
+    },
+    {
+      "archive": "6f92543abaab5c2aa807c18df02f1f413f4067c2:CFD/Proyecto/Espejo_Cluster_Etapa2.tar.gz",
+      "matching_inputs": [],
+      "summary_names": []
+    },
+    {
+      "archive": "6f92543abaab5c2aa807c18df02f1f413f4067c2:CFD/Proyecto/Espejo_Cluster_Etapa2.tar.gz!etapa2_cluster/auditoria/configuraciones_v1_11casos.tar.gz",
+      "matching_inputs": [],
+      "summary_names": []
+    },
+    {
+      "archive": "6506d1e4fd6e1cbb5432b1c97ce5e9e575145958:CFD/Proyecto/Espejo_OpenFOAM14.zip",
+      "matching_inputs": [],
+      "summary_names": []
+    },
+    {
+      "archive": "a1cfc1d13ee083840f55b063b3fc5cef6ee690ee:CFD/Proyecto/etapa2_cluster/auditoria/configuraciones_v1_11casos.tar.gz",
+      "matching_inputs": [],
+      "summary_names": []
+    },
+    {
+      "archive": "4d9142454d7283f7178446f1191509d48be328b3:CFD/Tarea 1/run.zip",
+      "matching_inputs": [],
+      "summary_names": []
+    },
+    {
+      "archive": "e747580e3ca6bea2d2832a4b0be4c5046728ab69:CFD/Tarea 2/run.zip",
+      "matching_inputs": [],
+      "summary_names": []
+    }
+  ],
+  "archive_errors": [],
+  "conclusion": "No se localizaron las entradas de Espejo_UC v2412. Los res\u00famenes existentes pertenecen a Foundation14 o a tareas distintas."
+}

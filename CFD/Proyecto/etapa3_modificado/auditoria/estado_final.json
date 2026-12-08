@@ -1,0 +1,23 @@
+{
+  "remote_commit": "1925ec62105f1aff976f9ebfdb23899c4747ddf3",
+  "preserved_previous_manifest_files": {
+    "etapa1": 581,
+    "etapa2_cluster": 470
+  },
+  "original_zip_unchanged": true,
+  "original_input_files_unchanged": true,
+  "active_CFD": [],
+  "new_CFD_cases": 0,
+  "new_meshes": 0,
+  "new_CFD_simulations": 0,
+  "new_slurm_scripts": 0,
+  "submitted_jobs": 0,
+  "scope": "GEOMETRIA_Y_BUSQUEDA; ADAPTACION_PENDIENTE",
+  "missing_inputs": [
+    "crear.py",
+    "ejecutar_2412.sh",
+    "modelo/",
+    "casos/piloto02/",
+    "res\u00famenes de ejecuci\u00f3n OpenCFD v2412"
+  ]
+}

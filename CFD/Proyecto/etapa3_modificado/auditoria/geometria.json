@@ -1,0 +1,81 @@
+{
+  "original": {
+    "triangles": 8316,
+    "vertices": 4160,
+    "bounds_m": [
+      [
+        -0.09996987915,
+        -0.09996987915,
+        -0.09996987915
+      ],
+      [
+        -0.0,
+        0.09996987915,
+        0.09996987915
+      ]
+    ],
+    "closed": true,
+    "oriented_consistently": true,
+    "connected_parts": 1,
+    "euler": 2,
+    "degenerate_count": 0,
+    "surface_area_m2": 0.09420363062286055,
+    "cap_area_m2": 0.03140331152996177,
+    "cap_triangles": 126,
+    "cap_radius_min_m": 0.09999999635096073,
+    "cap_radius_max_m": 0.10000000305474623,
+    "cap_diameter_max_m": 0.20000000610949245,
+    "projected_area_x_m2": 0.03140331152996177,
+    "signed_volume_m3": 0.002092293281555286,
+    "edge_min_m": 0.00012045371420439446,
+    "edge_max_m": 0.1999999945472166,
+    "quality_equilateral_min": 0.028340721113751355
+  },
+  "modified": {
+    "triangles": 8316,
+    "vertices": 4160,
+    "bounds_m": [
+      [
+        -0.09996987879276276,
+        -0.09996987879276276,
+        -0.09996987879276276
+      ],
+      [
+        -0.0,
+        0.09996987879276276,
+        0.09996987879276276
+      ]
+    ],
+    "closed": true,
+    "oriented_consistently": true,
+    "connected_parts": 1,
+    "euler": 2,
+    "degenerate_count": 0,
+    "surface_area_m2": 0.0894706726027046,
+    "cap_area_m2": 0.03140331139236839,
+    "cap_triangles": 126,
+    "cap_radius_min_m": 0.09999999310041652,
+    "cap_radius_max_m": 0.10000000434785536,
+    "cap_diameter_max_m": 0.20000000869571072,
+    "projected_area_x_m2": 0.03140331139236839,
+    "signed_volume_m3": 0.0018463024234208914,
+    "edge_min_m": 8.702579538900853e-06,
+    "edge_max_m": 0.19999999383224235,
+    "quality_equilateral_min": 0.0028901006202733284
+  },
+  "parameters": {
+    "exponent": 1.4,
+    "source_height_mm": 99.96987915039062,
+    "scale_m_per_mm": 0.001,
+    "formula": "x_m=-0.001*H*(x_mm/H)^1.4; y_m=0.001*y_mm; z_m=0.001*z_mm"
+  },
+  "reproduction_vertex_error_max_m": 4.4256473869178155e-09,
+  "reproduction_faces_identical": true,
+  "generator_trimesh_executed": false,
+  "cap_vertex_distance_max_m": 3.8542785153297276e-09,
+  "volume_change_percent": -11.756996989998436,
+  "area_change_percent": -5.024177931213836,
+  "projected_area_change_percent": -4.381492724192526e-07,
+  "reference_area_both_m2": 0.03140331153,
+  "CFD_run": false
+}

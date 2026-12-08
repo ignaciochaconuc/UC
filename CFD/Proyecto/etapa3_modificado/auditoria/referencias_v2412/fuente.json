@@ -1,0 +1,7 @@
+{
+  "url": "https://dl.openfoam.com/source/v2412/OpenFOAM-v2412.tgz",
+  "sha256": "c353930105c39b75dac7fa7cfbfc346390caa633a868130fd8c9816ef5f732cd",
+  "bytes": 53270823,
+  "cache": "/tmp/icm3920_v2412_reference/OpenFOAM-v2412.tgz",
+  "CFD_executed": false
+}

@@ -1,0 +1,11 @@
+{
+  "remote_commit": "1925ec62105f1aff976f9ebfdb23899c4747ddf3",
+  "files_sha256": {
+    "piloto04.slurm": "18407832b1c9c33d22d234fdb1dcc6a7b509415df080966f16195ae5c4e5f29f",
+    "piloto03.slurm": "8b4b8348a03dae6ccd5a2aa97a7b92ebbb544375012844ed987bd0d41bfab7a9",
+    "piloto02.slurm": "a188d770fb6a099e793c909877cd6dfa6ae5fee445560fb5fd13a3c6ff3c7bdd",
+    "arranque02.slurm": "2f00fcd2839efd87d91ee5b67cba8bda6e982662627730d7af30aaf00d61e0dd",
+    "uc_auto.slurm": "4b904ca85d4941fd6f2a7c5361812574af538531348ca1479e6db8f5b9453e28"
+  },
+  "working_tree_original_scripts_modified": false
+}

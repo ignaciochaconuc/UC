@@ -1,0 +1,117 @@
+ARCHIVOS A RECUPERAR — SIN EJECUTAR CFD NI RECONSTRUIR ARCHIVOS FALTANTES
+8 de diciembre de2026
+
+RESULTADO DE LA BÚSQUEDA
+No se localizaron crear.py,ejecutar_2412.sh,modelo/ ni casos/piloto02/ en el
+proyecto local ni en el historial accesible de GitHub. Se revisaron180 commits
+(no es un clon superficial),los archivos locales incluidos los ignorados y
+siete comprimidos/versiones anidadas en CFD. No hubo errores al leerlos.
+Los resúmenes presentes son del antiguo ensayo Foundation14 o de otras tareas,
+no de los pilotos OpenCFD v2412. No sirven para certificar el estado del clúster.
+
+Los scripts sí se recuperaron de origin/main,commit1925ec6:
+piloto02.slurm,piloto03.slurm,piloto04.slurm,arranque02.slurm y uc_auto.slurm.
+Se conservaron copias exactas en auditoria/scripts_cluster_origen/.
+Los cuatro primeros confirman OpenCFD v2412;uc_auto.slurm busca v2506 y no
+se toma como referencia del entorno2412 confirmado por el usuario.
+
+RAÍZ ESPERADA EN EL CLÚSTER
+Los scripts indican ~/Espejo_UC como carpeta de envío. Su ruta real es el
+SLURM_SUBMIT_DIR desde donde enviaste el trabajo;si usaste otra carpeta,
+sustituye ~/Espejo_UC por esa ruta. No se ha accedido remotamente al clúster.
+
+PRIORIDAD1:ENTRADAS Y HERRAMIENTAS EXACTAS
+1. ~/Espejo_UC/crear.py
+   Generador original y función signature importada por los cuatro scripts.
+2. ~/Espejo_UC/ejecutar_2412.sh
+   Lanzador al que piloto02/03 delegan snap y capas.
+3. ~/Espejo_UC/modelo/ COMPLETO
+   Incluye0/,system/,constant/ y cualquier archivo referenciado mediante
+   include. Debe contener las condiciones de borde,modelo,propiedades,
+   monitores,geometría y diccionarios que realmente se usaron.
+4. ~/Espejo_UC/casos/piloto02/
+   Recuperar preferentemente la carpeta completa. Para adaptar entradas,son
+   indispensables0/,system/,constant/(propiedades y STL),caso.json,snap.ok,
+   capas.ok y medir_capas.py. Conservar antes_capas/0/ y los registros logs/.
+   Los scripts reutilizan antes_capas/polyMesh/:también se necesita ese
+   directorio para reproducir sus ensayos y reexaminar la calidad anterior.
+   No se trasladará esta malla del espejo original a la geometría modificada.
+
+PRIORIDAD2:EVIDENCIA DE LOS RESULTADOS
+5. Último caso REALMENTE EJECUTADO:
+   ~/Espejo_UC/casos/piloto04_<JOBID>/
+   Recuperar0/,system/,constant/(propiedades/STL),caso.json,trabajo.slurm,
+   solver.log,postProcessing/,medir.py,evaluar.py,Cd_arranque.csv si existe,
+   y logs/capas.log,logs/estandar.log,logs/calidad.log,logs/ampliada.log,
+   logs/dividir.log y logs/reconstruir.log si se ejecutó en paralelo.
+   Recuperar el último tiempo reconstruido:se espera0.0048 solo si terminó
+   correctamente. Debe incluir U,p,k,omega,nut,phi,yPlus y uniform/ si existe.
+   Si no terminó,recuperar el último tiempo disponible y los registros de fallo;
+   no crear0.0048 ni presentar el trabajo como completado.
+   Si falta la reconstrucción,los campos estarán en processor*/<tiempo>/.
+   No hace falta ejecutar reconstructPar ahora para recuperarlos.
+6. Registros en la RAÍZ de envío:
+   ~/Espejo_UC/resumen-p04-<JOBID>.txt
+   ~/Espejo_UC/p04-<JOBID>.log
+   ~/Espejo_UC/resumen-flujo-<JOBID>.txt
+   ~/Espejo_UC/flujo-<JOBID>.log
+   ~/Espejo_UC/resumen-<JOBID>.txt
+   ~/Espejo_UC/malla-<JOBID>.log
+   Los dos últimos corresponden a pruebas de malla02/03. Conservar los IDs
+   para relacionar cada resumen con su caso y script.
+7. Casos auxiliares realmente existentes:
+   ~/Espejo_UC/casos/piloto03/ (o el nombre alternativo usado)
+   ~/Espejo_UC/casos/arranque02_<JOBID>/
+   Sus0/,system/,caso.json o diagnostico.json,logs/,solver.log y resúmenes
+   permiten contrastar las estrategias sin asumir que piloto04 es definitivo.
+
+TAMAÑO DE LA TRANSFERENCIA
+Para empezar,se pueden transferir entradas,código,JSON,marcadores,logs y
+postProcessing sin las grandes mallas/processor*. Esto permitirá revisar la
+configuración,pero no recalcular espacialmente capas/calidad de la malla vieja.
+Para cerrar esa revisión se necesitarán constant/polyMesh,antes_capas/polyMesh
+y los campos finales de pared correspondientes. No borrar nada del clúster.
+No alterar finales de línea ni editar archivos antes de copiarlos:las firmas
+se calculan sobre las entradas originales.
+
+COMANDOS SOLO DE CONSULTA,PARA QUE LOS EJECUTES EN EL CLÚSTER SI LO DESEAS
+No han sido ejecutados por el asistente. No generan mallas ni resuelven flujo.
+
+cd "$HOME/Espejo_UC"
+pwd
+find . -maxdepth 5 \( -name crear.py -o -name ejecutar_2412.sh -o -name modelo -o -path './casos/piloto02' \) -print
+find . -maxdepth 1 -type f \( -name 'resumen*.txt' -o -name 'p04-*.log' -o -name 'malla-*.log' -o -name 'flujo-*.log' \) -print
+find casos -maxdepth 1 -type d \( -name 'piloto04_*' -o -name 'arranque02_*' -o -name 'piloto03*' \) -print
+
+DÓNDE INCORPORAR LAS COPIAS EN EL PROYECTO LOCAL
+Usar una carpeta NUEVA,por ejemplo:
+CFD/Proyecto/base_cluster_v2412_recuperada/
+    crear.py
+    ejecutar_2412.sh
+    modelo/
+    casos/piloto02/
+    casos/piloto03/                 si existe
+    casos/piloto04_<JOBID>/
+    casos/arranque02_<JOBID>/       si existe
+    resumen-p04-<JOBID>.txt
+    p04-<JOBID>.log
+    ...los demás resúmenes y logs originales...
+Mantener esa estructura. No colocar estos archivos sobre etapa1 o etapa2_cluster.
+Copiar mediante el mecanismo habitual de transferencia del clúster;no es
+necesario enviar trabajos ni ejecutar los generadores para recuperar archivos.
+
+POR QUÉ HACEN FALTA
+Piloto02 solicita nivel6,13capas iniciales de16µm y expansión1.26.
+Piloto03 solo prueba nBufferCellsNoExtrude=-1.
+Piloto04 prueba Spalding,tres capas iniciales de450µm y expansión1.20;
+el lateral próximo es noSlip,y el script no presupone y+≈1.
+No son estrategias equivalentes de pared. Los números de referencia escritos
+en los scripts no sustituyen los resúmenes/mediciones originales. Hace falta
+comprobar qué ensayo terminó,con qué cobertura/calidad/y+,antes de seleccionar
+la base del nuevo diseño. Los propios scripts de medición contienen distancias
+específicas de la semiesfera original;no se deben trasladar sin revisar a una
+carcasa de curvatura distinta.
+
+No se reconstruyeron crear.py,ejecutar_2412.sh,modelo ni casos/piloto02.
+La preparación definitiva del espejo modificado queda pendiente de recuperar
+estas fuentes y revisar la confiabilidad del caso base.
