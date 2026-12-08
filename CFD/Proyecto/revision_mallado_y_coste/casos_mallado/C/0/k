@@ -1,0 +1,35 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      k;
+}
+
+dimensions      [0 2 -2 0 0 0 0];
+internalField   uniform 0.260458335;
+
+boundaryField
+{
+    entrada
+    {
+        type fixedValue;
+        value $internalField;
+    }
+    salida
+    {
+        type inletOutlet;
+        inletValue $internalField;
+        value $internalField;
+    }
+    "(lateralProximo|lateralLejano|superior|inferior)"
+    {
+        type zeroGradient;
+    }
+    "espejo.*"
+    {
+        type kqRWallFunction;
+        value $internalField;
+    }
+}

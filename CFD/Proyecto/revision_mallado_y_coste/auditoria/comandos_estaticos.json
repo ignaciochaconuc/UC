@@ -1,0 +1,758 @@
+[
+  {
+    "case": "O",
+    "command": [
+      "foamDictionary",
+      "0/U",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "O",
+    "command": [
+      "foamDictionary",
+      "0/k",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "O",
+    "command": [
+      "foamDictionary",
+      "0/nSurfaceLayers",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "O",
+    "command": [
+      "foamDictionary",
+      "0/nut",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "O",
+    "command": [
+      "foamDictionary",
+      "0/omega",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "O",
+    "command": [
+      "foamDictionary",
+      "0/p",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "O",
+    "command": [
+      "foamDictionary",
+      "0/thickness",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "O",
+    "command": [
+      "foamDictionary",
+      "0/thicknessFraction",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "O",
+    "command": [
+      "foamDictionary",
+      "system/blockMeshDict",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "O",
+    "command": [
+      "foamDictionary",
+      "system/controlDict",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "O",
+    "command": [
+      "foamDictionary",
+      "system/decomposeParDict",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "O",
+    "command": [
+      "foamDictionary",
+      "system/functions",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "O",
+    "command": [
+      "foamDictionary",
+      "system/fvSchemes",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "O",
+    "command": [
+      "foamDictionary",
+      "system/fvSolution",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "O",
+    "command": [
+      "foamDictionary",
+      "system/meshQualityDict",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "O",
+    "command": [
+      "foamDictionary",
+      "system/snappyHexMeshDict",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "O",
+    "command": [
+      "foamDictionary",
+      "system/surfaceFeaturesDict",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "O",
+    "command": [
+      "foamDictionary",
+      "constant/physicalProperties",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "O",
+    "command": [
+      "foamDictionary",
+      "constant/momentumTransport",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "O",
+    "command": [
+      "surfaceCheck",
+      "-checkSelfIntersection",
+      "constant/geometry/espejo_regiones.stl"
+    ],
+    "returncode": 0,
+    "wall_seconds": 0.16574311900058092
+  },
+  {
+    "case": "O",
+    "command": [
+      "surfaceFeatures"
+    ],
+    "returncode": 0,
+    "wall_seconds": 0.1652455370003736
+  },
+  {
+    "case": "A",
+    "command": [
+      "foamDictionary",
+      "0/U",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "A",
+    "command": [
+      "foamDictionary",
+      "0/k",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "A",
+    "command": [
+      "foamDictionary",
+      "0/nSurfaceLayers",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "A",
+    "command": [
+      "foamDictionary",
+      "0/nut",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "A",
+    "command": [
+      "foamDictionary",
+      "0/omega",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "A",
+    "command": [
+      "foamDictionary",
+      "0/p",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "A",
+    "command": [
+      "foamDictionary",
+      "0/thickness",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "A",
+    "command": [
+      "foamDictionary",
+      "0/thicknessFraction",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "A",
+    "command": [
+      "foamDictionary",
+      "system/blockMeshDict",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "A",
+    "command": [
+      "foamDictionary",
+      "system/controlDict",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "A",
+    "command": [
+      "foamDictionary",
+      "system/decomposeParDict",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "A",
+    "command": [
+      "foamDictionary",
+      "system/functions",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "A",
+    "command": [
+      "foamDictionary",
+      "system/fvSchemes",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "A",
+    "command": [
+      "foamDictionary",
+      "system/fvSolution",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "A",
+    "command": [
+      "foamDictionary",
+      "system/meshQualityDict",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "A",
+    "command": [
+      "foamDictionary",
+      "system/snappyHexMeshDict",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "A",
+    "command": [
+      "foamDictionary",
+      "system/surfaceFeaturesDict",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "A",
+    "command": [
+      "foamDictionary",
+      "constant/physicalProperties",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "A",
+    "command": [
+      "foamDictionary",
+      "constant/momentumTransport",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "A",
+    "command": [
+      "surfaceCheck",
+      "-checkSelfIntersection",
+      "constant/geometry/espejo_regiones.stl"
+    ],
+    "returncode": 0,
+    "wall_seconds": 0.11457969200000662
+  },
+  {
+    "case": "A",
+    "command": [
+      "surfaceFeatures"
+    ],
+    "returncode": 0,
+    "wall_seconds": 0.11479267400045501
+  },
+  {
+    "case": "B",
+    "command": [
+      "foamDictionary",
+      "0/U",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "B",
+    "command": [
+      "foamDictionary",
+      "0/k",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "B",
+    "command": [
+      "foamDictionary",
+      "0/nSurfaceLayers",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "B",
+    "command": [
+      "foamDictionary",
+      "0/nut",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "B",
+    "command": [
+      "foamDictionary",
+      "0/omega",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "B",
+    "command": [
+      "foamDictionary",
+      "0/p",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "B",
+    "command": [
+      "foamDictionary",
+      "0/thickness",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "B",
+    "command": [
+      "foamDictionary",
+      "0/thicknessFraction",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "B",
+    "command": [
+      "foamDictionary",
+      "system/blockMeshDict",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "B",
+    "command": [
+      "foamDictionary",
+      "system/controlDict",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "B",
+    "command": [
+      "foamDictionary",
+      "system/decomposeParDict",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "B",
+    "command": [
+      "foamDictionary",
+      "system/functions",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "B",
+    "command": [
+      "foamDictionary",
+      "system/fvSchemes",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "B",
+    "command": [
+      "foamDictionary",
+      "system/fvSolution",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "B",
+    "command": [
+      "foamDictionary",
+      "system/meshQualityDict",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "B",
+    "command": [
+      "foamDictionary",
+      "system/snappyHexMeshDict",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "B",
+    "command": [
+      "foamDictionary",
+      "system/surfaceFeaturesDict",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "B",
+    "command": [
+      "foamDictionary",
+      "constant/physicalProperties",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "B",
+    "command": [
+      "foamDictionary",
+      "constant/momentumTransport",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "B",
+    "command": [
+      "surfaceCheck",
+      "-checkSelfIntersection",
+      "constant/geometry/espejo_regiones.stl"
+    ],
+    "returncode": 0,
+    "wall_seconds": 0.1153708199999528
+  },
+  {
+    "case": "B",
+    "command": [
+      "surfaceFeatures"
+    ],
+    "returncode": 0,
+    "wall_seconds": 0.11500914299995202
+  },
+  {
+    "case": "C",
+    "command": [
+      "foamDictionary",
+      "0/U",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "C",
+    "command": [
+      "foamDictionary",
+      "0/k",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "C",
+    "command": [
+      "foamDictionary",
+      "0/nSurfaceLayers",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "C",
+    "command": [
+      "foamDictionary",
+      "0/nut",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "C",
+    "command": [
+      "foamDictionary",
+      "0/omega",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "C",
+    "command": [
+      "foamDictionary",
+      "0/p",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "C",
+    "command": [
+      "foamDictionary",
+      "0/thickness",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "C",
+    "command": [
+      "foamDictionary",
+      "0/thicknessFraction",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "C",
+    "command": [
+      "foamDictionary",
+      "system/blockMeshDict",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "C",
+    "command": [
+      "foamDictionary",
+      "system/controlDict",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "C",
+    "command": [
+      "foamDictionary",
+      "system/decomposeParDict",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "C",
+    "command": [
+      "foamDictionary",
+      "system/functions",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "C",
+    "command": [
+      "foamDictionary",
+      "system/fvSchemes",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "C",
+    "command": [
+      "foamDictionary",
+      "system/fvSolution",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "C",
+    "command": [
+      "foamDictionary",
+      "system/meshQualityDict",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "C",
+    "command": [
+      "foamDictionary",
+      "system/snappyHexMeshDict",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "C",
+    "command": [
+      "foamDictionary",
+      "system/surfaceFeaturesDict",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "C",
+    "command": [
+      "foamDictionary",
+      "constant/physicalProperties",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "C",
+    "command": [
+      "foamDictionary",
+      "constant/momentumTransport",
+      "-expand"
+    ],
+    "returncode": 0
+  },
+  {
+    "case": "C",
+    "command": [
+      "surfaceCheck",
+      "-checkSelfIntersection",
+      "constant/geometry/espejo_regiones.stl"
+    ],
+    "returncode": 0,
+    "wall_seconds": 0.11476574999960576
+  },
+  {
+    "case": "C",
+    "command": [
+      "surfaceFeatures"
+    ],
+    "returncode": 0,
+    "wall_seconds": 0.11497043899998971
+  }
+]

@@ -1,0 +1,174 @@
+{
+  "O": {
+    "native_cells": 67616,
+    "concave_set_count": 3615,
+    "concave_percent": 5.346367723615712,
+    "added_cells": 6482,
+    "concave_also_added": 584,
+    "concave_adjacent_wall": 300,
+    "concave_in_near_body_box": 1858,
+    "concave_in_wake_box": 888,
+    "face_plane_recomputed": {
+      "near_coplanar_count": 1147,
+      "positive_over_1e_5_count": 2468,
+      "other_count": 0,
+      "max_cos": 0.22243099101762767,
+      "max_positive_distance_m": 0.001320004009409845,
+      "note": "Centros/normales recalculados en doble precisi\u00f3n. El test oficial tambi\u00e9n marca caras coplanares: producto escalar > -1e-6. Umbral diagn\u00f3stico 1e-5, no sustituye checkMesh."
+    },
+    "volumes": {
+      "min_m3": 1.1414018688616858e-09,
+      "concave_min_m3": 2.6258984870620165e-09
+    },
+    "notes": "Centros agregados por volumen de la subdivisi\u00f3n VTK y cellID nativo. Cajas son localizadores geom\u00e9tricos, no atribuci\u00f3n causal.",
+    "wall_regions": {
+      "frente": {
+        "area_m2": 0.05048316096576566,
+        "coverage": 1.0,
+        "yplus_mean": 38.075478718669316,
+        "area_yplus_above300": 0.0
+      },
+      "borde": {
+        "area_m2": 0.0140013334025856,
+        "coverage": 0.9365998315484345,
+        "yplus_mean": 42.138888390539954,
+        "area_yplus_above300": 0.0009016456601011026
+      },
+      "posterior": {
+        "area_m2": 0.02961910814015653,
+        "coverage": 0.9580318258363862,
+        "yplus_mean": 24.36846059049198,
+        "area_yplus_above300": 0.0
+      }
+    }
+  },
+  "A": {
+    "native_cells": 67428,
+    "concave_set_count": 3585,
+    "concave_percent": 5.316782345613098,
+    "added_cells": 6224,
+    "concave_also_added": 584,
+    "concave_adjacent_wall": 296,
+    "concave_in_near_body_box": 1877,
+    "concave_in_wake_box": 888,
+    "face_plane_recomputed": {
+      "near_coplanar_count": 1072,
+      "positive_over_1e_5_count": 2513,
+      "other_count": 0,
+      "max_cos": 0.2226528567522179,
+      "max_positive_distance_m": 0.0013208939298222585,
+      "note": "Centros/normales recalculados en doble precisi\u00f3n. El test oficial tambi\u00e9n marca caras coplanares: producto escalar > -1e-6. Umbral diagn\u00f3stico 1e-5, no sustituye checkMesh."
+    },
+    "volumes": {
+      "min_m3": 1.0926291756860792e-09,
+      "concave_min_m3": 2.616902058156424e-09
+    },
+    "notes": "Centros agregados por volumen de la subdivisi\u00f3n VTK y cellID nativo. Cajas son localizadores geom\u00e9tricos, no atribuci\u00f3n causal.",
+    "wall_regions": {
+      "frente": {
+        "area_m2": 0.04600124887201529,
+        "coverage": 1.0,
+        "yplus_mean": 36.32407074401225,
+        "area_yplus_above300": 0.0
+      },
+      "borde": {
+        "area_m2": 0.01341919730473238,
+        "coverage": 0.938434787500889,
+        "yplus_mean": 47.29157163572064,
+        "area_yplus_above300": 0.0
+      },
+      "posterior": {
+        "area_m2": 0.029920879152471932,
+        "coverage": 0.9552633861716349,
+        "yplus_mean": 25.006868543876475,
+        "area_yplus_above300": 0.0
+      }
+    }
+  },
+  "B": {
+    "native_cells": 56762,
+    "concave_set_count": 2433,
+    "concave_percent": 4.286318311546457,
+    "added_cells": 2284,
+    "concave_also_added": 152,
+    "concave_adjacent_wall": 76,
+    "concave_in_near_body_box": 696,
+    "concave_in_wake_box": 900,
+    "face_plane_recomputed": {
+      "near_coplanar_count": 752,
+      "positive_over_1e_5_count": 1681,
+      "other_count": 0,
+      "max_cos": 0.04634584251938969,
+      "max_positive_distance_m": 0.00048554069450182445,
+      "note": "Centros/normales recalculados en doble precisi\u00f3n. El test oficial tambi\u00e9n marca caras coplanares: producto escalar > -1e-6. Umbral diagn\u00f3stico 1e-5, no sustituye checkMesh."
+    },
+    "volumes": {
+      "min_m3": 1.3278439889459624e-08,
+      "concave_min_m3": 1.3278439889459624e-08
+    },
+    "notes": "Centros agregados por volumen de la subdivisi\u00f3n VTK y cellID nativo. Cajas son localizadores geom\u00e9tricos, no atribuci\u00f3n causal.",
+    "wall_regions": {
+      "frente": {
+        "area_m2": 0.05276735726965213,
+        "coverage": 1.0,
+        "yplus_mean": 39.55831634836844,
+        "area_yplus_above300": 0.0
+      },
+      "borde": {
+        "area_m2": 0.01766792490868678,
+        "coverage": 0.08432203003973057,
+        "yplus_mean": 373.5431674790938,
+        "area_yplus_above300": 0.4299033096900057
+      },
+      "posterior": {
+        "area_m2": 0.022699120340380338,
+        "coverage": 0.0,
+        "yplus_mean": 90.53467215963965,
+        "area_yplus_above300": 0.0
+      }
+    }
+  },
+  "C": {
+    "native_cells": 66618,
+    "concave_set_count": 3376,
+    "concave_percent": 5.067699420577021,
+    "added_cells": 5448,
+    "concave_also_added": 616,
+    "concave_adjacent_wall": 312,
+    "concave_in_near_body_box": 1996,
+    "concave_in_wake_box": 532,
+    "face_plane_recomputed": {
+      "near_coplanar_count": 1088,
+      "positive_over_1e_5_count": 2288,
+      "other_count": 0,
+      "max_cos": 0.22589624925184915,
+      "max_positive_distance_m": 0.0012959107711002578,
+      "note": "Centros/normales recalculados en doble precisi\u00f3n. El test oficial tambi\u00e9n marca caras coplanares: producto escalar > -1e-6. Umbral diagn\u00f3stico 1e-5, no sustituye checkMesh."
+    },
+    "volumes": {
+      "min_m3": 1.0701557276830152e-09,
+      "concave_min_m3": 3.673718871479145e-09
+    },
+    "notes": "Centros agregados por volumen de la subdivisi\u00f3n VTK y cellID nativo. Cajas son localizadores geom\u00e9tricos, no atribuci\u00f3n causal.",
+    "wall_regions": {
+      "frente": {
+        "area_m2": 0.031235922848022804,
+        "coverage": 0.9679366648106247,
+        "yplus_mean": 31.38753354668965,
+        "area_yplus_above300": 0.0032870842078701985
+      },
+      "borde": {
+        "area_m2": 0.015939907896209,
+        "coverage": 0.9955651435099171,
+        "yplus_mean": 39.808561140805764,
+        "area_yplus_above300": 0.0
+      },
+      "posterior": {
+        "area_m2": 0.030193881758393912,
+        "coverage": 0.9861683122214374,
+        "yplus_mean": 23.937476338880522,
+        "area_yplus_above300": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+--- exploracion/A/system/snappyHexMeshDict
++++ revision/A/system/snappyHexMeshDict
+@@ -5,19 +5,36 @@
+ addLayers on;
+ geometry
+ {
+- espejo { type triSurface; file "espejo.stl"; }
++ espejo
++ {
++  type triSurface; file "espejo_regiones.stl";
++  regions { frente { name espejo_frente; } posterior { name espejo_posterior; } }
++ }
++ // Refinamiento independiente de aristas extraídas, también para el borde liso de B.
++ zonaPosterior { type box; min (-0.025 -0.115 -0.115); max (0.015 0.115 0.115); }
++ anilloPosterior { type cylinder; point1 (-0.025 0 0); point2 (0.015 0 0); radius 0.095; }
+  estelaCercana { type box; min (-0.12 -0.14 -0.14); max (0.65 0.14 0.14); }
+  estelaLejana { type box; min (-0.15 -0.20 -0.20); max (1.3 0.20 0.20); }
+ }
+ castellatedMeshControls
+ {
+- maxLocalCells 200000; maxGlobalCells 200000; minRefinementCells 0;
+- nCellsBetweenLevels 3; resolveFeatureAngle 30;
+- features ({ file "espejo.eMesh"; level 4; });
+- refinementSurfaces { espejo { level (3 3); patchInfo { type wall; } } }
++ maxLocalCells 350000; maxGlobalCells 350000; minRefinementCells 0;
++ nCellsBetweenLevels 4; resolveFeatureAngle 30;
++ features ({ file "espejo_regiones.eMesh"; level 5; });
++ refinementSurfaces { espejo
++  {
++   level (4 4); patchInfo { type wall; }
++   regions
++   {
++    frente { level (4 4); patchInfo { type wall; } }
++    posterior { level (4 4); patchInfo { type wall; } }
++   }
++  } }
+  refinementRegions
+  {
+-  espejo { mode distance; levels ((0.015 3)(0.055 2)); }
++  espejo { mode distance; levels ((0.008 4)(0.035 3)(0.055 2)); }
++  zonaPosterior { mode inside; level 4; }
++  anilloPosterior { mode distance; levels ((0.004 5)(0.010 4)); }
+   estelaCercana { mode inside; level 2; }
+   estelaLejana { mode inside; level 1; }
+  }
+@@ -25,16 +42,21 @@
+ }
+ snapControls
+ {
+- nSmoothPatch 3; tolerance 2; nSolveIter 60; nRelaxIter 5;
+- nFeatureSnapIter 12; implicitFeatureSnap false; explicitFeatureSnap true;
++ nSmoothPatch 5; tolerance 1.5; nSolveIter 100; nRelaxIter 8;
++ nFeatureSnapIter 15; implicitFeatureSnap false; explicitFeatureSnap true;
+  multiRegionFeatureSnap false;
+ }
+ addLayersControls
+ {
+  relativeSizes false; firstLayerThickness 0.00045; expansionRatio 1.2;
+  minThickness 0.00010; layers { "espejo.*" { nSurfaceLayers 3; } }
+- featureAngle 75; nLayerIter 50; nRelaxedIter 50;
+- maxThicknessToMedialRatio 0.3; nBufferCellsNoExtrude 0;
++ featureAngle 75; nLayerIter 80; nRelaxedIter 80;
++ mergeFaces false;
++ nGrow 0; nRelaxIter 8;
++ nSmoothSurfaceNormals 3; nSmoothNormals 5; nSmoothThickness 15;
++ nMedialAxisIter 30;
++ additionalReporting true;
++ maxThicknessToMedialRatio 0.3; nBufferCellsNoExtrude 2;
+ }
+ writeFlags (layerFields layerSets);
+ mergeTolerance 1e-7;
+--- exploracion/A/system/surfaceFeaturesDict
++++ revision/A/system/surfaceFeaturesDict
+@@ -7,7 +7,10 @@
+     object      surfaceFeaturesDict;
+ }
+ 
+-surfaces            ("espejo.stl");
++surfaces            ("espejo_regiones.stl");
+ // Captura el borde de la cara plana sin seguir el facetado suave.
+ includedAngle       150;
+ writeObj            no;
++
++// No convertir la costura tangente de B en arista física.
++geometricTestOnly yes;
+--- exploracion/A/system/controlDict
++++ revision/A/system/controlDict
+@@ -23,7 +23,7 @@
+ 
+ stopAt          endTime;
+ 
+-endTime         0.002;
++endTime         0.05;
+ 
+ deltaT          2e-07;
+ 
