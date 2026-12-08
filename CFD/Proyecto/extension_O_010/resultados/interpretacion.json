@@ -1,0 +1,21 @@
+{
+  "exploratory_window_s": [
+    0.08,
+    0.1
+  ],
+  "exploratory_Cd_mean": 0.3519925828444182,
+  "temporal_standard_deviation_including_drift": 0.000582198172489,
+  "between_half_means_change_percent": -0.286855160684,
+  "incipient_stabilization_of_mean": true,
+  "statistical_stationarity_proven": false,
+  "temporal_discretization_convergence_proven": false,
+  "definitive_Cd_mean": null,
+  "proposed_future_end_s": 0.15,
+  "proposed_future_candidate_window_s": [
+    0.1,
+    0.15
+  ],
+  "future_execution_requires_authorization": true,
+  "other_designs_executed": false,
+  "note": "Ventana descriptiva corta; σ no es incertidumbre del promedio. La planificación futura debe comprobar cada diseño por separado."
+}

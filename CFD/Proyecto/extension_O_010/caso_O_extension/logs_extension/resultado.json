@@ -1,0 +1,10 @@
+{
+  "status": "OBJETIVO_FISICO_ALCANZADO_PENDIENTE_ANALISIS",
+  "reason": null,
+  "returncode": 0,
+  "physical_end_s": 0.1,
+  "wall_s": 648.7456096020032,
+  "peak_RSS_MiB": 699.6328125,
+  "force_pair_last_time_s": 0.1,
+  "complete": true
+}

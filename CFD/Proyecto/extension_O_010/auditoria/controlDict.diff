@@ -1,0 +1,19 @@
+--- O_0.05/controlDict
++++ O_0.10/controlDict
+@@ -19,13 +19,13 @@
+ 
+ startFrom       latestTime;
+ 
+-startTime 0.002;
++startTime .05;
+ 
+ stopAt          endTime;
+ 
+-endTime 0.05;
++endTime .10;
+ 
+-deltaT 1.07994482284e-05;
++deltaT 1.53006091463e-05;
+ 
+ adjustTimeStep  yes;
+ 

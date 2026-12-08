@@ -1,0 +1,8 @@
+{
+  "scope": "Solo O desde 0.05 hasta 0.10 s; 4 MPI locales; m\u00e1ximo 1200 s de solver y 4 GiB RSS",
+  "HEAD": "e5caa33ebf8015e167d2e8caee0b4c2030faa8c2",
+  "source": "/home/chaco/proyectos/UC/CFD/Proyecto/preparacion_extension_O/caso_O_extension",
+  "physics_and_mesh_identical": true,
+  "previous_data_preserved": true,
+  "dt_restart_s": 1.53006091463e-05
+}

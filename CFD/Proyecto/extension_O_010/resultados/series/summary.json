@@ -1,0 +1,15 @@
+{
+  "case": "/home/chaco/proyectos/UC/CFD/Proyecto/extension_O_010/caso_O_extension",
+  "samples": 6877,
+  "time_range_s": [
+    2.39980801536e-07,
+    0.1
+  ],
+  "force_Cd_relative_discrepancy_max": 5.714266973396328e-13,
+  "forces_available": true,
+  "Co_max": 0.50021307372,
+  "warnings": [],
+  "window_statistics": null,
+  "convergence_claim": false,
+  "note": "La media requiere ventana expl\u00edcita; ni residuos bajos ni retorno0 prueban convergencia aerodin\u00e1mica. Balance limitado por precisi\u00f3n exportada."
+}

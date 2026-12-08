@@ -1,0 +1,11 @@
+Extensión autorizada exclusivamente de O desde 0.05 hasta 0.10 s.
+Fuente inmutable: ../preparacion_extension_O/caso_O_extension.
+Destino independiente: caso_O_extension dentro de esta etapa.
+Solo cambian startTime, endTime y la semilla deltaT para igualar el último valor guardado.
+La malla serial/MPI, los campos/historias anteriores, las condiciones físicas,
+las condiciones de borde, el modelo SST/Spalding y los esquemas se copian sin cambios.
+Las guardas numéricas son la misma implementación utilizada en la extensión anterior.
+Nuevo límite: 1200 s de solver, solicitud de parada a 1170 s y RSS vigilado 4 GiB.
+Se registran recursos cada 5 s y cierres numéricos de cada paso.
+No se descompone ni regenera malla; no se ejecuta A/B/C; no se usa Slurm ni clúster.
+Reconstrucción, CourantNo, VTK y análisis posterior no avanzan el solver.
