@@ -1,0 +1,15 @@
+{
+  "mesh_cells": 146806,
+  "mesh_generation_trials": 1,
+  "CFD_executed": false,
+  "CFD_authorized": false,
+  "cluster_used": false,
+  "physical_STL_unchanged": true,
+  "originals_intact": true,
+  "mesh_main_s": 73.226573465,
+  "all_geometric_processes_finished_within_s": 228.58626508712769,
+  "peak_RSS_MiB": 652.09765625,
+  "mesh_status": "CANDIDATA_A_PILOTO_EXPLORATORIO_CON_ADVERTENCIAS_NO_EQUIVALENCIA_CFD",
+  "pilot_status": "PREPARADO_PENDIENTE_AUTORIZACION_NO_EJECUTADO",
+  "recommendation": "Candidata aceptable para piloto exploratorio con advertencias. No sustituir todavía B_162744 ni prometer completar 0.15 s localmente; ahorro modesto y no medido en CFD."
+}

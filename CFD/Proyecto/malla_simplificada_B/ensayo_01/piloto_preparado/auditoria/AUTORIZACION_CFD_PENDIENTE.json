@@ -1,0 +1,8 @@
+{
+  "CFD_authorized": false,
+  "target_s": 0.002,
+  "mpi_ranks": 4,
+  "proposed_max_wall_s": 600,
+  "proposed_max_RSS_GiB": 4,
+  "note": "Esta plantilla NO autoriza CFD ni debe renombrarse sin nueva autorizaci\u00f3n del usuario."
+}

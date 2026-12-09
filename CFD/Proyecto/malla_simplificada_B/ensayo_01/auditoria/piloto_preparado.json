@@ -1,0 +1,22 @@
+{
+  "CFD_executed": false,
+  "CFD_authorized": false,
+  "mesh_cells": 146806,
+  "proposed_target_s": 0.002,
+  "proposed_ranks": 4,
+  "proposed_solver_budget_s": 600,
+  "inputs_identical": [
+    "0/U",
+    "0/p",
+    "0/k",
+    "0/omega",
+    "0/nut",
+    "constant/physicalProperties",
+    "constant/momentumTransport",
+    "system/fvSchemes",
+    "system/fvSolution",
+    "system/functions",
+    "system/decomposeParDict"
+  ],
+  "initialization": "Campos uniformes originales; no trasladar sin validaci\u00f3n los campos de B_162744 a la malla nueva."
+}

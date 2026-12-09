@@ -1,0 +1,26 @@
+{
+  "single_trial": true,
+  "CFD_authorized": false,
+  "mesh_budget_s": 300,
+  "RSS_limit_GiB": 4,
+  "surface_level": 4,
+  "rear_level": 4,
+  "layers_requested": 3,
+  "layer_parameters_unchanged": true,
+  "snap_unchanged": true,
+  "quality_thresholds_unchanged": true,
+  "background_and_wake_unchanged": true,
+  "physical_STL_identical": true,
+  "level5_tube_effective_radius_m": 0.006,
+  "level4_tube_effective_radius_m": 0.012,
+  "changes": {
+    "zonaPosterior { type box; min (-0.025 -0.115 -0.115); max (0.015 0.115 0.115); }": "zonaPosterior { type cylinder; point1 (-0.016 0 0); point2 (0.005 0 0); radius 0.105; }",
+    "anilloPosterior { type extrudedCircle; file \"borde_auxiliar.eMesh\"; radius 0.006; }": "anilloPosterior { type extrudedCircle; file \"borde_auxiliar.eMesh\"; radius 0.003; }",
+    "espejo { mode distance; levels ((0.008 4)(0.035 3)(0.055 2)); }": "espejo { mode distance; levels ((0.003 4)(0.020 3)(0.040 2)); }",
+    "anilloPosterior { mode distance; levels ((0.006 5)(0.014 4)); }": "anilloPosterior { mode distance; levels ((0.003 5)(0.009 4)); }"
+  },
+  "cell_target_optional": [
+    70000,
+    90000
+  ]
+}

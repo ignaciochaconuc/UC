@@ -1,0 +1,45 @@
+{
+  "internal_skewness_max": 0.6485021146548683,
+  "boundary_skewness_max": 0.018192006004200668,
+  "max_skewness": 0.6485021146548683,
+  "face_id": 392761,
+  "patch": "internal",
+  "face_center_m": [
+    -0.08407256554142829,
+    0.04040085169703169,
+    0.040399404232864373
+  ],
+  "adjacent_cell_ids": [
+    124461,
+    124464
+  ],
+  "adjacent_centers_m": [
+    [
+      -0.08361706801710976,
+      0.04248981870301728,
+      0.039168644336342096
+    ],
+    [
+      -0.083612301370325,
+      0.039167704638990414,
+      0.0424862221852304
+    ]
+  ],
+  "region_two_face_neighbour_rings_count": 30,
+  "region_bounds_m": [
+    [
+      -0.08650463458869663,
+      0.03162391926028458,
+      0.03162602961033751
+    ],
+    [
+      -0.07981013427316576,
+      0.049819005706673476,
+      0.049820174996768087
+    ]
+  ],
+  "min_volume_m3": 5.629280742501931e-10,
+  "nonorth_max_deg": 52.20791739387452,
+  "agreement_with_existing_checkMesh": 1.3167245072054357e-13,
+  "method": "Mismos centros de cara con pesos de \u00e1rea proyectada, centros de celda por pir\u00e1mides y normalizaci\u00f3n de skewness de Foundation14. No se ejecut\u00f3 checkMesh ni se cambi\u00f3 geometr\u00eda."
+}

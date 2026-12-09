@@ -1,0 +1,20 @@
+{
+  "constant/physicalProperties": "4198be3d694768a9efbe88482da1bf47e9d629364f0ad17c6050489762d333ac",
+  "constant/momentumTransport": "115237468eaeb1cd8f368a49284b8060ff92c4ec75c0c9293f9bd77efb57bdc4",
+  "system/fvSolution": "fc4c27cf214c78c1f148df158fff9539dfac47b3d2da359f8e584e933df280ee",
+  "system/meshQualityDict": "ea5ae25952c603ca704966e9aff9c8a1460704c69b8f2eb8cc54f8f8418fd32d",
+  "system/controlDict": "9b12f448013788f1ea9a6f1f1990345bc6794c343aa259fb53936b68968ee38e",
+  "system/surfaceFeaturesDict": "d8904007e3de950e933527964eefd38afebc5d4e367811a6f503b05382fe7f89",
+  "system/blockMeshDict": "ee2cee23b0a6ba79a72a11697cb578087560cda0020c7c571f4deda90c9093fe",
+  "system/decomposeParDict": "56f4c8df8e136180b8ff59b1d747c3036e3dec4f723e9a0761f57a5c4f1cf262",
+  "system/fvSchemes": "d0cbbdf7d1cd53bc43feacc2463452e0dae41aba5c447ffff39d92fe41ea2dcb",
+  "system/functions": "8b613950363eb94c42b52675f997a26f0be74b3da88b77d3214d903b4f1683b6",
+  "0/U": "c714de17138076b4ff21e10c9f95d7f577fdf883da8f9c6e5fe938f3f4e58226",
+  "0/nut": "7d2ac127d6c6059e03fa77f87247c0ada6279897dab1975655ca964b42d5f289",
+  "0/k": "0e714dcc77832a05b1344c78049ec9f7602e3ab8392e3a0110d264aa994dede7",
+  "0/p": "df78df8625cadc815e9f53a1d7ce61e92258c2c33954d9891536529708ad0728",
+  "0/omega": "e40fe52c2dafbe86b43beae568e7ca91ffe786c36b0b65dc33ebf82856235d91",
+  "constant/geometry/borde_auxiliar.eMesh": "3b660615fb1c0bff379f468011b61b99f5fabdf8f65f54be1536dca53cc7e4b8",
+  "constant/geometry/espejo_regiones.eMesh": "8ac2afc633cb774f2e2b9185f9ab5940c929c4728c3b910485af4d1e996abde2",
+  "constant/geometry/espejo_regiones.stl": "b4097608dec8da5af5d9061a007efdcdd5b133e1fbf49ee59476ec36db2554c0"
+}

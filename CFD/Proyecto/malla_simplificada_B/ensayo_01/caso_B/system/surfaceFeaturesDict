@@ -1,0 +1,16 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      surfaceFeaturesDict;
+}
+
+surfaces            ("espejo_regiones.stl");
+// Captura el borde de la cara plana sin seguir el facetado suave.
+includedAngle       150;
+writeObj            no;
+
+// No convertir la costura tangente de B en arista física.
+geometricTestOnly yes;
