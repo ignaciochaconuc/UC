@@ -75,6 +75,19 @@ def main():
     for ax in axes:ax.grid(alpha=.2);ax.axvspan(.1,.15,color='gold',alpha=.12)
     axes[0].set_xlim(0,.15);axes[1].set_xlim(0,.15);save(fig,'Cd_comparativo')
     fig,axes=plt.subplots(2,1,figsize=(10,7),sharex=True,constrained_layout=True)
+    for n,summary in summaries.items():
+        bins={}
+        for w in summary['windows']:
+            if abs(w['end_s']-w['start_s']-.01)<1e-9 and abs(w['start_s']*100-round(w['start_s']*100))<1e-8 and abs(w['end_s']*100-round(w['end_s']*100))<1e-8:
+                bins[w['start_s']]=w
+        windows=[bins[k] for k in sorted(bins)];t=[(v['start_s']+v['end_s'])/2 for v in windows]
+        axes[0].errorbar(t,[v['mean'] for v in windows],yerr=[v['std'] for v in windows],label=n,c=COLORS[n],marker='o',ms=3,capsize=2,lw=.9)
+        axes[1].plot(t,[v['half_drift_percent'] for v in windows],label=n,c=COLORS[n],marker='o',ms=3,lw=.9)
+    axes[0].set(ylabel='Cd medio y σ temporal',title='Ventanas consecutivas de 0,01 s · σ incluye deriva, no es incertidumbre de la media')
+    axes[1].set(xlabel='Centro de ventana [s]',ylabel='Cambio entre mitades [%]');axes[1].set_yscale('symlog',linthresh=1);axes[1].axhline(0,c='gray',lw=.6)
+    for ax in axes:ax.grid(alpha=.2);ax.legend();ax.set_xlim(0,.15)
+    save(fig,'ventanas_consecutivas')
+    fig,axes=plt.subplots(2,1,figsize=(10,7),sharex=True,constrained_layout=True)
     for n in 'OABC':
         f=data(n,'fuerzas.csv');t=np.array([float(v['time_s']) for v in f]);m=t>=.002
         for ax,field in zip(axes,['Fx_pressure','Fx_viscous']):ax.plot(t[m],[float(v[field]) for v in f if float(v['time_s'])>=.002],c=COLORS[n],label=n,lw=1)
