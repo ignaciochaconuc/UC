@@ -1,8 +1,0 @@
-{
-  "status": "CONFIGURACION_CORREGIDA_PENDIENTE_DE_MALLADO",
-  "CFD_authorized": false,
-  "mesh_authorization_pending": true,
-  "geometry_facets_unchanged": true,
-  "wall_model_unchanged": true,
-  "mesh_quality_thresholds_unchanged": true
-}

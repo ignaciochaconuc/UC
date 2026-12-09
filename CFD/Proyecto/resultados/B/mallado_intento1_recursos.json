@@ -1,0 +1,102 @@
+{
+  "CFD_executed": false,
+  "wall_s": 13.894068470000093,
+  "commands": [
+    {
+      "command": [
+        "surfaceCheck",
+        "-checkSelfIntersection",
+        "constant/geometry/espejo.stl"
+      ],
+      "wall_s": 0.20631718899994667,
+      "peak_RSS_MiB": 63.7890625,
+      "returncode": 0,
+      "reason": null
+    },
+    {
+      "command": [
+        "foamDictionary",
+        "system/snappyHexMeshDict",
+        "-expand"
+      ],
+      "wall_s": 0.10439545500003078,
+      "peak_RSS_MiB": 17.1484375,
+      "returncode": 0,
+      "reason": null
+    },
+    {
+      "command": [
+        "blockMesh"
+      ],
+      "wall_s": 0.10404342700030611,
+      "peak_RSS_MiB": 13.92578125,
+      "returncode": 0,
+      "reason": null
+    },
+    {
+      "command": [
+        "surfaceFeatures"
+      ],
+      "wall_s": 0.1037203790001513,
+      "peak_RSS_MiB": 17.1328125,
+      "returncode": 0,
+      "reason": null
+    },
+    {
+      "command": [
+        "snappyHexMesh"
+      ],
+      "wall_s": 11.617053722000037,
+      "peak_RSS_MiB": 187.6171875,
+      "returncode": 0,
+      "reason": null
+    },
+    {
+      "command": [
+        "checkMesh"
+      ],
+      "wall_s": 0.31149723800035645,
+      "peak_RSS_MiB": 84.97265625,
+      "returncode": 0,
+      "reason": null
+    },
+    {
+      "command": [
+        "checkMesh",
+        "-meshQuality"
+      ],
+      "wall_s": 0.41250339699990946,
+      "peak_RSS_MiB": 100.1328125,
+      "returncode": 0,
+      "reason": null
+    },
+    {
+      "command": [
+        "checkMesh",
+        "-allGeometry",
+        "-allTopology",
+        "-writeSets",
+        "-writeSurfaces"
+      ],
+      "wall_s": 0.8256696510002257,
+      "peak_RSS_MiB": 145.6015625,
+      "returncode": 0,
+      "reason": null
+    },
+    {
+      "command": [
+        "foamToVTK",
+        "-time",
+        "0",
+        "-fields",
+        "(nSurfaceLayers thickness thicknessFraction)",
+        "-useTimeName",
+        "-noFunctionObjects"
+      ],
+      "wall_s": 0.20876928300003783,
+      "peak_RSS_MiB": 95.6953125,
+      "returncode": 0,
+      "reason": null
+    }
+  ]
+}

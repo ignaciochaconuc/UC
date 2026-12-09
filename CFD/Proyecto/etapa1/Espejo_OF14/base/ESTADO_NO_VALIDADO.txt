@@ -1,4 +1,0 @@
-INTENTO06 INTERRUMPIDO POR SOLICITUD DEL USUARIO
-Mallado incompleto, sin checkMesh final y sin validación de capas. No apto para ejecutar el solver ni para copiar como malla verificada.
-No iniciar simulaciones sin autorización del usuario.
-Resultados anteriores: ../base_piloto01 (ensayo hasta0.002169557486s; yPlus a0.002s).

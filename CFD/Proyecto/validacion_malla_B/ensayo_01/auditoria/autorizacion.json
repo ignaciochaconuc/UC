@@ -1,8 +1,0 @@
-{
-  "scope": "Regenerar solo B y comprobar la malla; sin CFD, sin alterar STL ni resultados anteriores",
-  "wall_limit_s": 300,
-  "RSS_limit_GiB": 4,
-  "HEAD": "dccc7ed4b32e6246c3611313d3554886de9a0a96",
-  "source_case": "/home/chaco/proyectos/UC/CFD/Proyecto/revision_mallado_y_coste/casos_mallado/B",
-  "source_STL_sha256": "b4097608dec8da5af5d9061a007efdcdd5b133e1fbf49ee59476ec36db2554c0"
-}

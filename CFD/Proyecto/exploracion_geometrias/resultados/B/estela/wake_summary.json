@@ -1,8 +1,0 @@
-{
-  "source": "/home/chaco/proyectos/UC/CFD/Proyecto/exploracion_geometrias/casos/B/VTK/B_0.002.vtk",
-  "roi_m": "0<x<1.3, |y|,|z|<0.2",
-  "reversed_volume_m3": 0.0003985051983595382,
-  "reversed_fraction_roi": 0.0019209477149845597,
-  "central_reverse_xmax_m": 0.010253291518893093,
-  "note": "Instant\u00e1neo y dependiente de malla/ROI; xmax de centros no es una longitud exacta de recirculaci\u00f3n ni un resultado convergido."
-}

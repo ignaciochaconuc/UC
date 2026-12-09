@@ -1,0 +1,15 @@
+{
+  "initial_files": 13052,
+  "initial_bytes": 7295880336,
+  "keep_files": 2173,
+  "delete_files": 10879,
+  "delete_bytes": 6080189195,
+  "latest_MPI": {
+    "O": 0.15,
+    "A": 0.14025974026,
+    "C": 0.137680921053
+  },
+  "uncertain_deletions": [],
+  "cluster_archive_critical_members_verified_identical": 423,
+  "no_B_backup_created": true
+}

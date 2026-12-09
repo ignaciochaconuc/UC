@@ -1,0 +1,298 @@
+Quiero reorganizar completamente el proyecto CFD del espejo lateral y reemplazar el candidato B por un nuevo diseño achatado verticalmente.
+
+Esta vez quiero que realices una limpieza efectiva del proyecto. No quiero seguir acumulando carpetas de pruebas antiguas, mallas descartadas, duplicados, resultados temporales ni auditorías innecesarias.
+
+El objetivo es terminar con un proyecto limpio, compacto, reproducible y preparado para continuar las simulaciones de OpenFOAM.
+
+Trabaja directamente en el proyecto `CFD/Proyecto`.
+
+## 1. Limpieza general del proyecto
+
+Antes de comenzar, inspecciona recursivamente toda la estructura del proyecto.
+
+Identifica los archivos que necesitamos conservar para:
+
+- Ejecutar y reproducir el caso original O.
+- Continuar utilizando los candidatos A y C.
+- Generar el nuevo candidato B.
+- Ejecutar las simulaciones CFD actuales.
+- Preparar posteriormente los casos para el clúster.
+- Elaborar el informe final.
+
+También revisa los informes, scripts, configuraciones, resultados y archivos históricos.
+
+Quiero eliminar definitivamente los archivos que ya no sean necesarios, incluyendo:
+
+- Mallas intermedias descartadas.
+- Versiones antiguas y duplicadas de los mismos casos.
+- Pruebas piloto obsoletas.
+- Resultados CFD de experimentos descartados.
+- Scripts sustituidos por versiones más recientes.
+- Carpetas de diagnóstico que ya no aporten información necesaria.
+- Registros temporales y archivos auxiliares sin utilidad.
+- Auditorías extensas que no sean necesarias para reproducir los resultados.
+- Paquetes comprimidos duplicados cuando sus contenidos útiles estén disponibles.
+- Archivos del antiguo candidato B, que ya no utilizaremos.
+
+No quiero conservar el B anterior como una carpeta de respaldo.
+
+No crees una carpeta `archivo_B_anterior` ni otra estructura de almacenamiento histórico.
+
+### Restricciones de seguridad
+
+Antes de borrar archivos, determina qué resultados y configuraciones siguen siendo necesarios.
+
+Conserva especialmente:
+
+- Geometría original O.
+- Geometrías A y C.
+- Resultados útiles y completos de O hasta 0,15 s.
+- Resultados comparativos relevantes de A y C.
+- Configuraciones actuales de OpenFOAM.
+- Scripts funcionales de generación de mallas y ejecución.
+- Herramientas de análisis de fuerzas y Cd.
+- Archivos necesarios para reiniciar las simulaciones que todavía puedan utilizarse.
+- Documentación técnica relevante para justificar los resultados del proyecto.
+- Configuraciones vigentes del clúster.
+
+Comprueba que no existan procesos CFD activos antes de modificar las carpetas.
+
+No elimines archivos compartidos por varios casos sin comprobar sus dependencias.
+
+Si hay archivos cuya eliminación pudiera impedir reproducir o reiniciar una simulación importante, consérvalos.
+
+Quiero una limpieza efectiva, no una reorganización que simplemente duplique archivos.
+
+Antes de aplicar eliminaciones, genera un manifiesto de conservación y eliminación. Puedes realizar automáticamente las eliminaciones inequívocamente seguras; cualquier eliminación irreversible con dependencias inciertas debe quedar identificada para autorización, sin bloquear el resto de la tarea.
+
+No modifiques ni borres archivos directamente en el clúster.
+
+## 2. Reemplazar completamente el candidato B
+
+El nuevo candidato B debe basarse directamente en la geometría del espejo original O.
+
+Quiero aplastar verticalmente el espejo original, conservando su ancho lateral y su profundidad.
+
+Dimensiones:
+
+| Parámetro | Original O | Nuevo B |
+|---|---|---|
+| Ancho horizontal, eje Y | 200 mm | 200 mm |
+| Altura vertical, eje Z | 200 mm | 120 mm |
+| Profundidad, eje X | 100 mm | 100 mm |
+| Cara posterior | Circular plana | Elíptica plana |
+| Dirección del flujo | +x | +x |
+
+La geometría resultante debe ser una semielipsoide achatada verticalmente.
+
+Es importante que NO reduzcas la profundidad del espejo.
+
+No debe ser una geometría triangular, cónica ni ojival.
+
+La modificación debe realizarse mediante una transformación vertical del STL original, tomando como referencia su centro geométrico:
+
+- Mantener todas las coordenadas X.
+- Mantener todas las coordenadas Y.
+- Escalar las coordenadas Z con factor 0,6 respecto del plano medio vertical.
+
+Conserva la orientación del flujo y las superficies cerradas.
+
+## 3. Generación de la geometría
+
+Implementa un script Python reproducible que permita obtener el nuevo B directamente desde el STL original.
+
+Genera:
+
+- STL del nuevo B.
+- Script de generación.
+- Verificación de dimensiones.
+- Verificación de volumen.
+- Verificación de área superficial y área frontal proyectada.
+- Verificación de superficie cerrada.
+- Verificación de normales.
+- Comprobación mediante `surfaceCheck`, si está disponible.
+
+La geometría debe quedar expresada en metros y ser compatible con OpenFOAM.
+
+Genera figuras comparativas del original O y del nuevo B en vista frontal, lateral e isométrica.
+
+## 4. Preparar el mallado del nuevo B
+
+Quiero que generes una nueva malla desde cero para esta geometría.
+
+No reutilices la malla del B anterior.
+
+Utiliza como referencia la configuración del espejo original O, que ya fue capaz de completar simulaciones hasta 0,15 s.
+
+Objetivo:
+
+Obtener una malla preliminar de bajo coste que permita comparar B con los otros diseños sin aumentar innecesariamente el tiempo computacional.
+
+Intenta conseguir un número de celdas del mismo orden que O, aproximadamente 60.000–90.000, siempre que la calidad lo permita.
+
+No fuerces ese intervalo si perjudica la calidad.
+
+Conserva refinamiento adecuado en:
+
+- Superficie del espejo.
+- Bordes posteriores.
+- Región de separación del flujo.
+- Estela.
+- Proximidad de la pared.
+
+Configura las capas cercanas a la pared con una estrategia consistente con O.
+
+No confundas el porcentaje de cobertura de capas con la validez del tratamiento de pared.
+
+Ejecuta:
+
+- `blockMesh`.
+- `snappyHexMesh`.
+- `checkMesh`.
+- Diagnóstico geométrico ampliado.
+- Evaluación de cobertura y calidad de capas.
+
+Puedes realizar ajustes razonables del mallado si las primeras configuraciones no son satisfactorias, pero evita una exploración excesiva.
+
+Documenta los cambios realizados respecto del mallado de O.
+
+## 5. Preparar OpenFOAM
+
+Configura un nuevo caso CFD para B utilizando las mismas condiciones físicas y numéricas de O:
+
+- Velocidad de entrada: 41,67 m/s.
+- Aire a 25 °C.
+- Densidad: 1,184 kg/m³.
+- Viscosidad dinámica: 1,85 × 10⁻⁵ Pa·s.
+- Flujo tridimensional incompresible.
+- Modelo URANS k-omega SST.
+- Algoritmo PIMPLE.
+- Dirección del flujo +x.
+- Misma versión local de OpenFOAM que los casos exploratorios.
+- Mismo dominio y condiciones de borde.
+- Misma estrategia de tratamiento de pared.
+- Mismos esquemas numéricos.
+- Misma metodología de cálculo de fuerzas.
+
+Ten especialmente en cuenta que la nueva geometría tiene un área frontal proyectada menor que O.
+
+Quiero que informes tanto la fuerza de arrastre en newtons como el coeficiente Cd.
+
+Para la comparación, registra dos coeficientes:
+
+1. Cd calculado con el área de referencia común utilizada en O.
+2. Cd calculado con el área frontal propia de cada geometría.
+
+No confundas una reducción de fuerza causada por disminuir el área frontal con una mejora del coeficiente aerodinámico basado en el área propia.
+
+La reducción del área frontal no debe presentarse automáticamente como una mejora de la eficiencia aerodinámica.
+
+## 6. Ejecutar una prueba CFD preliminar
+
+Cuando la malla esté generada y haya superado los controles mínimos para una prueba exploratoria, ejecuta un piloto corto de OpenFOAM.
+
+Utiliza:
+
+- 4 procesos MPI, si los recursos locales lo permiten.
+- Control de Courant.
+- Monitorización de residuos.
+- Registro de fuerzas y Cd.
+- Control de memoria y tiempo de ejecución.
+
+Primero alcanza 0,002 s para comprobar que el caso funciona correctamente.
+
+Si el piloto es estable y el coste es razonable, continúa con una simulación preliminar hasta 0,15 s.
+
+Utiliza un límite máximo acumulado de 45 minutos de solver para este nuevo B y 4 GiB de RSS agregado. Si el límite se alcanza antes, detén el cálculo de forma segura, conserva el último estado válido e informa lo alcanzado.
+
+No utilices el clúster.
+
+No modifiques las simulaciones de O, A ni C.
+
+## 7. Comparación aerodinámica
+
+Cuando dispongas de resultados del nuevo B, compáralos con las simulaciones existentes de O, A y C.
+
+Utiliza una ventana temporal común cuando sea posible.
+
+Resultados anteriores:
+
+- O: Cd medio preliminar 0,349927.
+- A: Cd medio preliminar 0,437882.
+- C: Cd medio preliminar 0,835981.
+
+Estos valores corresponden a la ventana común 0,10–0,13768092 s y no son resultados definitivos.
+
+No utilices los resultados del B anterior como resultados del nuevo B.
+
+Calcula:
+
+- Fuerza de arrastre.
+- Cd con área de referencia común.
+- Cd con área frontal propia.
+- Variación porcentual respecto de O.
+- Evolución de Cd(t).
+- Estabilidad temporal.
+- Arrastre por presión y viscosidad.
+- Comportamiento de la estela.
+
+Si el nuevo B no alcanza una ventana comparable, no declares un ganador.
+
+## 8. Estructura final del proyecto
+
+Quiero que el proyecto quede compacto y organizado.
+
+Como referencia, utiliza una estructura semejante a:
+
+CFD/Proyecto/
+    README.md
+    geometrias/
+        O.stl
+        A.stl
+        B.stl
+        C.stl
+    scripts/
+        generar_B.py
+        ejecutar_local.sh
+        analizar_resultados.py
+    casos/
+        O/
+        A/
+        B/
+        C/
+    resultados/
+        comparacion.csv
+        figuras/
+    cluster/
+        scripts/
+        configuraciones/
+    informes/
+        informe_exploratorio.md
+        diagnostico_mallas.md
+
+Puedes adaptar esta organización a las dependencias reales de OpenFOAM.
+
+Evita duplicaciones innecesarias.
+
+No mantengas varias copias completas de una misma simulación.
+
+Conserva únicamente los estados temporales y archivos de posprocesamiento necesarios para reiniciar, comparar y documentar los resultados.
+
+## 9. Verificación final
+
+Cuando termines:
+
+1. Comprueba que los casos O, A, B y C mantienen sus entradas necesarias.
+2. Comprueba que los resultados importantes de O, A y C siguen disponibles.
+3. Verifica que el nuevo B reemplazó al anterior en la organización activa.
+4. Confirma que los scripts siguen funcionando con las nuevas rutas.
+5. Genera un resumen del espacio liberado.
+6. Entrega una lista de archivos y carpetas eliminados.
+7. Comprueba que no se eliminó ningún dato imprescindible.
+8. Presenta los resultados geométricos, de mallado y CFD del nuevo B.
+
+No subas automáticamente archivos pesados a GitHub.
+
+No modifiques el clúster ni elimines información almacenada allí.
+
+El objetivo final es disponer de un proyecto limpio, sin experimentos descartados acumulados, con el nuevo B achatado verticalmente y su malla OpenFOAM preparada y probada.

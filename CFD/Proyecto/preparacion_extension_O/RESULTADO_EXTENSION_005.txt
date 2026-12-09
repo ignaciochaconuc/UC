@@ -1,3 +1,0 @@
-O alcanzó 0,05 s. Informe actual: ejecucion_005/INFORME_EXTENSION_O_005.md
-No se declara Cd medio representativo. Solver detenido. No se ejecutó A/B/C.
-Las evaluaciones y README anteriores documentan la preparación previa y se conservan sin reescribir.

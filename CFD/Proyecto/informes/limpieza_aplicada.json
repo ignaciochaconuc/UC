@@ -1,0 +1,39 @@
+{
+  "initial_files": 13052,
+  "initial_bytes": 7295880336,
+  "keep_files": 2173,
+  "delete_files": 10879,
+  "delete_bytes": 6080189195,
+  "latest_MPI": {
+    "O": 0.15,
+    "A": 0.14025974026,
+    "C": 0.137680921053
+  },
+  "uncertain_deletions": [],
+  "cluster_archive_critical_members_verified_identical": 423,
+  "no_B_backup_created": true,
+  "deleted_entries": 10897,
+  "removed_top_level": [
+    "preparacion_extension_O",
+    "Espejo_Cluster_Etapa2.tar.gz",
+    "extension_O_010",
+    "validacion_malla_B",
+    "arranque02.slurm",
+    "etapa2_cluster",
+    "piloto02.slurm",
+    "Diseno_espejo_modificado.zip",
+    "exploracion_geometrias",
+    "Espejo_OpenFOAM14.zip",
+    "uc_auto.slurm",
+    "etapa1",
+    "Espejo_Cluster_Etapa2.tar.gz.sha256",
+    "piloto04.slurm",
+    "piloto03.slurm",
+    "etapa3_modificado",
+    "revision_mallado_y_coste",
+    "comparacion_aerodinamica_015",
+    "diagnostico_concavidad_B",
+    "malla_simplificada_B"
+  ],
+  "original_OAC_files_verified": true
+}
