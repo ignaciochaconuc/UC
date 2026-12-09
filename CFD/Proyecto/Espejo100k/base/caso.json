@@ -1,0 +1,5 @@
+{
+  "caso": "O", "geometria": "O", "dominio": "compacto", "malla": "media",
+  "celdas_fondo": 27264, "celdas_con_capas": 96698, "celdas_finales": 100000,
+  "maxCo": 0.5, "fin_s": 0.30, "promedios_desde_s": 0.20, "procesos": 8
+}

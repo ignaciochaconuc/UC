@@ -1,0 +1,7 @@
+casos/
+__pycache__/
+uc-*.log
+guardar-*.log
+resumen-*.tar.gz
+entrega-*.tar.gz
+comparacion_*.csv

@@ -1,0 +1,13 @@
+{
+  "caso": "A",
+  "geometria": "A",
+  "dominio": "compacto",
+  "malla": "media",
+  "celdas_fondo": 27264,
+  "maxCo": 0.5,
+  "fin_s": 0.3,
+  "promedios_desde_s": 0.2,
+  "procesos": 8,
+  "celdas_con_capas": 95911,
+  "celdas_finales": 99209
+}

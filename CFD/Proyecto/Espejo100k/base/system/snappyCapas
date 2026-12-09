@@ -1,0 +1,88 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object snappyHexMeshDict;
+}
+
+castellatedMesh false;
+snap false;
+addLayers true;
+geometry
+{
+    espejo.stl { type triSurfaceMesh; name espejo; }
+    borde { type searchableBox; min (-0.021 -0.106 -0.106); max (0.009 0.106 0.106); }
+    estelaCerca { type searchableBox; min (-0.13 -0.145 -0.145); max (0.55 0.145 0.145); }
+    estelaLejos { type searchableBox; min (-0.16 -0.201 -0.20); max (1.30 0.20 0.20); }
+    pasoLateral { type searchableBox; min (-0.45 -0.205 -0.25); max (0.65 -0.08 0.25); }
+}
+castellatedMeshControls
+{
+    maxLocalCells 3500000;
+    maxGlobalCells 4500000;
+    minRefinementCells 0;
+    nCellsBetweenLevels 4;
+    features ( { file "espejo.eMesh"; level 4; } );
+    refinementSurfaces { espejo { level (3 3); patchInfo { type wall; } } }
+    resolveFeatureAngle 30;
+    refinementRegions
+    {
+        espejo { mode distance; levels ((0.018 3) (0.055 2)); }
+        borde { mode inside; levels ((1E15 4)); }
+        estelaCerca { mode inside; levels ((1E15 2)); }
+        estelaLejos { mode inside; levels ((1E15 1)); }
+        pasoLateral { mode inside; levels ((1E15 2)); }
+    }
+    locationInMesh (-0.731 0.313 0.273);
+    allowFreeStandingZoneFaces true;
+}
+snapControls
+{
+    nSmoothPatch 3;
+    tolerance 2.0;
+    nSolveIter 100;
+    nRelaxIter 8;
+    nFeatureSnapIter 20;
+    implicitFeatureSnap false;
+    explicitFeatureSnap true;
+    multiRegionFeatureSnap false;
+}
+addLayersControls
+{
+    relativeSizes false;
+    firstLayerThickness 0.00075;
+    expansionRatio 1.20;
+    minThickness 0.00015;
+    layers
+    {
+        "espejo.*" { nSurfaceLayers 3; }
+        lateralProximo
+        {
+            nSurfaceLayers 3;
+            firstLayerThickness 0.0055;
+            expansionRatio 1.20;
+            minThickness 0.001;
+        }
+    }
+    nGrow 0;
+    featureAngle 105;
+    nRelaxIter 5;
+    nSmoothSurfaceNormals 1;
+    nSmoothNormals 3;
+    nSmoothThickness 10;
+    maxFaceThicknessRatio 0.5;
+    maxThicknessToMedialRatio 0.3;
+    minMedialAxisAngle 90;
+    minMedianAxisAngle 90;
+    nBufferCellsNoExtrude 0;
+    nLayerIter 100;
+    nRelaxedIter 100;
+}
+meshQualityControls
+{
+    #include "meshQualityDict"
+}
+writeFlags (layerSets layerFields);
+debug 0;
+mergeTolerance 1e-7;

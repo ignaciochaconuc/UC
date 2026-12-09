@@ -1,0 +1,19 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class volScalarField;
+    object omega;
+}
+
+dimensions [0 0 -1 0 0 0 0];
+internalField uniform 66.554966;
+
+boundaryField
+{
+    entrada         { type fixedValue; value $internalField; }
+    salida          { type inletOutlet; inletValue $internalField; value $internalField; }
+    lateralProximo  { type omegaWallFunction; value $internalField; }
+    "(lateralLejano|superior|inferior)" { type zeroGradient; }
+    "espejo.*"      { type omegaWallFunction; value $internalField; }
+}
