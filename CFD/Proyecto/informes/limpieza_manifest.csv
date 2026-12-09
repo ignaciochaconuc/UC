@@ -13093,3 +13093,45 @@ ELIMINAR_INTENTO_DESCARTADO,resultados/B/diagnostico_malla.log,,5593,,"Primera m
 ELIMINAR_INTENTO_DESCARTADO,resultados/B/malla.json,,5592,,"Primera malla del B achatado sin CFD, reemplazada tras cobertura posterior insuficiente; métricas/log consolidado conservados"
 ELIMINAR_INTENTO_DESCARTADO,resultados/B/mallado_ejecucion.json,,2091,,"Primera malla del B achatado sin CFD, reemplazada tras cobertura posterior insuficiente; métricas/log consolidado conservados"
 ELIMINAR_INTENTO_DESCARTADO,resultados/B/mallado_resumen.log,,65,,"Primera malla del B achatado sin CFD, reemplazada tras cobertura posterior insuficiente; métricas/log consolidado conservados"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/owner,,773182,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/boundary,,1567,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/neighbour,,745282,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/faces,,3903285,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/cellLevel,,245364,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/points,,1710883,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/level0Edge,,776,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/surfaceIndex,,773104,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/pointLevel,,285725,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/sets/layerFaces,,11448,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/sets/addedCells,,20240,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/sets/concaveCells,,20549,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/sets/concaveFaces,,948,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/VTK/B_0.vtk,,8560379,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/VTK/entrada/entrada_0.vtk,,25333,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/VTK/espejo/espejo_0.vtk,,131288,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/VTK/lateralLejano/lateralLejano_0.vtk,,64518,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/VTK/inferior/inferior_0.vtk,,64513,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/VTK/superior/superior_0.vtk,,64513,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/VTK/lateralProximo/lateralProximo_0.vtk,,64519,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/VTK/salida/salida_0.vtk,,25332,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/logs/checkQuality.log,,3955,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/logs/dict.log,,3412,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/logs/surfaceFeatures.log,,2334,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/logs/vtk_capas.log,,2142,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/logs/checkMesh.log,,3309,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/logs/checkExtended.log,,5047,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/logs/snappyHexMesh.log,,111916,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/logs/surfaceCheck.log,,2448,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/logs/blockMesh.log,,2132,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/0/nSurfaceLayers,,17573,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/0/thicknessFraction,,17576,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/0/thickness,,17568,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,resultados/B/geometria_estatica.npz,,14471223,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,resultados/B/localizacion_skewness.json,,1078,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,resultados/B/concavidad.csv,,104310,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,resultados/B/distancia_pared.csv,,406669,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,resultados/B/geometria_malla.log,,1078,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,resultados/B/diagnostico_malla.log,,5541,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,resultados/B/malla.json,,5540,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,resultados/B/mallado_ejecucion.json,,2084,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,resultados/B/mallado_resumen.log,,65,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado

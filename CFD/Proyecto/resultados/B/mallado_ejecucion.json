@@ -1,6 +1,6 @@
 {
   "CFD_executed": false,
-  "wall_s": 15.585755355999936,
+  "wall_s": 15.223181448000105,
   "commands": [
     {
       "command": [
@@ -8,8 +8,8 @@
         "-checkSelfIntersection",
         "constant/geometry/espejo.stl"
       ],
-      "wall_s": 0.20555561199989825,
-      "peak_RSS_MiB": 63.8828125,
+      "wall_s": 0.20744832399941515,
+      "peak_RSS_MiB": 63.91015625,
       "returncode": 0,
       "reason": null
     },
@@ -19,8 +19,8 @@
         "system/snappyHexMeshDict",
         "-expand"
       ],
-      "wall_s": 0.10422340600007374,
-      "peak_RSS_MiB": 16.8046875,
+      "wall_s": 0.10473528900001838,
+      "peak_RSS_MiB": 17.34765625,
       "returncode": 0,
       "reason": null
     },
@@ -28,8 +28,8 @@
       "command": [
         "blockMesh"
       ],
-      "wall_s": 0.1039850820002357,
-      "peak_RSS_MiB": 13.9375,
+      "wall_s": 0.10437628399995447,
+      "peak_RSS_MiB": 14.0625,
       "returncode": 0,
       "reason": null
     },
@@ -37,8 +37,8 @@
       "command": [
         "surfaceFeatures"
       ],
-      "wall_s": 0.10356893599964678,
-      "peak_RSS_MiB": 17.12890625,
+      "wall_s": 0.10515055100040627,
+      "peak_RSS_MiB": 17.28125,
       "returncode": 0,
       "reason": null
     },
@@ -46,8 +46,8 @@
       "command": [
         "snappyHexMesh"
       ],
-      "wall_s": 13.431157854999583,
-      "peak_RSS_MiB": 188.3203125,
+      "wall_s": 13.065363604000595,
+      "peak_RSS_MiB": 187.4296875,
       "returncode": 0,
       "reason": null
     },
@@ -55,8 +55,8 @@
       "command": [
         "checkMesh"
       ],
-      "wall_s": 0.3075083489998178,
-      "peak_RSS_MiB": 84.48046875,
+      "wall_s": 0.3074731619999511,
+      "peak_RSS_MiB": 85.23046875,
       "returncode": 0,
       "reason": null
     },
@@ -65,8 +65,8 @@
         "checkMesh",
         "-meshQuality"
       ],
-      "wall_s": 0.4086558740000328,
-      "peak_RSS_MiB": 99.35546875,
+      "wall_s": 0.408407267000257,
+      "peak_RSS_MiB": 100.54296875,
       "returncode": 0,
       "reason": null
     },
@@ -78,8 +78,8 @@
         "-writeSets",
         "-writeSurfaces"
       ],
-      "wall_s": 0.7141966710000816,
-      "peak_RSS_MiB": 143.84375,
+      "wall_s": 0.7135138519997781,
+      "peak_RSS_MiB": 146.1484375,
       "returncode": 0,
       "reason": null
     },
@@ -93,8 +93,8 @@
         "-useTimeName",
         "-noFunctionObjects"
       ],
-      "wall_s": 0.20680828400008977,
-      "peak_RSS_MiB": 96.9453125,
+      "wall_s": 0.20661592699980247,
+      "peak_RSS_MiB": 98.60546875,
       "returncode": 0,
       "reason": null
     }

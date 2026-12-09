@@ -1,0 +1,102 @@
+{
+  "CFD_executed": false,
+  "wall_s": 15.585755355999936,
+  "commands": [
+    {
+      "command": [
+        "surfaceCheck",
+        "-checkSelfIntersection",
+        "constant/geometry/espejo.stl"
+      ],
+      "wall_s": 0.20555561199989825,
+      "peak_RSS_MiB": 63.8828125,
+      "returncode": 0,
+      "reason": null
+    },
+    {
+      "command": [
+        "foamDictionary",
+        "system/snappyHexMeshDict",
+        "-expand"
+      ],
+      "wall_s": 0.10422340600007374,
+      "peak_RSS_MiB": 16.8046875,
+      "returncode": 0,
+      "reason": null
+    },
+    {
+      "command": [
+        "blockMesh"
+      ],
+      "wall_s": 0.1039850820002357,
+      "peak_RSS_MiB": 13.9375,
+      "returncode": 0,
+      "reason": null
+    },
+    {
+      "command": [
+        "surfaceFeatures"
+      ],
+      "wall_s": 0.10356893599964678,
+      "peak_RSS_MiB": 17.12890625,
+      "returncode": 0,
+      "reason": null
+    },
+    {
+      "command": [
+        "snappyHexMesh"
+      ],
+      "wall_s": 13.431157854999583,
+      "peak_RSS_MiB": 188.3203125,
+      "returncode": 0,
+      "reason": null
+    },
+    {
+      "command": [
+        "checkMesh"
+      ],
+      "wall_s": 0.3075083489998178,
+      "peak_RSS_MiB": 84.48046875,
+      "returncode": 0,
+      "reason": null
+    },
+    {
+      "command": [
+        "checkMesh",
+        "-meshQuality"
+      ],
+      "wall_s": 0.4086558740000328,
+      "peak_RSS_MiB": 99.35546875,
+      "returncode": 0,
+      "reason": null
+    },
+    {
+      "command": [
+        "checkMesh",
+        "-allGeometry",
+        "-allTopology",
+        "-writeSets",
+        "-writeSurfaces"
+      ],
+      "wall_s": 0.7141966710000816,
+      "peak_RSS_MiB": 143.84375,
+      "returncode": 0,
+      "reason": null
+    },
+    {
+      "command": [
+        "foamToVTK",
+        "-time",
+        "0",
+        "-fields",
+        "(nSurfaceLayers thickness thicknessFraction)",
+        "-useTimeName",
+        "-noFunctionObjects"
+      ],
+      "wall_s": 0.20680828400008977,
+      "peak_RSS_MiB": 96.9453125,
+      "returncode": 0,
+      "reason": null
+    }
+  ]
+}
