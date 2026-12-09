@@ -1,0 +1,13 @@
+{
+  "caso": "G",
+  "geometria": "O",
+  "dominio": "compacto",
+  "malla": "gruesa",
+  "celdas_fondo": 13832,
+  "maxCo": 0.5,
+  "fin_s": 0.3,
+  "promedios_desde_s": 0.2,
+  "procesos": 8,
+  "celdas_con_capas": 52987,
+  "celdas_finales": 54491
+}

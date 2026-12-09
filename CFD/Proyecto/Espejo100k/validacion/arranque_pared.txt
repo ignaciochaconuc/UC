@@ -1,0 +1,12 @@
+Tiempo reconstruido 0.0003
+y+ del último tiempo, ponderado por área. Los intervalos describen la distribución y no bastan para validar la pared.
+Zona                  área m2     p05     p50     p95      máx.     <5   [5,30)  [30,300]    >300
+espejo                0.09410      15      68      97      649    0.00%  28.92%  70.40%   0.68%
+curva                 0.06271      39      79      98      649    0.00%   3.50%  95.48%   1.02%
+plana                 0.03139      10      24      88      130    0.00%  79.68%  20.32%   0.00%
+lateralProximo        9.18000 3.6e+02 3.7e+02 3.7e+02      379    0.00%   0.00%   0.50%  99.50%
+curva sin capas       0.00064 3.3e+02   4e+02 6.5e+02      649    0.00%   0.00%   0.00% 100.00%
+curva 1 a 2 capas     0.00304      74      88 1.6e+02      235    0.00%   0.00% 100.00%   0.00%
+curva 3 capas         0.05903      39      79      93      128    0.00%   3.72%  96.28%   0.00%
+espejo área con al menos una capa 99.32% y con tres 92.83%
+lateralProximo área con al menos una capa 100.00% y con tres 100.00%

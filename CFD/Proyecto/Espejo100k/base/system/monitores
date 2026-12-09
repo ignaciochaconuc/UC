@@ -1,0 +1,93 @@
+// Fuerzas del espejo. La pared lateral queda fuera de las dos integrales.
+arrastre
+{
+    type forceCoeffs;
+    libs ("libforces.so");
+    patches ("espejo.*");
+    rho rhoInf;
+    rhoInf 1.184;
+    CofR (0 0 0);
+    dragDir (1 0 0);
+    liftDir (0 0 1);
+    pitchAxis (0 1 0);
+    magUInf 41.67;
+    lRef 0.20;
+    Aref 0.03140331153;
+    writeControl timeStep;
+    writeInterval 1;
+    log false;
+}
+fuerzas
+{
+    type forces;
+    libs ("libforces.so");
+    patches ("espejo.*");
+    rho rhoInf;
+    rhoInf 1.184;
+    CofR (0 0 0);
+    writeControl timeStep;
+    writeInterval 1;
+    log false;
+}
+yPlus
+{
+    type yPlus;
+    libs ("libfieldFunctionObjects.so");
+    useWallFunction false;
+    executeControl writeTime;
+    writeControl writeTime;
+    log true;
+}
+esfuerzo
+{
+    type wallShearStress;
+    libs ("libfieldFunctionObjects.so");
+    patches ("espejo.*" lateralProximo);
+    executeControl writeTime;
+    writeControl writeTime;
+}
+
+Qentrada
+{
+    type surfaceFieldValue;
+    libs ("libfieldFunctionObjects.so");
+    regionType patch;
+    name entrada;
+    operation sum;
+    fields (phi);
+    writeFields false;
+    writeControl timeStep;
+    writeInterval 10;
+    log false;
+}
+
+Qsalida
+{
+    type surfaceFieldValue;
+    libs ("libfieldFunctionObjects.so");
+    regionType patch;
+    name salida;
+    operation sum;
+    fields (phi);
+    writeFields false;
+    writeControl timeStep;
+    writeInterval 10;
+    log false;
+}
+
+medias
+{
+    type fieldAverage;
+    libs ("libfieldFunctionObjects.so");
+    timeStart 0.20;
+    executeControl timeStep;
+    executeInterval 1;
+    writeControl writeTime;
+    restartOnRestart false;
+    restartOnOutput false;
+    fields
+    (
+        U { mean yes; prime2Mean no; base time; }
+        p { mean yes; prime2Mean no; base time; }
+    );
+}

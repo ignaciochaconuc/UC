@@ -1,0 +1,8 @@
+{
+  "Co_max": 0.5255023861442,
+  "dt_min_s": 2.398081534772e-07,
+  "dt_max_s": 5.3125e-06,
+  "residuo_p_final_max": 9.727038326364e-08,
+  "continuidad_global_final_abs_max": 6.809995148452e-15,
+  "avisos_bounding": 0
+}
