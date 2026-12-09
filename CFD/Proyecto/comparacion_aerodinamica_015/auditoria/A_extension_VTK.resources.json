@@ -1,0 +1,15 @@
+{
+  "command": [
+    "foamToVTK",
+    "-time",
+    "0.002:0.14025974026",
+    "-fields",
+    "(U p k omega nut yPlus Co)",
+    "-useTimeName",
+    "-noFunctionObjects"
+  ],
+  "wall_s": 2.027873084996827,
+  "peak_RSS_MiB": 148.18359375,
+  "returncode": 0,
+  "reason": null
+}

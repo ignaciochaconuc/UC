@@ -1,0 +1,10 @@
+{
+  "status": "DETENIDA_O_INCOMPLETA",
+  "reason": "limite_tiempo",
+  "returncode": 0,
+  "physical_end_s": 0.14025974026,
+  "wall_s": 2070.6322624549975,
+  "peak_RSS_MiB": 696.65234375,
+  "force_pair_last_time_s": 0.14025974026,
+  "complete": false
+}

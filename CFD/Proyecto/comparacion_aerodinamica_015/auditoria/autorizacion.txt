@@ -1,0 +1,142 @@
+Quiero avanzar ahora a la fase de comparación aerodinámica de los cuatro diseños del espejo.
+
+**Autorizo ejecutar las simulaciones CFD locales de los candidatos A, B y C**, con el objetivo de identificar cuál presenta menor coeficiente de arrastre respecto del espejo original O.
+
+El caso original O ya alcanzó 0,10 s, con una media exploratoria de Cd = 0,351993 en 0,08–0,10 s. No consideres este valor definitivo.
+
+### 1. Preparación de las simulaciones
+
+Revisa los casos disponibles en `CFD/Proyecto/exploracion_geometrias/` y los resultados más recientes del original.
+
+Utiliza las siguientes geometrías:
+
+- A: curvatura suavizada.
+- B: borde posterior redondeado, utilizando la malla del ensayo 02.
+- C: geometría triangular/cónica/ojival.
+- O: espejo original, como referencia.
+
+Mantén las mismas condiciones físicas y numéricas ya utilizadas:
+
+- Velocidad de entrada de 41,67 m/s.
+- Aire a 25 °C.
+- Modelo URANS k-omega SST.
+- Solver transiente con PIMPLE.
+- Dirección del flujo +x.
+- Mismo dominio y condiciones de borde.
+- Misma área de referencia para Cd.
+- Mismos esquemas y criterios de estabilidad.
+- Mismo tratamiento de pared.
+
+Registra cualquier diferencia inevitable de malla, cobertura de capas o resolución.
+
+### 2. Ejecutar A y C
+
+Continúa las simulaciones existentes de A y C desde su último estado válido de 0,002 s.
+
+Extiende cada simulación hasta 0,15 s.
+
+Utiliza 4 procesos MPI, con límites individuales de 35 minutos de solver y 4 GiB de memoria RSS agregada.
+
+Ejecuta los casos secuencialmente, no simultáneamente.
+
+Mantén las guardas de Courant, residuos, continuidad, valores no finitos y anomalías de fuerzas.
+
+Si se alcanza el límite de recursos, conserva el último estado válido y registra el tiempo físico alcanzado.
+
+### 3. Ejecutar B
+
+Utiliza exclusivamente la malla mejorada del ensayo 02, de 162.744 celdas.
+
+Como esta malla todavía no tiene un piloto CFD propio y mantiene concavidad geométrica, comienza con una prueba corta supervisada hasta 0,002 s.
+
+Comprueba que:
+
+- El solver arranque correctamente.
+- Los campos permanezcan finitos.
+- El Courant se mantenga controlado.
+- No existan errores graves de continuidad.
+- Las fuerzas se registren correctamente.
+- No aparezcan anomalías importantes asociadas con las celdas no convexas.
+
+Si el piloto muestra problemas, detén B y entrega el diagnóstico sin intentar forzar su ejecución.
+
+Si supera los controles, extiende B progresivamente hasta 0,15 s, manteniendo supervisión y puntos de control.
+
+Utiliza inicialmente 4 procesos MPI, 4 GiB de RSS agregado y un límite de 45 minutos de solver para B, debido a su mayor número de celdas.
+
+No interpretes el éxito del piloto como validación de precisión de la malla.
+
+### 4. Completar la referencia O
+
+Una vez terminados A, B y C, continúa el espejo original O desde 0,10 s hasta 0,15 s.
+
+Utiliza los mismos parámetros y guardas ya probados.
+
+Establece un límite de 20 minutos adicionales y 4 GiB de RSS agregado.
+
+No reinicies el caso desde cero.
+
+### 5. Procesamiento comparativo
+
+Analiza el coeficiente de arrastre Cd(t) de los cuatro diseños.
+
+Utiliza prioritariamente una ventana temporal común de 0,10–0,15 s, pero solo si existe evidencia de que es suficientemente representativa en cada caso.
+
+Calcula:
+
+1. Cd medio y desviación temporal.
+2. Diferencia porcentual respecto del original.
+3. Arrastre de presión y viscoso.
+4. Evolución de las fuerzas transversales.
+5. Estabilidad de las ventanas temporales consecutivas.
+6. Características de la estela.
+7. Volumen de flujo inverso o indicador comparable.
+8. Calidad de malla y limitaciones de cada modelo.
+
+Genera un gráfico con las cuatro curvas Cd(t), utilizando los mismos ejes y convenciones.
+
+Incluye una tabla comparativa clara.
+
+### 6. Selección del candidato
+
+Quiero identificar el diseño con menor resistencia aerodinámica.
+
+Distingue entre:
+
+- Candidato con menor Cd observado.
+- Candidato con resultados numéricamente más confiables.
+- Candidato recomendado para validar posteriormente en el clúster.
+
+No declares un ganador definitivo si las simulaciones todavía presentan transitorios importantes o si las diferencias entre diseños son menores que la incertidumbre numérica.
+
+En particular, considera que B tiene una resolución de malla diferente y problemas de concavidad pendientes.
+
+### 7. Control y conservación
+
+- No utilices el clúster.
+- No modifiques ninguna geometría STL.
+- No regeneres mallas.
+- No sobrescribas los resultados anteriores.
+- Conserva los registros, campos, gráficos y análisis.
+- Ejecuta los casos secuencialmente.
+- Detén automáticamente cualquier caso que presente inestabilidad o supere los límites de recursos.
+
+Puedes completar autónomamente las simulaciones locales descritas, dentro de los límites indicados.
+
+### 8. Entrega final
+
+Al terminar, necesito:
+
+1. Tabla con Cd de O, A, B y C.
+2. Gráfico comparativo de Cd(t).
+3. Tiempo físico alcanzado por cada simulación.
+4. Coste computacional de cada caso.
+5. Evaluación de estabilidad.
+6. Comparación de fuerzas y estelas.
+7. Limitaciones de las mallas.
+8. Identificación del candidato más prometedor.
+9. Recomendación sobre cuál llevar al clúster.
+
+Si alguno de los casos no logra completar 0,15 s, no inventes ni extrapoles sus resultados.
+
+El objetivo es obtener **una primera clasificación aerodinámica de los tres diseños nuevos** y decidir cuál merece una simulación de mayor precisión.

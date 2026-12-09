@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "checks": {
+    "log_real_225_pasos_sin_falsa_alarma": true,
+    "historia_Cd_antigua_no_dispara_guardia": true,
+    "normalizacion_fuerzas_reales_consistente": true,
+    "Co_duro": true,
+    "Co_persistente": true,
+    "dt_colapsado": true,
+    "presion_pFinal": true,
+    "continuidad": true,
+    "bounding": true,
+    "variacion_fisica_y_signo_permitidos": true,
+    "Cd_extremo": true,
+    "saltos": true,
+    "NaN_fuerzas": true,
+    "fuerzas_inconsistentes_orden_inverso": true,
+    "fuerzas_dimensionales_no_finitas": true,
+    "fuerzas_ausentes": true,
+    "fila_parcial_espera_fin_linea": true
+  },
+  "CFD_executed": false
+}

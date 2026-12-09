@@ -1,0 +1,1 @@
+["mpirun", "--host", "localhost:4", "-np", "4", "foamRun", "-fileHandler", "uncollated", "-solver", "incompressibleFluid", "-parallel"]

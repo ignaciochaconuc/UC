@@ -1,0 +1,8 @@
+{
+  "replay_original": true,
+  "reason": null,
+  "last_force_pair_s": 0.002,
+  "numerical_guards_unchanged": true,
+  "force_envelope_until_s": 0.0001,
+  "max_startup_Cd": 30000
+}

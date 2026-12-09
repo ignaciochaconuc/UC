@@ -1,0 +1,29 @@
+--- 
++++ 
+@@ -19,13 +19,13 @@
+ 
+ startFrom       latestTime;
+ 
+-startTime       0;
++startTime 0;
+ 
+-stopAt          endTime;
++stopAt endTime;
+ 
+-endTime         0.05;
++endTime .002;
+ 
+-deltaT          2e-07;
++deltaT 2e-07;
+ 
+ adjustTimeStep  yes;
+ 
+@@ -35,7 +35,7 @@
+ 
+ writeControl    adjustableRunTime;
+ 
+-writeInterval   0.002;
++writeInterval .002;
+ 
+ purgeWrite      0;
+ 

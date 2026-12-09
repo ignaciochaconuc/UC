@@ -1,0 +1,2 @@
+time_s,region,cells,Co_max,U_speed_max,p_min_Pa,p_max_Pa,k_min,omega_min,fields_finite
+0.002,maxskew,36,0.2598600210336292,61.09219555583886,-1164.252430141355,-566.9357829884751,1.1804027747121102,7460.063125488202,True

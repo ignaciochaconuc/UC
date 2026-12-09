@@ -1,0 +1,23 @@
+{"event": "waiting_for_A"}
+{"event": "waiting_for_A"}
+{"event": "command", "cmd": ["/usr/bin/python3", "/home/chaco/proyectos/UC/CFD/Proyecto/comparacion_aerodinamica_015/scripts/posprocesar.py", "A", "--stage", "extension"], "returncode": 0}
+{"event": "command", "cmd": ["/usr/bin/python3", "/home/chaco/proyectos/UC/CFD/Proyecto/comparacion_aerodinamica_015/scripts/campos.py", "A"], "returncode": 0}
+{"event": "command", "cmd": ["/usr/bin/python3", "/home/chaco/proyectos/UC/CFD/Proyecto/comparacion_aerodinamica_015/scripts/series.py", "A"], "returncode": 0}
+{"event": "command", "cmd": ["/usr/bin/python3", "/home/chaco/proyectos/UC/CFD/Proyecto/comparacion_aerodinamica_015/scripts/ejecutar.py", "C", "--stage", "extension", "--ejecutar"], "returncode": 0}
+{"event": "solver_result", "design": "C", "stage": "extension", "status": "DETENIDA_O_INCOMPLETA", "reason": "limite_tiempo", "returncode": 0, "physical_end_s": 0.137680921053, "wall_s": 2070.9061820620045, "peak_RSS_MiB": 712.0625, "force_pair_last_time_s": 0.137680921053, "complete": false}
+{"event": "command", "cmd": ["/usr/bin/python3", "/home/chaco/proyectos/UC/CFD/Proyecto/comparacion_aerodinamica_015/scripts/posprocesar.py", "C", "--stage", "extension"], "returncode": 0}
+{"event": "command", "cmd": ["/usr/bin/python3", "/home/chaco/proyectos/UC/CFD/Proyecto/comparacion_aerodinamica_015/scripts/geometria_exacta.py", "C"], "returncode": 0}
+{"event": "command", "cmd": ["/usr/bin/python3", "/home/chaco/proyectos/UC/CFD/Proyecto/comparacion_aerodinamica_015/scripts/campos.py", "C"], "returncode": 0}
+{"event": "command", "cmd": ["/usr/bin/python3", "/home/chaco/proyectos/UC/CFD/Proyecto/comparacion_aerodinamica_015/scripts/series.py", "C"], "returncode": 0}
+{"event": "command", "cmd": ["/usr/bin/python3", "/home/chaco/proyectos/UC/CFD/Proyecto/comparacion_aerodinamica_015/scripts/posprocesar.py", "B", "--decompose", "--stage", "piloto"], "returncode": 0}
+{"event": "command", "cmd": ["/usr/bin/python3", "/home/chaco/proyectos/UC/CFD/Proyecto/comparacion_aerodinamica_015/scripts/ejecutar.py", "B", "--stage", "piloto", "--ejecutar"], "returncode": 0}
+{"event": "solver_result", "design": "B", "stage": "piloto", "status": "OBJETIVO_FISICO_ALCANZADO_PENDIENTE_ANALISIS", "reason": null, "returncode": 0, "physical_end_s": 0.002, "wall_s": 393.3785643220035, "peak_RSS_MiB": 860.39453125, "force_pair_last_time_s": 0.002, "complete": true}
+{"event": "command", "cmd": ["/usr/bin/python3", "/home/chaco/proyectos/UC/CFD/Proyecto/comparacion_aerodinamica_015/scripts/posprocesar.py", "B", "--stage", "piloto"], "returncode": 0}
+{"event": "command", "cmd": ["/usr/bin/python3", "/home/chaco/proyectos/UC/CFD/Proyecto/comparacion_aerodinamica_015/scripts/campos.py", "B"], "returncode": 0}
+{"event": "command", "cmd": ["/usr/bin/python3", "/home/chaco/proyectos/UC/CFD/Proyecto/comparacion_aerodinamica_015/scripts/series.py", "B"], "returncode": 0}
+{"event": "B_pilot_decision", "passed": true}
+{"event": "command", "cmd": ["/usr/bin/python3", "/home/chaco/proyectos/UC/CFD/Proyecto/comparacion_aerodinamica_015/scripts/ejecutar.py", "B", "--stage", "extension01", "--ejecutar"], "returncode": 0}
+{"event": "solver_result", "design": "B", "stage": "extension01", "status": "OBJETIVO_FISICO_ALCANZADO_PENDIENTE_ANALISIS", "reason": null, "returncode": 0, "physical_end_s": 0.01, "wall_s": 978.2209611429935, "peak_RSS_MiB": 861.00390625, "force_pair_last_time_s": 0.01, "complete": true}
+{"event": "command", "cmd": ["/usr/bin/python3", "/home/chaco/proyectos/UC/CFD/Proyecto/comparacion_aerodinamica_015/scripts/posprocesar.py", "B", "--stage", "extension01"], "returncode": 0}
+{"event": "command", "cmd": ["/usr/bin/python3", "/home/chaco/proyectos/UC/CFD/Proyecto/comparacion_aerodinamica_015/scripts/campos.py", "B"], "returncode": 0}
+{"event": "command", "cmd": ["/usr/bin/python3", "/home/chaco/proyectos/UC/CFD/Proyecto/comparacion_aerodinamica_015/scripts/series.py", "B"], "returncode": 0}
