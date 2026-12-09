@@ -1,0 +1,17 @@
+% Fragmento para incluir con graphicx y comparacion.pdf en el directorio del artículo.
+\subsection{Comparación aerodinámica de las geometrías}
+
+Se compararon el espejo original (O) y el modificado (B) para tres niveles de refinamiento. En cada caso se promediaron las fuerzas entre $0{,}20$ y $0{,}30$~s mediante integración trapezoidal, considerando el paso temporal variable. Para distinguir el efecto del tamaño del cambio en el coeficiente de arrastre, se utilizó el área frontal propia de cada diseño en la Fig.~\ref{fig:disenosOB}. Al reducir la altura del espejo de 200 a 120~mm, el área proyectada disminuyó de $0{,}03140$ a $0{,}01884$~m$^2$.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{comparacion.pdf}
+  \caption{Fuerza de arrastre media y coeficiente de arrastre calculado con el área frontal de cada geometría. Los niveles de refinamiento corresponden a la misma estrategia de mallado para ambos diseños.}
+  \label{fig:disenosOB}
+\end{figure*}
+
+Con la malla media, la fuerza disminuyó de $13{,}147$ a $7{,}578$~N, lo que corresponde a una reducción del $42{,}36\,\%$. La contribución de presión disminuyó en $5{,}485$~N y la viscosa en $0{,}084$~N. Así, el cambio en la fuerza de presión explica el $98{,}48\,\%$ de la reducción total.
+
+Si el coeficiente se hubiera mantenido constante, la disminución del área frontal habría reducido la fuerza en un $40\,\%$. Los $2{,}36$ puntos porcentuales adicionales se relacionan con el cambio del coeficiente calculado con el área propia, que pasó de $0{,}40726$ a $0{,}39124$ ($3{,}93\,\%$). Al utilizar en cambio el área original como referencia común, el coeficiente de B es $0{,}23474$ y su variación porcentual coincide con la de la fuerza.
+
+La reducción de fuerza fue del $42{,}41\,\%$ en la malla gruesa y del $42{,}69\,\%$ en la fina. Por tanto, la disminución del arrastre se mantuvo en las tres resoluciones. La reducción del coeficiente con área propia varió entre $3{,}93\,\%$ y $4{,}48\,\%$. Aunque el signo del cambio fue consistente, su magnitud es comparable con la variación de cada solución al pasar de la malla media a la fina. La tendencia no monótona con el refinamiento y las limitaciones del tratamiento de pared aconsejan interpretar con cautela esta última diferencia. Además, la modificación reduce en un $40\,\%$ la superficie reflectante plana, lo que plantea una limitación funcional que debe evaluarse junto con el beneficio aerodinámico.

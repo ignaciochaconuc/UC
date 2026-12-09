@@ -1,4 +1,10 @@
-# Referencias de clúster conservadas
+# Clúster UC
+
+La campaña de 0,30 s está en [resultados/cluster_030](../resultados/cluster_030/). Allí se encuentran los dos archivos originales, las comparaciones y los pasos para respaldar los campos. Los scripts utilizados están en [Espejo100k](../Espejo100k/) y [B_UC](../Espejo100k/B_UC/LEEME.md).
+
+## Referencias históricas de los pilotos
+
+El estado descrito a continuación corresponde a la recopilación previa a esa campaña.
 
 Entorno comunicado por el usuario: OpenFOAM **OpenCFD v2412**, `/usr/lib/openfoam/openfoam2412/etc/bashrc`, Slurm, partición `512x1024`. No se accedió ni modificó el clúster y no se enviaron trabajos.
 

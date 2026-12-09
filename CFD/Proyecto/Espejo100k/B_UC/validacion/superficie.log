@@ -1,0 +1,73 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2412                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _b8cf4d35-20260127 OPENFOAM=2412 patch=260127 version=2412
+Arch   : "LSB;label=32;scalar=64"
+Exec   : surfaceCheck constant/triSurface/espejo.stl
+Time   : 16:08:42
+I/O    : uncollated
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Reading surface from "constant/triSurface/espejo.stl" ...
+
+Statistics:
+Triangles    : 8316 in 1 region(s)
+Vertices     : 4160
+Bounding Box : (-0.0999699 -0.0999699 -0.0599819) (0 0.0999699 0.0599819)
+
+Index	Region	Size
+-----	------	----
+0	espejo	8316
+
+
+Surface has no illegal triangles.
+
+Triangle quality (equilateral=1, collapsed=0):
+    0 .. 0.05  : 0.038961
+    0.05 .. 0.1  : 0.00673401
+    0.1 .. 0.15  : 0.030784
+    0.15 .. 0.2  : 0.030784
+    0.2 .. 0.25  : 0
+    0.25 .. 0.3  : 0.030784
+    0.3 .. 0.35  : 0.030784
+    0.35 .. 0.4  : 0.030784
+    0.4 .. 0.45  : 0.015392
+    0.45 .. 0.5  : 0.015392
+    0.5 .. 0.55  : 0.046176
+    0.55 .. 0.6  : 0.030784
+    0.6 .. 0.65  : 0.030784
+    0.65 .. 0.7  : 0.215488
+    0.7 .. 0.75  : 0.246272
+    0.75 .. 0.8  : 0.200096
+    0.8 .. 0.85  : 0
+    0.85 .. 0.9  : 0
+    0.9 .. 0.95  : 0
+    0.95 .. 1  : 0
+
+    min 4.55167e-05 for triangle 7484
+    max 0.784894 for triangle 1131
+
+Edges:
+    min 0.000120454 for edge 6292 points (-0.00210497 0.00126167 0.0599819)(-0.00204053 0.00136344 0.0599819)
+    max 0.120064 for edge 12411 points (0 0.00245412 -0.0599819)(0 -0.00245412 0.0599819)
+
+Checking for points less than 1e-6 of bounding box ((0.0999699 0.19994 0.119964) metre) apart.
+Found 0 nearby points.
+
+Surface is closed. All edges connected to two faces.
+
+Number of unconnected parts : 1
+
+Number of zones (connected area with consistent normal) : 1
+
+
+End
+

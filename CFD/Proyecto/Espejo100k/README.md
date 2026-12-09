@@ -2,7 +2,9 @@
 
 [Descargar el caso completo para la UC](https://github.com/ignaciochaconuc/UC/raw/refs/heads/main/CFD/Proyecto/Espejo100k/Espejo100k.tar.gz)
 
-El archivo incluye la malla del espejo original, las condiciones iniciales y de borde, los diccionarios y los scripts para Slurm. El caso O está listo para calcular con OpenCFD v2412. Cada envío trabaja en una copia independiente. La corrida completa hasta 0,30 s queda pendiente.
+El archivo incluye la malla del espejo original, las condiciones iniciales y de borde, los diccionarios y los scripts para Slurm. El caso O está listo para calcular con OpenCFD v2412. Cada envío trabaja en una copia independiente. Los [resultados a 0,30 s](../resultados/cluster_030/) incluyen cinco corridas del original y tres del diseño B.
+
+**Para el diseño B** descargar también [Comparacion_B_UC.tar.gz](Comparacion_B_UC.tar.gz) y extraerlo dentro de Espejo100k. La [guía de B](B_UC/LEEME.md) explica la ejecución y el respaldo. La alternativa A que aparece más abajo corresponde a otro diseño.
 
 ![Corte de la malla y detalle de las capas del espejo](malla.png)
 
@@ -97,7 +99,7 @@ Se solicitan tres capas con razón 1,2 en las dos paredes, primera altura de 0,7
 | T | 100.000 | Efecto de cambiar maxCo a 1 con la misma malla de O |
 | A | 99.209 | Cambio de la curvatura frontal con exponente 1,4 |
 
-O y T reutilizan la malla entregada. Los demás generan su propia malla con los diccionarios incluidos. Los conteos pueden variar al regenerar con otra revisión de OpenFOAM. Todos los casos tienen 0,30 s como objetivo. Las mallas auxiliares también presentan concavidad en el control ampliado. Además G tiene 12 celdas de determinante bajo y D tiene 517. Revisar su influencia. Solo se hizo la prueba de flujo corta en O.
+O y T reutilizan la malla entregada. Los demás generan su propia malla con los diccionarios incluidos. Los conteos pueden variar al regenerar con otra revisión de OpenFOAM. Todos los casos tienen 0,30 s como objetivo. Las mallas auxiliares también presentan concavidad en el control ampliado. Además G tiene 12 celdas de determinante bajo y D tiene 517. Revisar su influencia. Durante la preparación local se ensayó el arranque de O. Los cálculos completos del clúster están enlazados al inicio.
 
 Enviar las etapas que correspondan según los resultados. Comparar O y D primero. Si se justifica el dominio compacto, contrastar G/O/F. T y A suponen que se conserva la malla media. Si se elige otro dominio o resolución, adaptar los casos posteriores antes de sacar conclusiones. Con Courant adaptativo el paso efectivo puede cambiar entre mallas. Examinarlo junto con T. El refinamiento de G/O/F modifica la resolución tangencial y de estela manteniendo los espesores nominales de pared.
 
@@ -112,7 +114,7 @@ sbatch -J espejo-T simular.slurm T
 sbatch -J espejo-A simular.slurm A
 ```
 
-La geometría A conserva el disco posterior y modifica la distribución de curvatura. Verificar si cambia la separación y la presión de base y si ello reduce el arrastre. Los [resultados exploratorios previos](../comparacion_aerodinamica_015/INFORME_COMPARACION.md) tenían otro dominio y deslizamiento lateral. Mantener esas series separadas.
+La geometría A conserva el disco posterior y modifica la distribución de curvatura. Verificar si cambia la separación y la presión de base y si ello reduce el arrastre. Los [resultados exploratorios previos](../informes/informe_exploratorio.md) tenían otro dominio y deslizamiento lateral. Mantener esas series separadas.
 
 ## Resultados y respaldo
 
