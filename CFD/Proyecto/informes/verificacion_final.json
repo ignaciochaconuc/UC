@@ -1,0 +1,33 @@
+{
+  "protected_OAC_SHA256_checked": 1733,
+  "protected_OAC_errors": [],
+  "latest_serial_s": {
+    "O": 0.15,
+    "A": 0.14025974026,
+    "B": 0.0,
+    "C": 0.137680921053
+  },
+  "serial_state_counts": {
+    "O": 32,
+    "A": 31,
+    "B": 1,
+    "C": 30
+  },
+  "python_syntax_files": 42,
+  "broken_links": 0,
+  "no_active_CFD": true,
+  "new_B_CFD_executed": false,
+  "new_B_pilot_allowed": false,
+  "initial_files": 13052,
+  "initial_bytes": 7295880336,
+  "current_files": 2258,
+  "current_bytes": 1216442688,
+  "net_bytes_freed": 6079437648,
+  "initial_deleted_files": 10879,
+  "initial_deleted_bytes": 6080189195,
+  "manifest_deleted_entries": 11027,
+  "cluster_submitted": false,
+  "cluster_14_cases_dictionary_read": true,
+  "cluster_56_launchers_dry_run": true,
+  "uncertain_deletions": []
+}

@@ -1,39 +1,39 @@
 {
-  "internal_skewness_max": 0.7381465323989568,
-  "boundary_skewness_max": 3.152414957140529,
-  "max_skewness": 3.152414957140529,
-  "face_id": 196722,
+  "internal_skewness_max": 0.7381483529329769,
+  "boundary_skewness_max": 3.1668011003509395,
+  "max_skewness": 3.1668011003509395,
+  "face_id": 216854,
   "patch": "espejo",
   "face_center_m": [
-    -0.00045880298168411786,
-    -0.09572002397340634,
-    0.017205785712793957
+    -0.0004587241037340306,
+    0.09572002353731209,
+    -0.017205786992159914
   ],
   "adjacent_cell_ids": [
-    22469
+    22618
   ],
   "adjacent_centers_m": [
     [
-      0.0024264666437602738,
-      -0.0962333417399415,
-      0.017257386601645244
+      0.002439305036259376,
+      0.09623096909629099,
+      -0.01725568862519625
     ]
   ],
   "region_two_face_neighbour_rings_count": 21,
   "region_bounds_m": [
     [
-      -0.0019586119063857597,
-      -0.1031559691567957,
-      0.009689562981953889
+      -0.001955653091091296,
+      0.08890587296735637,
+      -0.024364775422697653
     ],
     [
-      0.009464303838055516,
-      -0.08891355019480329,
-      0.024366383839147146
+      0.009540023706569973,
+      0.10315538395193682,
+      -0.009688747377135008
     ]
   ],
-  "min_volume_m3": 1.3480094473840742e-09,
-  "nonorth_max_deg": 51.13856541879485,
-  "agreement_with_existing_checkMesh": 5.289102489314246e-13,
+  "min_volume_m3": 1.674151656870409e-09,
+  "nonorth_max_deg": 44.31811673271925,
+  "agreement_with_existing_checkMesh": 9.396927680427325e-13,
   "method": "Mismos centros de cara con pesos de \u00e1rea proyectada, centros de celda por pir\u00e1mides y normalizaci\u00f3n de skewness de Foundation14. No se ejecut\u00f3 checkMesh ni se cambi\u00f3 geometr\u00eda."
 }

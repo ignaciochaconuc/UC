@@ -3,7 +3,11 @@ import hashlib,json,re,subprocess
 ROOT=Path(__file__).resolve().parents[1]
 def check_case(name,policy):
  c=ROOT/'casos'/name
- if name=='B':assert json.loads((ROOT/'resultados/B/malla.json').read_text())['acceptable_for_exploratory_pilot']
+ if name=='B':
+  from common import mesh_digest
+  mesh=json.loads((ROOT/'resultados/B/malla.json').read_text())
+  assert mesh['acceptable_for_exploratory_pilot'],'B pendiente de revisión de capas; ver informes/diagnostico_mallas.md'
+  assert mesh['distance']['mesh_digest']==mesh_digest(c),'Diagnóstico de otra malla'
  else:
   auth=ROOT/f'informes/AUTORIZACION_{name}.json';assert auth.is_file() and json.loads(auth.read_text()).get('authorized') is True,'La autorización actual no permite ejecutar O/A/C'
  expected=json.loads((ROOT/f'resultados/{name}/entradas_sha256.json').read_text())

@@ -1,0 +1,102 @@
+{
+  "CFD_executed": false,
+  "wall_s": 15.223181448000105,
+  "commands": [
+    {
+      "command": [
+        "surfaceCheck",
+        "-checkSelfIntersection",
+        "constant/geometry/espejo.stl"
+      ],
+      "wall_s": 0.20744832399941515,
+      "peak_RSS_MiB": 63.91015625,
+      "returncode": 0,
+      "reason": null
+    },
+    {
+      "command": [
+        "foamDictionary",
+        "system/snappyHexMeshDict",
+        "-expand"
+      ],
+      "wall_s": 0.10473528900001838,
+      "peak_RSS_MiB": 17.34765625,
+      "returncode": 0,
+      "reason": null
+    },
+    {
+      "command": [
+        "blockMesh"
+      ],
+      "wall_s": 0.10437628399995447,
+      "peak_RSS_MiB": 14.0625,
+      "returncode": 0,
+      "reason": null
+    },
+    {
+      "command": [
+        "surfaceFeatures"
+      ],
+      "wall_s": 0.10515055100040627,
+      "peak_RSS_MiB": 17.28125,
+      "returncode": 0,
+      "reason": null
+    },
+    {
+      "command": [
+        "snappyHexMesh"
+      ],
+      "wall_s": 13.065363604000595,
+      "peak_RSS_MiB": 187.4296875,
+      "returncode": 0,
+      "reason": null
+    },
+    {
+      "command": [
+        "checkMesh"
+      ],
+      "wall_s": 0.3074731619999511,
+      "peak_RSS_MiB": 85.23046875,
+      "returncode": 0,
+      "reason": null
+    },
+    {
+      "command": [
+        "checkMesh",
+        "-meshQuality"
+      ],
+      "wall_s": 0.408407267000257,
+      "peak_RSS_MiB": 100.54296875,
+      "returncode": 0,
+      "reason": null
+    },
+    {
+      "command": [
+        "checkMesh",
+        "-allGeometry",
+        "-allTopology",
+        "-writeSets",
+        "-writeSurfaces"
+      ],
+      "wall_s": 0.7135138519997781,
+      "peak_RSS_MiB": 146.1484375,
+      "returncode": 0,
+      "reason": null
+    },
+    {
+      "command": [
+        "foamToVTK",
+        "-time",
+        "0",
+        "-fields",
+        "(nSurfaceLayers thickness thicknessFraction)",
+        "-useTimeName",
+        "-noFunctionObjects"
+      ],
+      "wall_s": 0.20661592699980247,
+      "peak_RSS_MiB": 98.60546875,
+      "returncode": 0,
+      "reason": null
+    }
+  ]
+}

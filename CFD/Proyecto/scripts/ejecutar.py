@@ -58,6 +58,9 @@ def main():
      if g.latest_time>=target and target not in reviews:events.write(json.dumps(dict(event='checkpoint_revision',physical_s=target,wall_s=elapsed,latest=g.latest_time))+'\n');reviews.add(target)
     if g.reason and stop is None:
      reason=g.reason;stop=time.monotonic();request_stop();events.write(json.dumps(dict(event='solicitud_writeNow',reason=reason,wall_s=elapsed))+'\n')
+    if rss>=policy['max_aggregate_RSS_GiB']*1024**3:
+     terminate(proc,signal.SIGKILL)
+     events.write(json.dumps(dict(event='limite_duro_RSS',wall_s=elapsed,RSS_MiB=rss/1024**2))+'\n')
     events.flush()
     if proc.poll() is not None:break
     if stop is not None and time.monotonic()-stop>=15:terminate(proc,signal.SIGTERM)

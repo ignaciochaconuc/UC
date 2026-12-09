@@ -13135,3 +13135,67 @@ ELIMINAR_INTENTO_DESCARTADO,resultados/B/diagnostico_malla.log,,5541,,Segundo in
 ELIMINAR_INTENTO_DESCARTADO,resultados/B/malla.json,,5540,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
 ELIMINAR_INTENTO_DESCARTADO,resultados/B/mallado_ejecucion.json,,2084,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
 ELIMINAR_INTENTO_DESCARTADO,resultados/B/mallado_resumen.log,,65,,Segundo intento del B nuevo: empeoró cobertura posterior; se conserva diagnóstico y log consolidado
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/owner,,795358,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/boundary,,1567,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/neighbour,,767474,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/faces,,4016693,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/cellLevel,,252324,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/points,,1760443,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/level0Edge,,776,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/surfaceIndex,,795280,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/pointLevel,,293985,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/sets/layerFaces,,22616,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/sets/addedCells,,32420,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/sets/concaveCells,,22881,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/constant/polyMesh/sets/concaveFaces,,906,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/VTK/B_0.vtk,,8877891,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/VTK/entrada/entrada_0.vtk,,25333,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/VTK/espejo/espejo_0.vtk,,131048,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/VTK/lateralLejano/lateralLejano_0.vtk,,64518,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/VTK/inferior/inferior_0.vtk,,64513,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/VTK/superior/superior_0.vtk,,64513,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/VTK/lateralProximo/lateralProximo_0.vtk,,64519,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/VTK/salida/salida_0.vtk,,25332,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/logs/checkQuality.log,,3938,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/logs/dict.log,,3386,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/logs/surfaceFeatures.log,,2334,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/logs/vtk_capas.log,,2142,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/logs/checkMesh.log,,3292,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/logs/checkExtended.log,,5031,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/logs/snappyHexMesh.log,,104960,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/logs/surfaceCheck.log,,2448,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/logs/blockMesh.log,,2132,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/0/nSurfaceLayers,,17541,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/0/thicknessFraction,,17544,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,casos/B/0/thickness,,17536,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,resultados/B/geometria_estatica.npz,,14726937,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,resultados/B/localizacion_skewness.json,,1081,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,resultados/B/concavidad.csv,,116536,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,resultados/B/distancia_pared.csv,,406216,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,resultados/B/geometria_malla.log,,1081,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,resultados/B/diagnostico_malla.log,,5600,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,resultados/B/malla.json,,5599,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,resultados/B/mallado_ejecucion.json,,2087,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_INTENTO_DESCARTADO,resultados/B/mallado_resumen.log,,65,,"Tercer intento: no mejoró tapa; resumen diagnóstico conservado, sin CFD"
+ELIMINAR_DERIVADO_REGENERABLE,casos/B/VTK/B_0.vtk,,9509700,,Exportación VTK sustituida por lectura nativa o caché Python regenerable; malla/campos originales intactos
+ELIMINAR_DERIVADO_REGENERABLE,casos/B/VTK/entrada/entrada_0.vtk,,25333,,Exportación VTK sustituida por lectura nativa o caché Python regenerable; malla/campos originales intactos
+ELIMINAR_DERIVADO_REGENERABLE,casos/B/VTK/espejo/espejo_0.vtk,,159816,,Exportación VTK sustituida por lectura nativa o caché Python regenerable; malla/campos originales intactos
+ELIMINAR_DERIVADO_REGENERABLE,casos/B/VTK/lateralLejano/lateralLejano_0.vtk,,64518,,Exportación VTK sustituida por lectura nativa o caché Python regenerable; malla/campos originales intactos
+ELIMINAR_DERIVADO_REGENERABLE,casos/B/VTK/inferior/inferior_0.vtk,,64513,,Exportación VTK sustituida por lectura nativa o caché Python regenerable; malla/campos originales intactos
+ELIMINAR_DERIVADO_REGENERABLE,casos/B/VTK/superior/superior_0.vtk,,64513,,Exportación VTK sustituida por lectura nativa o caché Python regenerable; malla/campos originales intactos
+ELIMINAR_DERIVADO_REGENERABLE,casos/B/VTK/lateralProximo/lateralProximo_0.vtk,,64519,,Exportación VTK sustituida por lectura nativa o caché Python regenerable; malla/campos originales intactos
+ELIMINAR_DERIVADO_REGENERABLE,casos/B/VTK/salida/salida_0.vtk,,25332,,Exportación VTK sustituida por lectura nativa o caché Python regenerable; malla/campos originales intactos
+ELIMINAR_DERIVADO_REGENERABLE,casos/B/postProcessing/checkMesh/constant/concaveFaces.vtk,,1988,,Exportación VTK sustituida por lectura nativa o caché Python regenerable; malla/campos originales intactos
+ELIMINAR_DERIVADO_REGENERABLE,casos/B/postProcessing/checkMesh/constant/concaveCells.vtk,,705924,,Exportación VTK sustituida por lectura nativa o caché Python regenerable; malla/campos originales intactos
+ELIMINAR_DERIVADO_REGENERABLE,scripts/__pycache__/resumir_mallas.cpython-312.pyc,,6260,,Exportación VTK sustituida por lectura nativa o caché Python regenerable; malla/campos originales intactos
+ELIMINAR_DERIVADO_REGENERABLE,scripts/__pycache__/generar_B.cpython-312.pyc,,11529,,Exportación VTK sustituida por lectura nativa o caché Python regenerable; malla/campos originales intactos
+ELIMINAR_DERIVADO_REGENERABLE,scripts/__pycache__/medir_pared.cpython-312.pyc,,16749,,Exportación VTK sustituida por lectura nativa o caché Python regenerable; malla/campos originales intactos
+ELIMINAR_DERIVADO_REGENERABLE,scripts/__pycache__/diagnostico_estatico.cpython-312.pyc,,3845,,Exportación VTK sustituida por lectura nativa o caché Python regenerable; malla/campos originales intactos
+ELIMINAR_DERIVADO_REGENERABLE,scripts/__pycache__/series.cpython-312.pyc,,13093,,Exportación VTK sustituida por lectura nativa o caché Python regenerable; malla/campos originales intactos
+ELIMINAR_DERIVADO_REGENERABLE,scripts/__pycache__/stl_utils.cpython-312.pyc,,7126,,Exportación VTK sustituida por lectura nativa o caché Python regenerable; malla/campos originales intactos
+ELIMINAR_DERIVADO_REGENERABLE,scripts/__pycache__/supervision.cpython-312.pyc,,13261,,Exportación VTK sustituida por lectura nativa o caché Python regenerable; malla/campos originales intactos
+ELIMINAR_DERIVADO_REGENERABLE,scripts/__pycache__/common.cpython-312.pyc,,4295,,Exportación VTK sustituida por lectura nativa o caché Python regenerable; malla/campos originales intactos
+ELIMINAR_DERIVADO_REGENERABLE,scripts/__pycache__/wall_stats.cpython-312.pyc,,7860,,Exportación VTK sustituida por lectura nativa o caché Python regenerable; malla/campos originales intactos
+ELIMINAR_DERIVADO_REGENERABLE,scripts/__pycache__/analizar_cd.cpython-312.pyc,,10922,,Exportación VTK sustituida por lectura nativa o caché Python regenerable; malla/campos originales intactos
+ELIMINAR_DERIVADO_REGENERABLE,cluster/configuraciones/estudios14/tools/__pycache__/common.cpython-312.pyc,,4157,,Exportación VTK sustituida por lectura nativa o caché Python regenerable; malla/campos originales intactos
+ELIMINAR_DERIVADO_REGENERABLE,cluster/configuraciones/estudios14/tools/__pycache__/preparar.cpython-312.pyc,,17845,,Exportación VTK sustituida por lectura nativa o caché Python regenerable; malla/campos originales intactos

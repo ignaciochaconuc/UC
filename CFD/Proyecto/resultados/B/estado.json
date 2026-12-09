@@ -1,0 +1,12 @@
+{
+  "mesh_generated": true,
+  "mesh_standard_ok": true,
+  "mesh_extended_warning": "concaveCells",
+  "mesh_accepted_for_pilot": false,
+  "CFD_executed": false,
+  "physical_end_s": 0,
+  "solver_wall_s": 0,
+  "pilot_status": "PENDIENTE_CAPAS",
+  "reason": "Criterio conservador de comparabilidad: cobertura total>=95% y posterior>=90%; actual94.01%/79.32%. No es una demostraci\u00f3n de inseguridad intr\u00ednseca del solver.",
+  "additional_mesh_or_CFD_started": false
+}

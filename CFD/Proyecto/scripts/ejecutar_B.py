@@ -12,7 +12,7 @@ def post(stage):
 def main():
  assert '--ejecutar' in sys.argv,'Ejecutar sólo tras autorización; el usuario autorizó este B concreto.'
  assert not (CASE/'logs_piloto').exists(),'No repetir ni sobrescribir una ejecución'
- assert json.loads((ROOT/'resultados/B/malla.json').read_text())['acceptable_for_exploratory_pilot']
+ assert json.loads((ROOT/'resultados/B/malla.json').read_text())['acceptable_for_exploratory_pilot'],'B pendiente de revisión de capas; ver informes/diagnostico_mallas.md'
  inputs={str(f.relative_to(CASE)):hashlib.sha256(f.read_bytes()).hexdigest() for folder in ['0','constant','system'] for f in (CASE/folder).rglob('*') if f.is_file() and f.relative_to(CASE)!=Path('system/controlDict')}
  (ROOT/'resultados/B/entradas_sha256.json').write_text(json.dumps(inputs,indent=2))
  call('posprocesar.py','B','--decompose','--stage','piloto');call('ejecutar.py','B','--stage','piloto','--ejecutar')

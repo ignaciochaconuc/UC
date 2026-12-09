@@ -12,9 +12,10 @@ def rss(pid):
  return sum(t.get(i,(0,0))[1] for i in ids)
 def limit():os.nice(5);resource.setrlimit(resource.RLIMIT_AS,(4*1024**3,4*1024**3))
 def main():
- p=argparse.ArgumentParser();p.add_argument('--ejecutar',action='store_true');a=p.parse_args();c=ROOT/'casos/B'
+ p=argparse.ArgumentParser();p.add_argument('--ejecutar',action='store_true');p.add_argument('--caso',type=Path,help='Copia nueva sin malla; nunca casos activos O/A/C');a=p.parse_args();c=a.caso.resolve() if a.caso else ROOT/'casos/B'
  cmds=[('surfaceCheck',['surfaceCheck','-checkSelfIntersection','constant/geometry/espejo.stl']),('dict',['foamDictionary','system/snappyHexMeshDict','-expand']),('blockMesh',['blockMesh']),('surfaceFeatures',['surfaceFeatures']),('snappyHexMesh',['snappyHexMesh']),('checkMesh',['checkMesh']),('checkQuality',['checkMesh','-meshQuality']),('checkExtended',['checkMesh','-allGeometry','-allTopology','-writeSets','-writeSurfaces']),('vtk_capas',['foamToVTK','-time','0','-fields','(nSurfaceLayers thickness thicknessFraction)','-useTimeName','-noFunctionObjects'])]
  if not a.ejecutar:print(json.dumps(cmds,indent=2));return
+ assert c.resolve() not in [(ROOT/f'casos/{n}').resolve() for n in 'OAC'],'No modificar O/A/C activos'
  assert os.environ.get('WM_PROJECT_VERSION')=='14';assert not (c/'constant/polyMesh').exists();assert subprocess.run(['pgrep','-x','foamRun|snappyHexMesh|blockMesh'],capture_output=True).returncode==1
  logs=c/'logs';logs.mkdir(exist_ok=True);start=time.monotonic();records=[]
  try:
@@ -33,6 +34,8 @@ def main():
       break
      time.sleep(.1)
    records.append(dict(command=cmd,wall_s=time.monotonic()-t,peak_RSS_MiB=peak/1024**2,returncode=proc.returncode,reason=reason));assert proc.returncode==0 and reason is None,records[-1]
- finally:(ROOT/'resultados/B/mallado_ejecucion.json').write_text(json.dumps(dict(CFD_executed=False,wall_s=time.monotonic()-start,commands=records),indent=2))
+ finally:
+  result_path=ROOT/'resultados/B/mallado_ejecucion.json' if c.resolve()==(ROOT/'casos/B').resolve() else c/'mallado_ejecucion.json'
+  result_path.write_text(json.dumps(dict(CFD_executed=False,wall_s=time.monotonic()-start,commands=records),indent=2))
  print('Mallado completado; falta diagnóstico y decisión antes de CFD.')
 if __name__=='__main__':main()

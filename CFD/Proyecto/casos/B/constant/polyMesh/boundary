@@ -20,44 +20,44 @@ FoamFile
     {
         type            patch;
         nFaces          400;
-        startFace       191674;
+        startFace       211753;
     }
     salida
     {
         type            patch;
         nFaces          400;
-        startFace       192074;
+        startFace       212153;
     }
     lateralProximo
     {
         type            patch;
         nFaces          1040;
-        startFace       192474;
+        startFace       212553;
     }
     lateralLejano
     {
         type            patch;
         nFaces          1040;
-        startFace       193514;
+        startFace       213593;
     }
     inferior
     {
         type            patch;
         nFaces          1040;
-        startFace       194554;
+        startFace       214633;
     }
     superior
     {
         type            patch;
         nFaces          1040;
-        startFace       195594;
+        startFace       215673;
     }
     espejo
     {
         type            wall;
         inGroups        List<word> 1(wall);
-        nFaces          2012;
-        startFace       196634;
+        nFaces          2516;
+        startFace       216713;
     }
 )
 

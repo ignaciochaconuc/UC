@@ -26,9 +26,10 @@ def physics_digest(case):
 
 def mesh_config_digest(case):
     case=Path(case)
-    return digest(case/n for n in ['constant/geometry/espejo.stl','system/blockMeshDict',
-        'system/snappyHexMeshDict','system/snappyHexMeshDict.snap',
-        'system/snappyHexMeshDict.layers','system/meshQualityDict','system/surfaceFeaturesDict'])
+    names=['constant/geometry/espejo.stl','system/blockMeshDict',
+        'system/snappyHexMeshDict','system/meshQualityDict','system/surfaceFeaturesDict']
+    names += [n for n in ['system/snappyHexMeshDict.snap','system/snappyHexMeshDict.layers'] if (case/n).is_file()]
+    return digest(case/n for n in names)
 
 def load(path): return json.loads(Path(path).read_text())
 

@@ -1,0 +1,10 @@
+{
+  "distribution": "Foundation14",
+  "cases": 14,
+  "dictionaries_read": 266,
+  "launchers_dry_run": 56,
+  "meshes_generated": false,
+  "CFD_executed": false,
+  "v2412_validated": false,
+  "cluster_submitted": false
+}

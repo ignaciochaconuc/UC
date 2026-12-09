@@ -1,6 +1,6 @@
 from pathlib import Path
 import os,json,csv,hashlib,shutil,re,subprocess
-P=Path('/home/chaco/proyectos/UC/CFD/Proyecto');C=P/'comparacion_aerodinamica_015';OLDTOP=list(P.iterdir())
+P=Path(__file__).resolve().parents[1];C=P/'comparacion_aerodinamica_015';OLDTOP=list(P.iterdir())
 def sha(p):
  h=hashlib.sha256()
  with p.open('rb') as f:

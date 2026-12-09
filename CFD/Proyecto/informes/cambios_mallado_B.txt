@@ -2,4 +2,6 @@ Primera configuración: blockMeshDict, snappyHexMeshDict, surfaceFeaturesDict y 
 
 Segundo intento (descartado por empeorar capas): no se cambia la superficie/refinamiento/snap ni la ley/espesor de pared. nLayerIter=nRelaxedIter=80, nBufferCellsNoExtrude=2, mergeFaces=false, nGrow=0, nRelaxIter=8, nSmoothSurfaceNormals=3, nSmoothNormals=5, nSmoothThickness=15, nMedialAxisIter=30. Umbrales de calidad idénticos. Primera malla descartada, sin CFD; diagnóstico resumido conservado.
 
-Tercer y último intento: se vuelve al diccionario de O; sólo featureAngle de capas75→110 y nLayerIter/nRelaxedIter50→80. Refinamiento, snap, nBuffer0, espesor, expansión, ley de pared y calidad sin cambios. Objetivo: mantener extrusión alrededor de la arista trasera90°.
+Tercer intento (descartado): se vuelve al diccionario de O; sólo featureAngle de capas75→110 y nLayerIter/nRelaxedIter50→80. Refinamiento, snap, nBuffer0, espesor, expansión, ley de pared y calidad sin cambios. Objetivo: mantener extrusión alrededor de la arista trasera90°.
+
+Cuarta configuración: vuelta a todos los controles de O, incluyendo featureAngle75 y nLayerIter50. Sólo se añade caja de nivel4 junto a tapa, x[-4,8]mm,y±102mm,z±62mm; superficiegeneral3, borde4, misma estela2/1. La geometría física y parámetros de capa no cambian.
