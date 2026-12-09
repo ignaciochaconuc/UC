@@ -1,0 +1,28 @@
+{
+  "lead": "La campaña permite una **clasificación aerodinámica parcial, no un ganador definitivo**. O completó 0,15 s; A, C y B se detuvieron por presupuesto en 0,14025974026; 0,137680921053 y 0,0222275810711 s, respectivamente. **No hay una reducción de Cd demostrada frente a O.** A y C presentan mayor arrastre en una ventana tardía común; B sigue en transitorio y no alcanza esa ventana.",
+  "stationarity": "En 0,10–0,137680921053 s, las diferencias entre medias de las dos mitades son −0,129 % (O), −0,110 % (A) y −0,184 % (C): sus niveles medios URANS están bastante asentados para una lectura exploratoria. En las últimas ventanas propias de 0,01 s la deriva cae a −0,00141 % (O), −0,00243 % (A) y +0,00176 % (C). La dispersión continúa cambiando/decreciendo: esto es compatible con aproximación a una solución URANS casi estacionaria, **no demuestra una estadística turbulenta desarrollada**. B conserva una deriva de **−2,765 %**, σ=0,007482 y cambio lineal equivalente de −5,995 % en 0,0122275810711–0,0222275810711 s; esa ventana todavía no es representativa de régimen. Su registro total cubre sólo 4.631 tiempos D/U∞. La nueva media descriptiva de O en 0,10–0,15 s es 0,349863317 (σ=0,000295325), alrededor de 0,605 % inferior a la antigua media exploratoria de 0,08–0,10 s; la anterior no se trató como definitiva.",
+  "wake_and_forces": "El aumento de arrastre de A/C es de presión: en la ventana tardía común, A tiene Fx de presión 13,7963 N y viscosa 0,33882 N; C, 26,8411 N y 0,14499 N; O, 10,9187 N y 0,37721 N. El menor arrastre viscoso de A/C no compensa el aumento de presión. En **0,125 s**, los volúmenes inversos son **3.497,88 cm³ (O), 4.308,77 cm³ (A) y 8.434,10 cm³ (C)**, con extremos centrales de aproximadamente 0,249; 0,279 y 0,368 m: C muestra una región de flujo inverso mayor y A una intermedia. Es una asociación observada, no una cuantificación de error de malla. B todavía desarrolla su estela: entre 0.02 y 0.0222275810711 s su volumen inverso cambia un +6.827 %. En su última ventana propia, Fy=0,06106 N con σ=0,02326 N y Fz=0,007237 N con σ=0,003705 N; sus componentes transversales siguen evolucionando. No se deduce una frecuencia de desprendimiento fiable ni se equipara una longitud central cuantizada constante con estacionariedad.",
+  "selection": "**Menor Cd observado:** O en el intervalo común temprano; entre los diseños nuevos, **A**, seguido de B y C. Los valores 0,441542 (A), 0,492881 (B) y 0,816359 (C) corresponden al mismo intervalo 0,0022275810711–0,0222275810711 s, que es fuertemente transitorio. Ese orden no prueba un orden en régimen. En la ventana tardía común de O/A/C, A da **+25,13 %** y C **+138,90 %** frente a O. **Comparación nueva más controlada actualmente: A**, por su horizonte tardío, media asentada y resolución/distribución de tres capas cercanas a O. C también tiene una media asentada y menor skewness, pero mayor arrastre y menor área con tres capas; no se afirma que A tenga el menor error absoluto sin independencia de malla. **B permanece sin clasificar en régimen**. Su media propia final 0,425105 y su último Cd instantáneo cercano a 0,413 no se pueden enfrentar directamente con la media tardía de A o de O; las fechas, el desarrollo del flujo y la malla son distintos.",
+  "recommendation": "**Conservar O como diseño preferido provisional y referencia.** Estos resultados no justifican sustituirlo por A o C. **La siguiente evaluación que priorizaría en el clúster es B junto con O**, para completar primero el horizonte común 0,10–0,15 s y separar el efecto de geometría del de resolución; B es una prioridad para resolver la incertidumbre pendiente, **no un ganador ni una reducción de arrastre demostrada**. No invertiría aún en una validación final de alta precisión de una supuesta mejora. Antes de concluir, B necesita completar el desarrollo temporal y contrastar una malla de calidad/resolución comparable con O, conservando la mayor cobertura de capas; después corresponden independencia de malla, paso temporal y dominio. A es la variante nueva con menor Cd sustentado en las ventanas disponibles, pero empeora la referencia; C no ofrece una señal de mejora en este ensayo. A y C aún necesitan sus pequeños tramos hasta 0,15 s si se exige estrictamente la ventana originalmente propuesta. No se ejecuta aquí ninguna extensión adicional ni ajuste de malla.",
+  "observed_early_order": [
+    "O",
+    "A",
+    "B",
+    "C"
+  ],
+  "best_supported_new_comparison": "A",
+  "recommended_next_cluster_evaluation": [
+    "O",
+    "B"
+  ],
+  "reference_preferred_provisionally": "O",
+  "definitive_winner": null,
+  "statistical_convergence_proven": false,
+  "bounding_steps": {
+    "O": 0,
+    "A": 0,
+    "B": 0,
+    "C": 0
+  },
+  "originals_preservation_verified_by_final_audit": true
+}

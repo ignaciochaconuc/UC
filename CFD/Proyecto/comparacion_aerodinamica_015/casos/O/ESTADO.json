@@ -1,0 +1,13 @@
+{
+  "design": "O",
+  "physical_end_s": 0.15,
+  "latest_checkpoint_s": 0.15,
+  "reached_015": true,
+  "solver_wall_s": 948.2480185800014,
+  "peak_RSS_MiB": 712.078125,
+  "statistical_convergence_proven": false,
+  "mesh_unchanged": true,
+  "originals_preserved": true,
+  "no_further_CFD": true,
+  "alarms": []
+}

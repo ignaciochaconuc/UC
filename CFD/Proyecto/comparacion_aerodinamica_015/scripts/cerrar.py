@@ -51,10 +51,11 @@ def main():
     for doc in ROOT.glob('*.md'):
         for target in re.findall(r'\]\(([^)]+)\)',doc.read_text()):
             if not target.startswith(('http:','https:')):assert (doc.parent/target).exists(),target
+    # Flush the final log before hashing it if stdout is redirected inside ROOT.
+    print(json.dumps(audit,indent=2),flush=True)
     manifest=ROOT/'auditoria/manifest.sha256'
     with manifest.open('w') as f:
         for path in sorted(ROOT.rglob('*')):
             if path.is_file() and path!=manifest and '__pycache__' not in path.parts:f.write(f'{sha(path)}  {path.relative_to(ROOT)}\n')
-    print(json.dumps(audit,indent=2))
 
 if __name__=='__main__':main()

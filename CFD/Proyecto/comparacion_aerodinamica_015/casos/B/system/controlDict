@@ -21,7 +21,7 @@ startFrom       latestTime;
 
 startTime 0.01;
 
-stopAt endTime;
+stopAt writeNow;
 
 endTime 0.05;
 

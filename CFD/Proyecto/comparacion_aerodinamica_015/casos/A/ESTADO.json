@@ -1,0 +1,19 @@
+{
+  "design": "A",
+  "physical_end_s": 0.14025974026,
+  "latest_checkpoint_s": 0.14025974026,
+  "reached_015": false,
+  "solver_wall_s": 2070.6322624549975,
+  "peak_RSS_MiB": 696.65234375,
+  "statistical_convergence_proven": false,
+  "mesh_unchanged": true,
+  "originals_preserved": true,
+  "no_further_CFD": true,
+  "alarms": [
+    {
+      "event": "solicitud_writeNow",
+      "reason": "limite_tiempo",
+      "wall_s": 2070.1157523139955
+    }
+  ]
+}
