@@ -1,0 +1,91 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  14
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      binary;
+    class       polyBoundaryMesh;
+    location    "constant/polyMesh";
+    object      boundary;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+10
+(
+    entrada
+    {
+        type            patch;
+        nFaces          0;
+        startFace       53811;
+    }
+    salida
+    {
+        type            patch;
+        nFaces          0;
+        startFace       53811;
+    }
+    lateralProximo
+    {
+        type            patch;
+        nFaces          0;
+        startFace       53811;
+    }
+    lateralLejano
+    {
+        type            patch;
+        nFaces          0;
+        startFace       53811;
+    }
+    inferior
+    {
+        type            patch;
+        nFaces          0;
+        startFace       53811;
+    }
+    superior
+    {
+        type            patch;
+        nFaces          0;
+        startFace       53811;
+    }
+    espejo
+    {
+        type            wall;
+        inGroups        List<word> 1(wall);
+        nFaces          578;
+        startFace       53811;
+    }
+    procBoundary1to0
+    {
+        type            processor;
+        nFaces          1395;
+        startFace       54389;
+        matchTolerance  0.0001;
+        myProcNo        1;
+        neighbProcNo    0;
+    }
+    procBoundary1to2
+    {
+        type            processor;
+        nFaces          453;
+        startFace       55784;
+        matchTolerance  0.0001;
+        myProcNo        1;
+        neighbProcNo    2;
+    }
+    procBoundary1to3
+    {
+        type            processor;
+        nFaces          637;
+        startFace       56237;
+        matchTolerance  0.0001;
+        myProcNo        1;
+        neighbProcNo    3;
+    }
+)
+
+// ************************************************************************* //

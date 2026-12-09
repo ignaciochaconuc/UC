@@ -1,4 +1,6 @@
-# Diagnóstico de mallas conservadas
+# Diagnóstico estático previo de las mallas conservadas
+
+Nota posterior: el usuario autorizó explícitamente ejecutar B con esta misma malla, aceptando sus limitaciones exploratorias, sin ajustes ni regeneración. La autorización está ligada al hash de la malla en AUTORIZACION_B_actual.json. Las decisiones de no ejecutar CFD descritas abajo corresponden a la etapa anterior; los resultados nuevos se documentan en informe_CFD_B.md. Los porcentajes y advertencias de calidad permanecen vigentes.
 
 Estado: sólo B se malló en esta reorganización. O/A/C se evaluaron leyendo sus campos y registros existentes. Ninguna simulación CFD se lanzó.
 

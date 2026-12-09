@@ -19,13 +19,13 @@ solver          incompressibleFluid;
 
 startFrom latestTime;
 
-startTime 0;
+startTime .002;
 
 stopAt endTime;
 
-endTime 0.002;
+endTime .15;
 
-deltaT 2e-07;
+deltaT 1.31414713924e-05;
 
 adjustTimeStep  yes;
 
@@ -35,7 +35,7 @@ maxDeltaT       5e-05;
 
 writeControl    adjustableRunTime;
 
-writeInterval 0.002;
+writeInterval .005;
 
 purgeWrite      0;
 

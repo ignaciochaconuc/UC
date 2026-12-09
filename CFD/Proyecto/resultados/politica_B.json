@@ -1,9 +1,9 @@
 {
-  "start_s": 0,
-  "target_s": 0.002,
+  "start_s": 0.002,
+  "target_s": 0.15,
   "mpi_ranks": 4,
-  "max_wall_seconds": 600,
-  "request_stop_at_wall_seconds": 570,
+  "max_wall_seconds": 2656,
+  "request_stop_at_wall_seconds": 2626,
   "total_solver_budget_s": 2700,
   "max_aggregate_RSS_GiB": 4,
   "request_stop_RSS_GiB": 3.8,
@@ -30,10 +30,13 @@
   "force_data_grace_wall_s": 60,
   "force_data_max_physical_gap_s": 0.001,
   "review_times_s": [
-    0.001,
-    0.002
+    0.025,
+    0.05,
+    0.075,
+    0.1,
+    0.125,
+    0.15
   ],
   "checkpoint_interval_s": 0.005,
-  "initialization_force_envelope_until_s": 0.0001,
   "scope": "S\u00f3lo B achatado Z0.6; piloto y continuaci\u00f3n condicionada. Presupuesto total 2700 s; no O/A/C; no cl\u00faster."
 }

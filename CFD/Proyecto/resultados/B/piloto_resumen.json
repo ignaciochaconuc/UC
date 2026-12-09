@@ -1,0 +1,42 @@
+{
+  "decision": {
+    "pilot": {
+      "status": "OBJETIVO_FISICO_ALCANZADO_PENDIENTE_ANALISIS",
+      "reason": null,
+      "returncode": 0,
+      "physical_end_s": 0.002,
+      "wall_s": 43.58201588799966,
+      "peak_RSS_MiB": 720.109375,
+      "force_pair_last_time_s": 0.002,
+      "complete": true
+    },
+    "fields_finite": true,
+    "estimated_additional_to_015_s": 2602.971238181389,
+    "remaining_solver_budget_s": 2656,
+    "cost_reasonable": true,
+    "continue_to_015": true,
+    "criterion": "Autorizaci\u00f3n expl\u00edcita de malla actual: continuar si piloto sin alarmas, campos finitos y k/omega positivos; respetar siempre 2700 s acumulados aunque la previsi\u00f3n no garantice 0.15 s.",
+    "precision_validated": false
+  },
+  "field_last": {
+    "time_s": 0.002,
+    "reversed_volume_m3": 0.0004965691680047303,
+    "reversed_fraction_ROI": 0.002536636763868468,
+    "central_reverse_xmax_m": 0.04135438246491327,
+    "Co_max": 0.49709236580009414,
+    "Co_max_cell_id": 35009,
+    "Co_max_cell_x_m": -0.006261967421638551,
+    "Co_max_cell_y_m": 0.1007634159413171,
+    "Co_max_cell_z_m": -0.006196472649616375,
+    "Co_max_cell_is_flagged_concave": false,
+    "deltaT_s": 1.31414713924e-05,
+    "Co_maxskew_neighbourhood": 0.32776394689377714,
+    "U_speed_max": 63.55340581865468,
+    "k_min": 0.02050739827607178,
+    "omega_min": 65.82935467716318,
+    "nut_min": 8.30549630180907e-07,
+    "p_min_Pa": -3134.303578569213,
+    "p_max_Pa": 1032.424117541408,
+    "postCo_max_difference": 1.5709655798445965e-14
+  }
+}

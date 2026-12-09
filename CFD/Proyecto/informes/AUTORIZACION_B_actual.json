@@ -1,0 +1,16 @@
+{
+  "authorized": true,
+  "date_local": "2026-12-09",
+  "source": "Mensaje explícito del usuario en esta conversación: ejecutar el nuevo B con malla actual de69.566celdas; piloto0.002s y continuación automática si controles satisfactorios, máximo0.15s; sin regenerar malla.",
+  "cells": 69566,
+  "mesh_digest": "9a9626d0af4ba8d6b0c3ffd69a647a1c779bc5b65b425703345733591c4801b2",
+  "STL_sha256": "ad388de94439b11b44976d3267bb8fa9c77d08791d2e095516aa2c355bc21d60",
+  "max_physical_time_s": 0.15,
+  "max_solver_wall_s": 2700,
+  "max_RSS_GiB": 4,
+  "MPI_ranks": 4,
+  "mesh_limitations_accepted_for_exploration": true,
+  "mesh_accuracy_validated": false,
+  "other_designs_authorized": false,
+  "cluster_authorized": false
+}

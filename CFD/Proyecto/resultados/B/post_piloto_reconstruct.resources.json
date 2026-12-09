@@ -1,0 +1,12 @@
+{
+  "command": [
+    "reconstructPar",
+    "-fileHandler",
+    "uncollated",
+    "-newTimes"
+  ],
+  "wall_s": 0.20599136900000303,
+  "peak_RSS_MiB": 18.6484375,
+  "returncode": 0,
+  "reason": null
+}

@@ -1,4 +1,6 @@
-# Informe exploratorio · reorganización y B nuevo
+# Informe de reorganización previo a CFD B
+
+**Actualización:** después de este documento el usuario autorizó ejecutar B con la malla actual. B completó0,15s sin alarmas. Los resultados vigentes están en [informe_CFD_B.md](informe_CFD_B.md); este documento conserva el diagnóstico/limpieza de la etapa previa. El tamaño actualizado del proyecto está en verificacion_final.json.
 
 Se completaron limpieza, geometría, preparación de entradas, mallado y diagnóstico. La fase CFD condicional de B queda pendiente: la malla no alcanza el criterio conservador de capas posterior. No hay resultados aerodinámicos del nuevo B y no se declara un ganador.
 

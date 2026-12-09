@@ -40,15 +40,18 @@ def main():
             a,b=i*.01,(i+1)*.01
             if a>=available[n][0][0] and b<=available[n][-1][0]+1e-12:
                 bins.append(dict(design=n,**window(available[n],a,min(b,available[n][-1][0]))))
-    end=min((s[-1][0] for s in available.values()),default=0);start=.1
-    comparable=bool(available) and end>start and all(s[0][0]<=start for s in available.values())
+    shared_end=min((s[-1][0] for s in available.values()),default=0);start=.1
+    comparable=bool(available) and shared_end>start and all(s[0][0]<=start for s in available.values())
+    end=shared_end if comparable else min((s[-1][0] for n,s in available.items() if n!='B'),default=0)
     ref=None
     for n in 'OABC':
         area=geo['designs'][n]['projected_area_x_m2']
-        r=dict(design=n,status='SIN_CFD' if n not in available else 'EXPLORATORIO',physical_end_s=available[n][-1][0] if n in available else 0,window_start_s=start if comparable and n in available else None,window_end_s=end if comparable and n in available else None,area_common_m2=common,area_own_m2=area,Cd_common_mean=None,Cd_own_mean=None,Cd_common_std=None,Fx_total_mean_N=None,Fx_pressure_mean_N=None,Fx_viscous_mean_N=None,Fy_mean_N=None,Fz_mean_N=None,change_Fx_vs_O_percent=None,change_Cd_common_vs_O_percent=None,change_Cd_own_vs_O_percent=None,half_drift_percent=None)
-        if comparable and n in available:
-            w=window(available[n],start,end);r.update(Cd_common_mean=w['mean'],Cd_common_std=w['std'],Cd_own_mean=w['mean']*common/area,half_drift_percent=w['half_drift_percent'])
+        late=n in available and available[n][-1][0]>=end and end>start
+        r=dict(design=n,status='SIN_CFD' if n not in available else 'EXPLORATORIO' if late else 'TRANSITORIO_SIN_VENTANA_TARDIA',physical_end_s=available[n][-1][0] if n in available else 0,window_start_s=start if late else None,window_end_s=end if late else None,area_common_m2=common,area_own_m2=area,Cd_common_mean=None,Cd_own_mean=None,Cd_common_std=None,Cd_own_std=None,Fx_total_mean_N=None,Fx_total_std_N=None,Fx_pressure_mean_N=None,Fx_viscous_mean_N=None,Fy_mean_N=None,Fz_mean_N=None,change_Fx_vs_O_percent=None,change_Cd_common_vs_O_percent=None,change_Cd_own_vs_O_percent=None,half_drift_percent=None)
+        if late:
+            w=window(available[n],start,end);r.update(Cd_common_mean=w['mean'],Cd_common_std=w['std'],Cd_own_mean=w['mean']*common/area,Cd_own_std=w['std']*common/area,half_drift_percent=w['half_drift_percent'])
             for label,out in [('Fx_total','Fx_total_mean_N'),('Fx_pressure','Fx_pressure_mean_N'),('Fx_viscous','Fx_viscous_mean_N'),('Fy_total','Fy_mean_N'),('Fz_total','Fz_mean_N')]:r[out]=window([(v['time_s'],v[label]) for v in force[n]],start,end)['mean']
+            r['Fx_total_std_N']=window([(v['time_s'],v['Fx_total']) for v in force[n]],start,end)['std']
             if n=='O':ref=r
             if ref:
                 for key,out in [('Fx_total_mean_N','change_Fx_vs_O_percent'),('Cd_common_mean','change_Cd_common_vs_O_percent'),('Cd_own_mean','change_Cd_own_vs_O_percent')]:r[out]=100*(r[key]/ref[key]-1)

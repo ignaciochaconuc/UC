@@ -1,13 +1,21 @@
 from pathlib import Path
 import hashlib,json,re,subprocess
 ROOT=Path(__file__).resolve().parents[1]
+def check_B_mesh_authorization():
+ from common import mesh_digest
+ c=ROOT/'casos/B';mesh=json.loads((ROOT/'resultados/B/malla.json').read_text())
+ actual=mesh_digest(c)
+ assert mesh['distance']['mesh_digest']==actual,'Diagnóstico de otra malla'
+ if not mesh['acceptable_for_exploratory_pilot']:
+  auth=json.loads((ROOT/'informes/AUTORIZACION_B_actual.json').read_text())
+  assert auth['authorized'] and auth['mesh_digest']==actual and auth['cells']==69566
+  assert auth['STL_sha256']==hashlib.sha256((ROOT/'geometrias/B.stl').read_bytes()).hexdigest()
+  assert auth['max_physical_time_s']==.15 and auth['max_solver_wall_s']==2700 and auth['max_RSS_GiB']==4
+ return True
 def check_case(name,policy):
  c=ROOT/'casos'/name
  if name=='B':
-  from common import mesh_digest
-  mesh=json.loads((ROOT/'resultados/B/malla.json').read_text())
-  assert mesh['acceptable_for_exploratory_pilot'],'B pendiente de revisión de capas; ver informes/diagnostico_mallas.md'
-  assert mesh['distance']['mesh_digest']==mesh_digest(c),'Diagnóstico de otra malla'
+  check_B_mesh_authorization()
  else:
   auth=ROOT/f'informes/AUTORIZACION_{name}.json';assert auth.is_file() and json.loads(auth.read_text()).get('authorized') is True,'La autorización actual no permite ejecutar O/A/C'
  expected=json.loads((ROOT/f'resultados/{name}/entradas_sha256.json').read_text())

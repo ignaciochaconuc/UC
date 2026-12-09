@@ -1,0 +1,19 @@
+{
+  "pilot": {
+    "status": "OBJETIVO_FISICO_ALCANZADO_PENDIENTE_ANALISIS",
+    "reason": null,
+    "returncode": 0,
+    "physical_end_s": 0.002,
+    "wall_s": 43.58201588799966,
+    "peak_RSS_MiB": 720.109375,
+    "force_pair_last_time_s": 0.002,
+    "complete": true
+  },
+  "fields_finite": true,
+  "estimated_additional_to_015_s": 2602.971238181389,
+  "remaining_solver_budget_s": 2656,
+  "cost_reasonable": true,
+  "continue_to_015": true,
+  "criterion": "Autorizaci\u00f3n expl\u00edcita de malla actual: continuar si piloto sin alarmas, campos finitos y k/omega positivos; respetar siempre 2700 s acumulados aunque la previsi\u00f3n no garantice 0.15 s.",
+  "precision_validated": false
+}

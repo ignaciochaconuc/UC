@@ -2,7 +2,7 @@
 
 Proyecto consolidado: una geometría central y un caso completo por diseño. El B activo es ahora la semielipsoide obtenida de O con Z×0,6, conservando X/Y exactamente. El B anterior y sus simulaciones se eliminaron; no existe carpeta de respaldo.
 
-**Estado:** O conserva campos hasta 0,15 s, A hasta 0,14025974026 s y C hasta 0,137680921053 s. B tiene una malla nueva de 69.566 celdas comprobada geométricamente, pero **no aceptada para el piloto por pérdida de capas posterior; sin CFD nuevo**. La autorización del piloto era condicional a controles mínimos; no se rebajó el criterio para ejecutarlo. Consultar [diagnóstico](informes/diagnostico_mallas.md) y [resultados](informes/informe_exploratorio.md).
+**Estado:** O y B conservan campos hasta0,15s; A hasta0,14025974026s y C hasta0,137680921053s. B completó piloto0,002s y continuación hasta0,15s con la malla existente de69.566celdas, por autorización explícita del usuario: 34.91min de solver y pico RSS agregado721.1MiB. Sin alarmas y sin modificar O/A/C ni usar el clúster. La malla sigue sin validación de precisión. [Informe CFD B](informes/informe_CFD_B.md) y [diagnóstico estático previo](informes/diagnostico_mallas.md).
 
 | Ruta | Contenido |
 |---|---|
@@ -44,17 +44,21 @@ python3 scripts/generar_malla.py --caso /ruta/nueva/O
 
 La segunda orden muestra el plan. Añadir `--ejecutar` **sólo cuando se autorice generar esa malla**; impone 300 s y 4 GiB, rechaza mallas existentes y rechaza modificar O/A/C activos. `preparar_reproduccion.py` restablece explícitamente tiempo 0, paso inicial 2e-7 y horizonte piloto 0,002 s; no copia resultados. Los generadores no certifican equivalencia de una malla regenerada.
 
-## Piloto B preparado, pendiente de capas
+## Ejecución B completada y reinicio
 
-`ejecutar_local.sh --ejecutar` carga Foundation14 y entra en la secuencia B; **actualmente se bloquea antes de descomponer o lanzar CFD**, porque `acceptable_for_exploratory_pilot=false`. No cambiar ese indicador manualmente: el diagnóstico debe recomputarse después de una corrección y revisión real. O/A/C no están autorizados por el supervisor actual.
+El piloto partió de los campos iniciales del nuevo B y la continuación del estado0,002s, manteniendo los históricos backward. Finalizó en0,15s dentro de45min acumulados de solver y4GiB RSS. Autorización ligada a hashes de malla/STL: `informes/AUTORIZACION_B_actual.json`. No se cambió el resultado negativo del criterio conservador de capas; se autorizó expresamente esta prueba exploratoria con esa limitación.
 
-La secuencia preparada incluye piloto 0→0,002 s; revisión de campos finitos, k/omega positivos y coste; continuación condicional a 0,15 s con 4 MPI y máximo acumulado de 2.700 s de solver. La continuación exige una previsión no superior a dos veces el presupuesto restante; no promete alcanzar 0,15 s. Límite RSS agregado 4 GiB, solicitud de escritura desde 3,8 GiB; muestreo cada 0,25 s. Guardas completas en `resultados/politica_B.json`: Co objetivo0,5, duro1 y persistente0,7; residuos finales, continuidad, bounding, no finitos, fuerzas ausentes/incoherentes y Cd anómalo. Se solicita writeNow antes de terminar el grupo MPI; un límite duro puede impedir escribir el último paso, conservando los checkpoints previos. El posproceso no se cuenta como solver.
+`ejecutar_local.sh` sin argumentos muestra únicamente estado/plan. `--ejecutar` rechaza repetir la secuencia porque ya existen sus registros. No lanzar otra ejecución ni extender más allá de0,15s sin nueva autorización.
 
-Para O/A/C, el reinicio futuro debe usar el último tiempo **real de processor*** y conservar sus archivos `*_0`, phi y uniform/time. A/C terminaron con stopAt writeNow: hay que preparar y autorizar un horizonte nuevo antes de reanudarlos. No copiar campos de O a B ni reutilizar resultados del B eliminado.
+Se conservan todos los tiempos seriales guardados (0,002s y cada0,005s hasta0,15s), y el último checkpoint MPI0,15s completo de4procesadores con `*_0`, phi, uniform/time y direccionamiento. Tras comprobar la reconstrucción se retiraron únicamente checkpoints MPI intermedios duplicados y VTK sin uso. Permanecen VTK de pared y cinco volúmenes para cortes; registros/series completos. `resultados/B/conservacion.json` documenta la consolidación.
+
+Guardas usadas: Co objetivo0,5, duro1 y persistente0,7; residuos finales, continuidad, bounding, no finitos, fuerzas ausentes/incoherentes y Cd anómalo. Política en `resultados/politica_B.json`; muestreo de RSS agregado cada0,25s, solicitud de escritura desde3,8GiB y límite duro4GiB. No se activaron guardas. El posproceso no se carga al presupuesto de solver.
+
+Para O/A/C, un reinicio futuro debe usar el último tiempo real de processor* y conservar archivos `*_0`, phi y uniform/time. A/C terminaron con stopAt writeNow: hay que preparar y autorizar un horizonte nuevo antes de reanudarlos. O/A/C no están autorizados para ejecución por el supervisor actual.
 
 ## Interpretación y clúster
 
-Cd común usa Aref=0,03140331153 m². Cd propio usa la proyección STL real de cada diseño. B tiene 60 % del área frontal de O: una fuerza menor no demuestra mejor Cd propio. B todavía no tiene fuerzas, y+ ni estela calculados; no hay ganador entre cuatro diseños ni estudio de independencia completado.
+Cd común usa Aref=0,03140331153 m². Cd propio usa la proyección STL real de cada diseño. B tiene 60 % del área frontal de O: una fuerza menor no demuestra mejor Cd propio. En0,10–0,137680921053s, B tiene Fx=6,62345N, Cd común0,205182 y Cd propio0,341970: frente a O, fuerza−41,36% y Cd propio−2,27%. La señal tardía tiene poca deriva, pero esa pequeña diferencia de coeficiente no está validada frente al error espacial. No hay ganador validado ni estudio de independencia completado.
 
 [Clúster](cluster/README.md): OpenCFD v2412 y Slurm, referencias preservadas; no enviados ni ejecutados. No asumir compatibilidad directa con los casos locales Foundation14.
 

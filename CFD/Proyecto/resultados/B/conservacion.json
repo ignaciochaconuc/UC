@@ -1,0 +1,15 @@
+{
+  "removed_redundant_files": 1684,
+  "removed_redundant_bytes": 755822101,
+  "serial_states_preserved": 31,
+  "latest_MPI_s": 0.15,
+  "VTK_selected_times": [
+    "0.002",
+    "0.05",
+    "0.1",
+    "0.125",
+    "0.15"
+  ],
+  "OAC_modified": false,
+  "unique_native_fields_deleted": false
+}

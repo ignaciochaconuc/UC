@@ -17,6 +17,8 @@ def main(n):
     info=json.loads((out/'localizacion_skewness.json').read_text());hot=info['adjacent_cell_ids'];region=g['skew_region_ids']
     flagged=np.array([],dtype=int);confirmed=flagged
     if (case/'constant/polyMesh/sets/concaveCells').is_file():flagged=readset(case/'constant/polyMesh/sets/concaveCells')
+    if (out/'concavidad.csv').is_file():
+        with (out/'concavidad.csv').open() as f:confirmed=np.array([int(r['cell_id']) for r in csv.DictReader(f) if r['topology_nonconvex']=='True'],dtype=int)
     boundary=[]
     for name,part in re.findall(r'(?m)^\s*(\w+)\s*\{([^}]+)\}',(case/'constant/polyMesh/boundary').read_text()):
         if 'startFace' in part:boundary.append((name,int(re.search(r'startFace\s+(\d+)',part)[1]),int(re.search(r'nFaces\s+(\d+)',part)[1])))

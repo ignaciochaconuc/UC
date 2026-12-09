@@ -3,7 +3,7 @@
 set -eo pipefail
 script_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 if [[ $# == 0 ]]; then
-    exec python3 "$script_root/ejecutar.py" B --stage piloto
+    exec python3 "$script_root/ejecutar_B.py" --plan
 fi
 if [[ $# == 1 && $1 == --ejecutar ]]; then
     source /opt/openfoam14/etc/bashrc

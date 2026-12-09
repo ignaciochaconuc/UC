@@ -1,4 +1,6 @@
-# Limpieza efectiva del proyecto
+# Resumen de limpieza anterior a CFD B
+
+**Actualización:** después de este documento el usuario autorizó ejecutar B con la malla actual. B completó0,15s sin alarmas. Los resultados vigentes están en [informe_CFD_B.md](informe_CFD_B.md); este documento conserva el diagnóstico/limpieza de la etapa previa. El tamaño actualizado del proyecto está en verificacion_final.json.
 
 Se inspeccionaron 13,052 archivos (7,295,880,336 bytes). El manifiesto se escribió antes de eliminar y recoge origen, destino, acción, tamaño y motivo de cada archivo. Los archivos conservados incluyen SHA-256. No existían procesos CFD activos antes de modificar las carpetas.
 

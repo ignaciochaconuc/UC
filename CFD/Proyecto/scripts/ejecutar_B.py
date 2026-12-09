@@ -10,9 +10,13 @@ def post(stage):
  call('posprocesar.py','B','--stage',stage)
  call('campos.py','B');call('series.py','B')
 def main():
+ if '--plan' in sys.argv:
+  complete=ROOT/'resultados/B/SECUENCIA_TERMINADA.json'
+  print(json.dumps(dict(status='SOLO_LECTURA_SIN_CFD',policy=json.loads((ROOT/'resultados/politica_B.json').read_text()),finished=json.loads(complete.read_text()) if complete.exists() else None,phase_logs=[p.name for p in CASE.glob('logs_*')]),indent=2));return
  assert '--ejecutar' in sys.argv,'Ejecutar sólo tras autorización; el usuario autorizó este B concreto.'
  assert not (CASE/'logs_piloto').exists(),'No repetir ni sobrescribir una ejecución'
- assert json.loads((ROOT/'resultados/B/malla.json').read_text())['acceptable_for_exploratory_pilot'],'B pendiente de revisión de capas; ver informes/diagnostico_mallas.md'
+ from preflight import check_B_mesh_authorization
+ check_B_mesh_authorization()
  inputs={str(f.relative_to(CASE)):hashlib.sha256(f.read_bytes()).hexdigest() for folder in ['0','constant','system'] for f in (CASE/folder).rglob('*') if f.is_file() and f.relative_to(CASE)!=Path('system/controlDict')}
  (ROOT/'resultados/B/entradas_sha256.json').write_text(json.dumps(inputs,indent=2))
  call('posprocesar.py','B','--decompose','--stage','piloto');call('ejecutar.py','B','--stage','piloto','--ejecutar')
@@ -21,8 +25,8 @@ def main():
  if not pilot['complete'] or pilot['reason'] is not None:
   (ROOT/'resultados/B/decision_piloto.json').write_text(json.dumps(dict(continue_to_015=False,reason='Piloto incompleto o con alarma',pilot=pilot),indent=2));return
  fields=json.loads((ROOT/'resultados/B/campos.json').read_text());events=[json.loads(v) for v in (CASE/'logs_piloto/monitor.jsonl').read_text().splitlines()];steps=[v for v in events if v['event']=='step'];a=steps[-min(100,len(steps)):];dt=a[-1]['time']-a[0]['time'];rate=(a[-1]['wall_s']-a[0]['wall_s'])/dt if dt>0 else pilot['wall_s']/.002;forecast=rate*.148
- good=fields['all_saved_fields_finite'] and fields['all_saved_k_omega_positive'];reasonable=forecast<=2*remaining
- decision=dict(pilot=pilot,fields_finite=good,estimated_additional_to_015_s=forecast,remaining_solver_budget_s=remaining,cost_reasonable=reasonable,continue_to_015=good and reasonable,criterion='Estimación reciente <=2 veces presupuesto restante; límite real siempre 45 min acumulados, sin garantizar alcanzar 0.15.',precision_validated=False)
+ good=bool(fields['rows']) and fields['all_saved_fields_finite'] and fields['all_saved_k_omega_positive'];reasonable=forecast<=remaining
+ decision=dict(pilot=pilot,fields_finite=good,estimated_additional_to_015_s=forecast,remaining_solver_budget_s=remaining,cost_reasonable=reasonable,continue_to_015=good and remaining>60,criterion='Autorización explícita de malla actual: continuar si piloto sin alarmas, campos finitos y k/omega positivos; respetar siempre 2700 s acumulados aunque la previsión no garantice 0.15 s.',precision_validated=False)
  (ROOT/'resultados/B/decision_piloto.json').write_text(json.dumps(decision,indent=2))
  if not decision['continue_to_015']:return
  # Preserve small pilot diagnosis and raw solver logs, not a second case/mesh.
