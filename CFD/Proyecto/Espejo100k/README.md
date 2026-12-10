@@ -1,4 +1,4 @@
-# Espejo lateral · 100.000 celdas · 0,30 s
+# Configuración y reproducción de las simulaciones del diseño original
 
 [Descargar el caso completo para la UC](https://github.com/ignaciochaconuc/UC/raw/refs/heads/main/CFD/Proyecto/Espejo100k/Espejo100k.tar.gz)
 
@@ -8,7 +8,7 @@ El archivo incluye la malla del espejo original, las condiciones iniciales y de 
 
 ![Corte de la malla y detalle de las capas del espejo](malla.png)
 
-## Ejecutar en el clúster
+## Procedimiento de reproducción en el clúster
 
 Guardar el archivo comprimido en el Escritorio. En PowerShell, usar la cuenta y el directorio de trabajo asignados por la UC. Los siguientes comandos suponen que el nombre de usuario es el mismo en SSH y en la ruta de almacenamiento.
 
@@ -33,7 +33,7 @@ bash estado.sh
 
 Si se trabaja desde un clon del repositorio, entrar directamente en esta carpeta y enviar el trabajo. El script extrae la malla del archivo comprimido cuando falta en la copia de trabajo. Para abrir la malla base en ParaView sin calcular, descomprimir el paquete y abrir `base/espejo.foam`, seleccionar la malla interna y usar un corte en z = 0.
 
-Cada trabajo solicita un nodo, 8 CPU, 12 GB de memoria y hasta 9 horas. La cola puede agregar espera. Respetar el límite indicado por la UC de 40 CPU simultáneas en la partición 512x1024, incluyendo otros trabajos de la cuenta. No enviar otra vez un trabajo que esté en espera. Se puede cerrar SSH después de recibir el ID.
+Cada trabajo se configuró para solicitar un nodo, 8 CPU, 12 GB de memoria y hasta 9 horas. La ejecución está sujeta a la disponibilidad de recursos y a los límites de la partición del clúster.
 
 ## Monitorear y recuperar
 
@@ -64,7 +64,7 @@ Para reconstruir un instante adicional de un trabajo detenido, usar un tiempo ef
 sbatch guardar.slurm reconstruir O_123456 0.25
 ```
 
-## Qué se preparó y qué se comprobó
+## Configuración física y verificación de la malla
 
 | Parámetro de O | Valor |
 |---|---|
@@ -78,7 +78,7 @@ sbatch guardar.slurm reconstruir O_123456 0.25
 | Área del espejo con al menos una capa / tres capas | 99,32 % / 92,83 % |
 | Área de la pared lateral con tres capas | 100 % |
 
-La malla pasó los controles estándar y de `meshQualityDict`. **El control ampliado identifica 4.175 celdas cóncavas y 199 caras con ángulos cóncavos.** Los conjuntos quedan en `constant/polyMesh/sets`. Revisar su ubicación y sensibilidad. Se conserva la advertencia en los registros. El caso sigue siendo provisional hasta analizar los resultados.
+La malla pasó los controles estándar y de `meshQualityDict`. **El control ampliado identifica 4.175 celdas cóncavas y 199 caras con ángulos cóncavos.** Los conjuntos quedan en `constant/polyMesh/sets`. Revisar su ubicación y sensibilidad. Se conserva la advertencia en los registros. Los resultados finales y las limitaciones de calidad de malla se documentan en [resultados/cluster_030](../resultados/cluster_030/README.md).
 
 El espejo y la pared próxima tienen `noSlip`. La pared se ubica en y = −0,20 m, a unos 0,10 m del espejo. La entrada tiene velocidad uniforme en +x. La salida fija la presión cinemática en cero. Las otras tres caras exteriores tienen deslizamiento. El dominio compacto cubre x de −2,10 a 3,00 m, y de −0,20 a 1,00 m y z de −0,90 a 0,90 m. Su extensión se contrasta con D.
 
@@ -86,9 +86,9 @@ Se utilizan aire a 41,67 m/s, densidad de 1,184 kg/m³, viscosidad cinemática d
 
 Se solicitan tres capas con razón 1,2 en las dos paredes, primera altura de 0,75 mm en el espejo y 5,5 mm en la lateral. Se usan funciones de pared de Spalding para nut, kqR para k y omegaWallFunction. Esta decisión se aparta del objetivo inicial de y+ cercano a 1. En el arranque corto la mediana de y+ ponderada por área fue 68 en el espejo y cercana a 370 en el lateral. La cara posterior incluye una proporción considerable en la zona de transición. Revisar estos valores al final, especialmente la pared lateral y las zonas sin capas.
 
-**Pruebas reales fuera del clúster.** Se generaron y revisaron las cinco mallas con OpenCFD v2412, revisión 260127. Al regenerar O coincidieron puntos, caras, conectividad y fronteras. En una copia de prueba de O se ejecutaron 76 pasos hasta 0,0003 s y otros 17 tras reiniciar hasta 0,0004 s con ocho procesos MPI. Se adelantaron los intervalos de escritura y promedio para probar reconstrucción, fuerzas, caudal, y+ y campos medios. La versión instalada en la UC puede tener otra revisión. Las series de arranque no se incluyen como resultados finales. Ver [controles de malla y arranque](validacion/).
+**Verificación preliminar de la implementación.** Se generaron y revisaron las cinco mallas con OpenCFD v2412, revisión 260127. Al regenerar O coincidieron puntos, caras, conectividad y fronteras. En una copia de prueba de O se ejecutaron 76 pasos hasta 0,0003 s y otros 17 tras reiniciar hasta 0,0004 s con ocho procesos MPI. Se adelantaron los intervalos de escritura y promedio para probar reconstrucción, fuerzas, caudal, y+ y campos medios. La versión instalada en la UC puede tener otra revisión. Las series de arranque no se incluyen como resultados finales. Ver [controles de malla y arranque](validacion/).
 
-## Comparaciones para el proyecto
+## Casos y estudios de sensibilidad
 
 | Caso | Celdas medidas aquí | Pregunta |
 |---|---:|---|
@@ -140,3 +140,7 @@ scp "${usuario}@cluster.ing.uc.cl:/tmp0/$usuario/Espejo100k/entrega-ID.tar.gz" .
 ## Reproducir la malla
 
 En un entorno de cálculo con OpenCFD v2412 activo, desde esta carpeta, ejecutar `bash generar.sh O prueba_nueva`. El destino debe ser nuevo. Se aplican blockMesh, surfaceFeatureExtract, snappyHexMesh en dos pasos y refineMesh en la estela. Para ajustar O a 100.000 celdas se ordenan los centros por distancia elipsoidal a (0,265, 0, 0) m y se dividen en x los más próximos dentro de la región indicada en refinar.py. Las comparaciones usan la misma región física. El script transfiere los campos de capas por el mapa de celdas y comprueba que las caras exteriores mantengan el orden. Las superficies O y A provienen de [las geometrías del proyecto](https://github.com/ignaciochaconuc/UC/tree/769a8dec255653e3152a8188d5dcfcaf88a91dd2/CFD/Proyecto/exploracion_geometrias/geometrias).
+
+## Estado final de la campaña
+
+Los cinco casos O, D, G, F y T alcanzaron 0,30 s. Las tres simulaciones de B se documentan en [B_UC](B_UC/LEEME.md). El análisis utiliza los casos terminados y la ventana nominal 0,20–0,30 s. Los comandos relativos a A y las pruebas de arranque se conservan exclusivamente como antecedentes de preparación; A no forma parte de la campaña definitiva de ocho casos. Los campos reconstruidos se encuentran en el [respaldo final](https://github.com/ignaciochaconuc/UC/releases/download/CFD/entrega-969311.tar.gz).

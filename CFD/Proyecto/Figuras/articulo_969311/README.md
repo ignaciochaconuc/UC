@@ -1,8 +1,8 @@
-# Figuras aerodinámicas definitivas para el artículo
+# Posprocesamiento y figuras aerodinámicas del artículo
 
 Se usan exclusivamente **O_969200 (100.000 celdas)** y **B_969274 (99.522 celdas)**, malla media, OpenFOAM **OpenCFD v2412**, U∞=41,67m/s, flujo+x y tiempo final0,30s. No se utilizaron las simulaciones exploratorias locales hasta0,15s ni otros diseños/mallas del respaldo.
 
-## Procedencia y campos realmente disponibles
+## Procedencia y disponibilidad de los campos
 
 - Release: https://github.com/ignaciochaconuc/UC/releases/tag/CFD
 - Archivo: https://github.com/ignaciochaconuc/UC/releases/download/CFD/entrega-969311.tar.gz
@@ -77,9 +77,9 @@ Para repetir la extracción, descargar el mismo asset y verificar su SHA-256; ex
 pvpython extraer_campos.py --fuentes /ruta/copia_extraida --salida /ruta/datos_nuevos
 ```
 
-`--fuentes` debe contener la carpeta `casos/`; la utilidad crea únicamente un marcador vacío `lectura.foam` en esas copias si falta y los datos derivados en `--salida`. No apuntar a resultados originales si se quiere evitar incluso ese marcador. No hace falta instalar ParaView: ya se comprobó el programa disponible. No se ejecutan scripts recibidos dentro del release.
+`--fuentes` debe contener la carpeta `casos/`; la utilidad crea únicamente un marcador vacío `lectura.foam` en esas copias si falta y los datos derivados en `--salida`. No apuntar a resultados originales si se quiere evitar incluso ese marcador. La extracción requiere una instalación de ParaView con pvpython disponible. El respaldo se utiliza como fuente de campos y mallas; el posprocesamiento se realiza mediante los scripts de esta carpeta.
 
-## Overleaf y texto técnico
+## Incorporación de las figuras al artículo
 
 Usar PDF con `\usepackage{graphicx}` y, para estas figuras a ancho completo:
 

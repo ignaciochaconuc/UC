@@ -1,23 +1,26 @@
-# Clúster UC
+# Antecedentes computacionales y configuraciones preliminares
 
-La campaña de 0,30 s está en [resultados/cluster_030](../resultados/cluster_030/). Allí se encuentran los dos archivos originales, las comparaciones y los pasos para respaldar los campos. Los scripts utilizados están en [Espejo100k](../Espejo100k/) y [B_UC](../Espejo100k/B_UC/LEEME.md).
+## Campaña definitiva
 
-## Referencias históricas de los pilotos
+Las ocho simulaciones de referencia se realizaron en el clúster de la Facultad de Ingeniería de la Pontificia Universidad Católica de Chile con OpenCFD v2412, Slurm y ocho procesos MPI por trabajo.
 
-El estado descrito a continuación corresponde a la recopilación previa a esa campaña.
+La configuración, ejecución y resultados definitivos se encuentran en:
 
-Entorno comunicado por el usuario: OpenFOAM **OpenCFD v2412**, `/usr/lib/openfoam/openfoam2412/etc/bashrc`, Slurm, partición `512x1024`. No se accedió ni modificó el clúster y no se enviaron trabajos.
+- [Espejo100k](../Espejo100k/README.md): caso original y estudios de sensibilidad.
+- [B_UC](../Espejo100k/B_UC/LEEME.md): comparación con el diseño modificado.
+- [Resultados a 0,30 s](../resultados/cluster_030/README.md): series, tablas y verificación.
+- [Respaldo de casos reconstruidos](https://github.com/ignaciochaconuc/UC/releases/download/CFD/entrega-969311.tar.gz).
 
-`scripts/arranque02.slurm`, `piloto02.slurm`, `piloto03.slurm` y `piloto04.slurm` se conservaron íntegros. Piloto04 propone 16 MPI, 32 GB y 4 h, pero no se dispone de un resumen de ejecución que demuestre que sea la referencia definitiva. Sus condiciones de lateral noSlip difieren del lateral slip de la comparación exploratoria local: no sustituir los diccionarios locales por éstos sin decidir y justificar esa diferencia.
+## Ensayos preliminares
 
-Para reproducir esos Slurm hay que recuperar del directorio de envío del clúster (los scripts indican `~/Espejo_UC`):
+Los archivos `scripts/arranque02.slurm`, `piloto02.slurm`, `piloto03.slurm` y `piloto04.slurm` corresponden a una fase previa de preparación computacional. Se conservan como antecedentes y no constituyen la referencia de los resultados finales.
 
-- `crear.py`, incluido `signature`, y `ejecutar_2412.sh`.
-- `modelo/` completo con `0/`, `constant/`, `system/` y geometrías incluidas.
-- `casos/piloto02/`: `caso.json`, `snap.ok`, `capas.ok`, diccionarios y geometría; especialmente `antes_capas/polyMesh/` y `antes_capas/0/` que piloto04 reutiliza.
-- Del piloto que efectivamente funcionó: `casos/piloto0N_<jobid>/caso.json`, `trabajo.slurm`, todos los diccionarios finales, registros de mallado/checkMesh/solver y mediciones, último estado serial o MPI completo con direccionamiento y `uniform/time`.
-- `resumen-p0N-<jobid>.txt`, `p0N-<jobid>.log` y los resúmenes correspondientes de pilotos02/03/04 para decidir la referencia por evidencia.
+El entorno de estos ensayos correspondía a OpenCFD v2412, con el archivo de inicialización `/usr/lib/openfoam/openfoam2412/etc/bashrc` y la partición Slurm `512x1024`. El piloto04 contemplaba 16 procesos MPI, 32 GB de memoria y cuatro horas de ejecución; no se dispone de evidencia suficiente para considerarlo la configuración definitiva.
 
-Estas dependencias **no están disponibles localmente**; no se reconstruyeron ni inventaron. Incorporarlas bajo `cluster/` en una carpeta de referencia del piloto correspondiente, conservando sus rutas relativas. No basta con los cuatro Slurm para preparar un envío definitivo.
+Para reproducir los pilotos históricos se requieren los archivos de preparación `crear.py` y `ejecutar_2412.sh`, la carpeta `modelo/`, los estados intermedios y los registros de cada envío. Estas dependencias no están completas en esta carpeta; por ello se recomienda utilizar los paquetes de la campaña definitiva para reproducir el artículo.
 
-`configuraciones/estudios14/` contiene 14 configuraciones sin malla de estudios de dominio, malla y paso temporal, con plantillas y herramientas. Son referencias **Foundation14**, con otra estrategia de pared y dominio; no equivalen al protocolo comparativo O/A/B/C actual y no están validadas en v2412. No se ejecutaron sus malladores/solvers. Sus geometrías idénticas se enlazan a O.stl central. Se comprobó lectura de diccionarios y lanzadores en seco después del traslado. La adaptación v2412, la selección del piloto demostrado y cualquier envío quedan pendientes.
+## Configuraciones adicionales
+
+La carpeta `configuraciones/estudios14/` contiene 14 configuraciones de estudios de dominio, malla y paso temporal para Foundation 14. Se conservaron como plantillas sin mallas calculadas. Estas configuraciones emplean condiciones de borde y estrategias de mallado diferentes a las de la campaña definitiva y no se validaron en v2412.
+
+Las configuraciones preliminares se mantienen separadas de los resultados definitivos para asegurar la trazabilidad de cada etapa del estudio.
