@@ -1,0 +1,70 @@
+{
+  "source_files_verified": 167,
+  "source_errors": [],
+  "source_release_asset_SHA256": "66cb3a49c350115b81641f7fd9b0758c0c01f8dd8ff314b26294a807c51ecee4",
+  "native_cells": {
+    "O": 100000,
+    "B": 99522
+  },
+  "height_ratio_B_O": 0.6,
+  "UMean_pMean_available": true,
+  "actual_means_not_instantaneous": true,
+  "flow_direction": "+x verified from entrada UMean and boundary condition",
+  "same_ROI_and_color_scales": true,
+  "CFD_executed": false,
+  "OpenFOAM_utilities_executed": false,
+  "existing_figures_overwritten": false,
+  "figures": [
+    {
+      "stem": "velocidad_original",
+      "pixels": [
+        2840,
+        1520
+      ],
+      "dpi": [
+        399.9992,
+        399.9992
+      ],
+      "PDF_vector_without_images": true,
+      "embedded_TrueType_fonts": true,
+      "white_outer_margin": true,
+      "visually_reviewed": true,
+      "png_sha256": "5d486132871f8bcd2433e049376a344e210e61712eb5e48d8d81672c1129e49c",
+      "pdf_sha256": "e2b1f429f782648d097ddcafdd3d3a410e65db2251277c94d6c0418cb41c0859"
+    },
+    {
+      "stem": "presion_O_B",
+      "pixels": [
+        2840,
+        1420
+      ],
+      "dpi": [
+        399.9992,
+        399.9992
+      ],
+      "PDF_vector_without_images": true,
+      "embedded_TrueType_fonts": true,
+      "white_outer_margin": true,
+      "visually_reviewed": true,
+      "png_sha256": "60763a8f64f120fc9d086c07461f76e57666afcff15ea91bb9849ea317a2243b",
+      "pdf_sha256": "faccaec7dfd2cf1e78d184bb3600d83e57bee413b27d7549971051a64763a13c"
+    },
+    {
+      "stem": "estelas_O_B",
+      "pixels": [
+        2840,
+        2248
+      ],
+      "dpi": [
+        399.9992,
+        399.9992
+      ],
+      "PDF_vector_without_images": true,
+      "embedded_TrueType_fonts": true,
+      "white_outer_margin": true,
+      "visually_reviewed": true,
+      "png_sha256": "b4f1fb0b2d99c274ef9373a2f0ee1d81528084f51450edccdbd999645819d542",
+      "pdf_sha256": "edf63bb243b5c477c3935540babb0d55fb59d83c24b3687b452bb69a83509f5d"
+    }
+  ]
+}

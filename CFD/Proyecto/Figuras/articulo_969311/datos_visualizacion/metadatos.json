@@ -1,0 +1,170 @@
+{
+  "O": {
+    "case": "O_969200",
+    "cells": 100000,
+    "time_s": 0.3,
+    "nominal_averaging_interval_s": [
+      0.2,
+      0.3
+    ],
+    "accumulation": {
+      "U": {
+        "totalIter": 7820,
+        "totalTime_s": 0.1000127877238422
+      },
+      "p": {
+        "totalIter": 7820,
+        "totalTime_s": 0.1000127877238422
+      }
+    },
+    "wall_faces": 3420,
+    "wall_bounds_m": [
+      -0.09996983408927917,
+      8.923783752834424e-06,
+      -0.09996987879276276,
+      0.09996987879276276,
+      -0.09996987879276276,
+      0.09996987879276276
+    ],
+    "volume_bounds_m": [
+      -2.0999999046325684,
+      3.0,
+      -0.20000000298023224,
+      1.0,
+      -0.8999999761581421,
+      0.8999999761581421
+    ],
+    "UMean_cell_minmax": [
+      [
+        -19.64475440979004,
+        -27.653484344482422,
+        -28.409801483154297
+      ],
+      [
+        52.8913688659668,
+        28.8511905670166,
+        28.408248901367188
+      ]
+    ],
+    "surface_Cp_range": [
+      -0.7919414043426514,
+      0.9997557997703552
+    ],
+    "reference_pressure_kinematic": 0,
+    "reference_velocity_m_s": 41.67,
+    "exit_pMean_abs_max": 0.0,
+    "entry_UMean_m_s": [
+      41.66999816894531,
+      0.0,
+      0.0
+    ],
+    "cut_plane": "Y=0",
+    "ROI_xz_m": [
+      -0.2,
+      1.2,
+      -0.25,
+      0.25
+    ],
+    "interpolated_negative_Ux_area_in_ROI_m2": 0.03252913057804108,
+    "interpolated_negative_Ux_xmax_m": 0.26016056537628174,
+    "sources_sha256": {
+      "caso.json": "f8901af55c6b6e9cb111f7a0daeebc4b4fa038b0efd15e782c9198117e271783",
+      "system/controlDict": "c926b787f9cfb2c9fd5cf88012fbb4f1589b8cdc60b87aa7cca1fb353956d185",
+      "system/monitores": "3e5eb06ed8165b5e887a816fc4677c329c0f02515794a99e6db462ce09c0acf9",
+      "0/p": "585da36135cd4f1eb2604b35fc0b781f848821d88d34a25723310da9f8b25cd3",
+      "0/U": "edc04831d1f7d478e1afa8e656dc33ab4931b9100384bab5ae63bb7c8135760f",
+      "0.3/UMean.gz": "8f7876352a2e268d0a235c154bc88442cc7548784ba57c583ae3b8a369800e0f",
+      "0.3/pMean.gz": "13bd49eaa4c303ad87df684d72639e6c3558a6ae9a8de1f201615b7607131e2e",
+      "0.3/uniform/functionObjects/functionObjectProperties.gz": "6404372e1d5c8c0da877edc3e2239c28277b529802c56e4fdc3bddd82e981cf9",
+      "constant/polyMesh/points": "c0b9f60fb99f376e1e01412e77738d4e817135a7ca8100bef38d2e529660cf07",
+      "constant/polyMesh/faces": "a6c45e5643f006c066b52687577049eab43b6cfbce128319e08e1d0e84a73fbf",
+      "constant/polyMesh/owner": "2996c2f5b654541d362a860dfe8647c1e7f2a0dd1ce5b909c562581c05abcc6a",
+      "constant/polyMesh/neighbour": "c5ef2d6edc8b38e2a018115ff0c73cf1ebe13fedfbdc711a105b1917878d090a",
+      "constant/polyMesh/boundary": "187586bbc0cb21b0873edfde5c09220251b123b0ebff692fc52a38cd4886b178"
+    }
+  },
+  "B": {
+    "case": "B_969274",
+    "cells": 99522,
+    "time_s": 0.3,
+    "nominal_averaging_interval_s": [
+      0.2,
+      0.3
+    ],
+    "accumulation": {
+      "U": {
+        "totalIter": 5771,
+        "totalTime_s": 0.10001733086453
+      },
+      "p": {
+        "totalIter": 5771,
+        "totalTime_s": 0.10001733086453
+      }
+    },
+    "wall_faces": 2416,
+    "wall_bounds_m": [
+      -0.09996981173753738,
+      2.168404344971009e-19,
+      -0.09996987879276276,
+      0.09996987879276276,
+      -0.059981927275657654,
+      0.059981927275657654
+    ],
+    "volume_bounds_m": [
+      -2.0999999046325684,
+      3.0,
+      -0.20000000298023224,
+      1.0,
+      -0.8999999761581421,
+      0.8999999761581421
+    ],
+    "UMean_cell_minmax": [
+      [
+        -20.366769790649414,
+        -25.04848289489746,
+        -25.529409408569336
+      ],
+      [
+        50.953372955322266,
+        25.54886245727539,
+        25.529455184936523
+      ]
+    ],
+    "surface_Cp_range": [
+      -0.8489039540290833,
+      0.983753502368927
+    ],
+    "reference_pressure_kinematic": 0,
+    "reference_velocity_m_s": 41.67,
+    "exit_pMean_abs_max": 0.0,
+    "entry_UMean_m_s": [
+      41.66999816894531,
+      0.0,
+      0.0
+    ],
+    "cut_plane": "Y=0",
+    "ROI_xz_m": [
+      -0.2,
+      1.2,
+      -0.25,
+      0.25
+    ],
+    "interpolated_negative_Ux_area_in_ROI_m2": 0.013641326688230038,
+    "interpolated_negative_Ux_xmax_m": 0.17506787180900574,
+    "sources_sha256": {
+      "caso.json": "4f34b051dbbfe3571d4ea3fa2d9b10339da9b2ebeb2e5e87957b8f1f3b9bea37",
+      "system/controlDict": "c926b787f9cfb2c9fd5cf88012fbb4f1589b8cdc60b87aa7cca1fb353956d185",
+      "system/monitores": "3e5eb06ed8165b5e887a816fc4677c329c0f02515794a99e6db462ce09c0acf9",
+      "0/p": "585da36135cd4f1eb2604b35fc0b781f848821d88d34a25723310da9f8b25cd3",
+      "0/U": "edc04831d1f7d478e1afa8e656dc33ab4931b9100384bab5ae63bb7c8135760f",
+      "0.3/UMean.gz": "f15634d0a8aa6e149e51747a208e4115ad6c3df2a88f0206f467926de267f85a",
+      "0.3/pMean.gz": "67642bf72d7f7d267548a0e3b3f47dc64c10b389d51ebdb543ad4ab9e324e870",
+      "0.3/uniform/functionObjects/functionObjectProperties.gz": "5b9f6ce2d5b1e407f8bd35a97294bbdae9a1f6eb0886b8a4f4230e846127c496",
+      "constant/polyMesh/points": "a4fb44eb7ef5bebf5dfed071392fa46f549830ef5e898b7f5b607302da743ed4",
+      "constant/polyMesh/faces": "9ef6ffd4b5cabedbaee70208452a0fb5a254e6a710148aaeb02f245f89fcd422",
+      "constant/polyMesh/owner": "433ed8fe9227efc1555e9b01dbf4b5eaa92ef2f9ddcc741fa9bfc16760fd1cd3",
+      "constant/polyMesh/neighbour": "eda446a8a3a50266bd9279aa50d1a456000c4d9163e2f5b20d826464be9bcc3c",
+      "constant/polyMesh/boundary": "239fb41fc6b200049c5063b1a8f13e88279f52a45dc6b0894122655d92adadbe"
+    }
+  }
+}

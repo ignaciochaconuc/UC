@@ -1,0 +1,51 @@
+{
+  "release": "https://github.com/ignaciochaconuc/UC/releases/tag/CFD",
+  "asset": {
+    "url": "https://github.com/ignaciochaconuc/UC/releases/download/CFD/entrega-969311.tar.gz",
+    "size_bytes": 370031832,
+    "sha256": "66cb3a49c350115b81641f7fd9b0758c0c01f8dd8ff314b26294a807c51ecee4",
+    "github_digest": "sha256:66cb3a49c350115b81641f7fd9b0758c0c01f8dd8ff314b26294a807c51ecee4",
+    "partial_start_bytes": 370031832,
+    "completion_wall_s": 0.9249158199999954
+  },
+  "source_cases": [
+    "O_969200",
+    "B_969274"
+  ],
+  "source_backup_read_only": true,
+  "local_exploratory_cases_used": false,
+  "solver_executed": false,
+  "OpenFOAM_utilities_executed": false,
+  "software": "ParaView/pvpython5.11.2, VTK9.2, Matplotlib",
+  "mean_time_nominal_s": [
+    0.2,
+    0.3
+  ],
+  "saved_mean_time_s": 0.3,
+  "velocity_quantity": "norm of time-mean vector UMean (not time-mean of speed)",
+  "plane": "Y=0",
+  "spatial_ROI_m": {
+    "x": [
+      -0.2,
+      1.2
+    ],
+    "z": [
+      -0.25,
+      0.25
+    ]
+  },
+  "velocity_scale_m_s": [
+    0,
+    60
+  ],
+  "Cp_scale": [
+    -1,
+    1
+  ],
+  "reference": {
+    "U_m_s": 41.67,
+    "p_kinematic_m2_s2": 0,
+    "location": "fixedValue at salida, both cases"
+  },
+  "processing": "Native-volume cell-to-point interpolation, longitudinal cut, native wall values; no synthetic fields or temporal reconstruction"
+}
